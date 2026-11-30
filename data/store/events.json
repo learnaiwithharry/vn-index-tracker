@@ -3665,6 +3665,13 @@
    "note": "Trả cổ tức đợt 1/2026 (1500 đ/cp)",
    "ratio": 15.0,
    "type": "DIVIDEND"
+  },
+  {
+   "dividend": 1500.0,
+   "effectiveDate": "2026-12-09",
+   "note": "Trả cổ tức đợt 2/2026 (1500 đ/cp)",
+   "ratio": 15.0,
+   "type": "DIVIDEND"
   }
  ],
  "DSC": [
@@ -10950,6 +10957,12 @@
    "note": "Trả cổ tức năm 2024, tỷ lệ 100:75.1",
    "ratio": 75.1,
    "type": "STOCKDIV"
+  },
+  {
+   "effectiveDate": "2026-12-04",
+   "note": "Phát hành 200,000,000 cp cho CĐHH, giá 10000 đ/cp",
+   "ratio": 67.23,
+   "type": "ISSUE"
   }
  ],
  "SKG": [
@@ -13292,6 +13305,13 @@
    "dividend": 1000.0,
    "effectiveDate": "2025-12-17",
    "note": "Trả cổ tức năm 2024 (1000 đ/cp)",
+   "ratio": 10.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 1000.0,
+   "effectiveDate": "2026-12-07",
+   "note": "Trả cổ tức năm 2025 (1000 đ/cp)",
    "ratio": 10.0,
    "type": "DIVIDEND"
   }
