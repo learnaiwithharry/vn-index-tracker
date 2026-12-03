@@ -1,3 +1,5 @@
 site/data.json
 __pycache__/
 *.pyc
+site/signals.json
+site/tickers/

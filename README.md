@@ -6,6 +6,7 @@ Trang theo dõi cá nhân, tự cập nhật sau mỗi phiên giao dịch:
 - **Sector Rotation** – hiệu suất 18 nhóm ngành (ICB cấp 2 theo FiinPro) so với các chỉ số.
 - **Tracking SMA** – vị trí của chỉ số, từng ngành và từng mã so với SMA20, SMA50, SMA200.
 - **Money Flow** – bảng biến động giá phiên gần nhất, 5 phiên gần nhất và 22 phiên gần nhất của VN30 và từng ngành.
+- **Tín hiệu** – gõ một mã thuộc rổ VN100 để xem khung X, nến kèm khối lượng, RSI(14), MFI(14), độ rộng dải Bollinger; kèm bảng các mã có tín hiệu ở phiên gần nhất.
 
 ## Cách hoạt động
 
@@ -14,6 +15,8 @@ Trang theo dõi cá nhân, tự cập nhật sau mỗi phiên giao dịch:
 | `scripts/fetch.py` | Tải giá, vốn hóa, sự kiện quyền từ API công khai của VNDirect; rổ VN30/VN100 từ KBS; VIX từ Cboe (dự phòng FRED, Yahoo). |
 | `data/store/` | Kho dữ liệu lịch sử từ 02/01/2020, lưu ngay trong repo (mỗi tháng một file). |
 | `scripts/compute.py` | Tính các chỉ số và ghi ra `site/data.json`. |
+| `scripts/signals.py` | Tính chỉ báo tab Tín hiệu cho rổ VN100, ghi ra `site/signals.json` và `site/tickers/<MÃ>.json`. |
+| `data/store/ohlc/` | Giá mở/cao/thấp/đóng cửa đã điều chỉnh đầy đủ (cả cổ tức tiền mặt) và khối lượng khớp lệnh của các mã VN100, mỗi mã một file. Khi nguồn điều chỉnh lại giá sau sự kiện quyền, lịch sử của mã đó được tải lại toàn bộ. |
 | `site/index.html` | Trang web, đọc `data.json`. |
 | `.github/workflows/update.yml` | Tự chạy lúc 16:13, 18:37, 20:23 (thứ Hai - thứ Sáu) và 05:00 sáng hôm sau (giờ Việt Nam; GitHub thường trễ 30-60 phút), rồi đăng trang lên GitHub Pages. |
 
@@ -41,5 +44,15 @@ chạy một lần rồi sửa lại.
 - VN-Index không gồm Vingroup: `r_ex = (r_VNIndex − w × r_Vin) / (1 − w)`, với `r_VNIndex` là biến động của chỉ số
   chính thức và `w` là tỷ trọng vốn hóa của nhóm ở phiên trước.
 - Thứ tự cột ngành ở tab Money Flow được chốt theo vốn hóa ngày 13/11/2026 (`data/sector_order.json`).
+
+## Tab Tín hiệu
+
+- **X** = DEMA(DEMA(Stochastic %K(10), α = 0,20), α = 0,13), với %K = 100 × (C − LLV(L,10)) / (HHV(H,10) − LLV(L,10)) và
+  DEMA(x) = 2·EMA(x) − EMA(EMA(x)). Vẽ đối xứng ±X; hồng khi X tăng, xanh khi X giảm.
+- **RSI(14)** kiểu Wilder; **MFI(14)**; **BBW** = (dải trên − dải dưới) / SMA20 × 100 của dải Bollinger(20, 2).
+- Tín hiệu: RSI(14) cắt lên 30; X quay đầu tăng khi đang dưới 30. Hai tín hiệu "Break" và "Bắt đáy T+" là thử nghiệm,
+  mặc định ẩn trên trang.
+- Tất cả tính trên giá điều chỉnh đầy đủ của VNDirect (`adOpen/adHigh/adLow/adClose`), khác với quy ước chỉ số giá
+  dùng ở các tab còn lại.
 
 Trang không phải khuyến nghị đầu tư.

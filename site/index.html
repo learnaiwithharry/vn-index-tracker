@@ -13,7 +13,7 @@
   --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10); --wash:rgba(11,11,11,.045);
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
   --up:#0a8f2a; --down:#d03b3b; --upRGB:20,160,60; --downRGB:215,60,60;
-  --good-text:#006300; --bad-text:#b42318; --ghost:#b9b8b0;
+  --good-text:#006300; --bad-text:#b42318; --ghost:#b9b8b0; --mag:#c2189b;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -22,7 +22,7 @@
     --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.06);
     --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
     --up:#0ca30c; --down:#e66767; --upRGB:30,175,70; --downRGB:230,90,90;
-    --good-text:#3ecf5a; --bad-text:#f08a8a; --ghost:#55554f;
+    --good-text:#3ecf5a; --bad-text:#f08a8a; --ghost:#55554f; --mag:#e45cc6;
   }
 }
 *{box-sizing:border-box}
@@ -106,6 +106,18 @@ details p,details li{max-width:78ch}
 footer{color:var(--ink2);font-size:12.5px;margin-top:20px}
 footer p{margin:4px 0;max-width:100ch}
 .hide{display:none}
+/* tín hiệu */
+.sg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px}
+.sg-head .code{font-size:20px;font-weight:650;letter-spacing:-.01em}
+.sg-head .px{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.sg-err{color:var(--bad-text);font-size:13px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;margin:1px 3px 1px 0;border:1px solid var(--border);color:var(--ink2);background:var(--wash);white-space:nowrap}
+.tag.t-rsi30{color:var(--good-text);border-color:rgba(var(--upRGB),.45);background:rgba(var(--upRGB),.10)}
+.tag.t-xup{color:var(--s1);border-color:var(--s1);background:transparent}
+.tag.t-brk{color:var(--mag);border-color:var(--mag);background:transparent}
+.tag.t-bot{color:var(--good-text);border-style:dashed;background:transparent}
+tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
+.chk{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;cursor:pointer}
 @media (max-width:640px){td:first-child,th:first-child{max-width:150px}.wrap{padding:12px 10px 40px}.card{padding:12px}.tile .val{font-size:22px}}
 </style>
 </head>
@@ -121,6 +133,7 @@ footer p{margin:4px 0;max-width:100ch}
   <a href="#sma" data-tab="sma">Tracking SMA</a>
   <a href="#flow" data-tab="flow">Money Flow</a>
   <a href="#vix" data-tab="vix">VIX</a>
+  <a href="#signal" data-tab="signal">Tín hiệu</a>
 </nav>
 <div id="alerts"></div>
 
@@ -284,6 +297,36 @@ footer p{margin:4px 0;max-width:100ch}
     <p class="sub" id="fl-sub"></p>
     <div class="flow" id="fl-grid"></div>
     <p class="note" id="fl-legend"></p>
+  </div>
+</section>
+
+<!-- ============ SIGNAL ============ -->
+<section id="tab-signal" class="hide">
+  <div class="filters">
+    <input type="search" id="sg-q" list="sg-list" placeholder="Gõ mã VN100, ví dụ BSR" autocomplete="off" spellcheck="false" style="width:220px;text-transform:uppercase" aria-label="Mã cổ phiếu">
+    <datalist id="sg-list"></datalist>
+    <div class="seg" id="sg-range"></div>
+    <label class="chk"><input type="checkbox" id="sg-exp"> Hiện tín hiệu thử nghiệm</label>
+    <span class="sg-err" id="sg-err"></span>
+  </div>
+  <div class="card hide" id="sg-card">
+    <div class="sg-head" id="sg-head"></div>
+    <p class="sub" id="sg-sub"></p>
+    <div class="chart" id="sg-chart"></div>
+    <p class="note" id="sg-note"></p>
+  </div>
+  <div class="card">
+    <h2>Tín hiệu phiên gần nhất · rổ VN100</h2>
+    <p class="sub" id="sg-tsub"></p>
+    <div class="filters" style="margin-bottom:10px"><div class="seg" id="sg-tview"></div></div>
+    <div class="tablewrap" style="max-height:640px"><table id="sg-table"></table></div>
+    <details>
+      <summary>Cách đọc và phương pháp</summary>
+      <p><b>Khung X</b> (khung trên cùng) là Stochastic %K(10) làm mượt hai lần bằng DEMA: X = DEMA(DEMA(%K, α=0,20), α=0,13), với %K = 100 × (C − LLV(L,10)) / (HHV(H,10) − LLV(L,10)) và DEMA(x) = 2·EMA(x) − EMA(EMA(x)). Hai đường là X và −X, màu hồng khi X tăng so với phiên trước, xanh khi X giảm. X gần 0 là giá đang ở đáy vùng giá 10 phiên; X gần 100 là ở đỉnh. Công thức được tái lập từ chart tham khảo và khớp giá trị của 7 mã đối chiếu tới ±0,06 điểm.</p>
+      <p><b>RSI(14)</b> theo cách làm mượt Wilder, vạch 30/70. <b>MFI(14)</b> là chỉ số dòng tiền: như RSI nhưng tính trên giá điển hình (H+L+C)/3 nhân khối lượng, vạch 20/80. <b>BBW</b> là độ rộng dải Bollinger(20, 2) = (dải trên − dải dưới) / SMA20 × 100; BBW xuống thấp là giá đang tích lũy biên độ hẹp.</p>
+      <p><b>Tín hiệu:</b> "RSI cắt lên 30" (khớp 100% với chart tham khảo); "X quay lên vùng thấp" là X đổi chiều tăng khi đang dưới 30. Hai tín hiệu thử nghiệm, mặc định ẩn, luật chưa chốt và còn báo dư nhiều: "Break" (tăng ≥ 3,3%, khối lượng ≥ 1,15 lần trung bình 20 phiên, RSI > 50, đóng cửa ở nửa trên biên độ ngày) và "Bắt đáy T+" (tăng ≥ 2%, X còn giảm, giá thấp hơn đỉnh 20 phiên ≥ 3%, đóng cửa gần giá cao nhất ngày).</p>
+      <p><b>Dữ liệu:</b> giá điều chỉnh đầy đủ (chia tách, thưởng, cổ tức cổ phiếu và cổ tức tiền mặt) của VNDirect; khối lượng khớp lệnh, quy đổi theo cùng hệ số điều chỉnh. Mỗi lần một mã có sự kiện quyền, toàn bộ lịch sử giá điều chỉnh của mã đó được tải lại. Số liệu có thể lệch so với AmiBroker hay các phần mềm khác khi nguồn dữ liệu khác nhau ở một vài phiên.</p>
+    </details>
   </div>
 </section>
 
@@ -745,9 +788,174 @@ function scatterChart(host,{points,xline=null,ylines=[],xFmt,yFmt,color,height=3
   hit.addEventListener("pointerleave",()=>{ hl.setAttribute("visibility","hidden"); tip.style.display="none"; });
 }
 
+/* ---------- tín hiệu (VN100) ---------- */
+const SG = { list:null, cache:{}, range:+store.get("sgRange","190"), exp:store.get("sgExp","0")==="1", view:"sig", sort:{k:"sig",dir:-1} };
+const SG_RANGES=[["66","3T"],["132","6T"],["190","9T"],["260","1N"]];
+const SG_LAB={rsi30:"RSI cắt lên 30", xup:"X quay lên vùng thấp", brk:"Break (thử nghiệm)", bot:"Bắt đáy T+ (thử nghiệm)"};
+const SG_EXP=new Set(["brk","bot"]);
+const fmtV = v => v==null ? "–" : v>=1e6 ? (v/1e6).toFixed(2)+" tr" : v>=1e3 ? (v/1e3).toFixed(0)+" k" : String(v);
+function sgCode(){ const p=location.hash.slice(1).split("/"); return p[0]==="signal" && p[1] ? decodeURIComponent(p[1]).toUpperCase() : null; }
+async function sgLoadList(){
+  if (SG.list) return SG.list;
+  const r=await fetch("signals.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error("HTTP "+r.status);
+  SG.list=await r.json();
+  const dl=$("#sg-list"); dl.textContent="";
+  for (const x of SG.list.rows) dl.append(el("option",{value:x.c,label:`${x.c} · ${x.n}`}));
+  return SG.list;
+}
+async function sgLoadCode(c){
+  if (!SG.cache[c]){ const r=await fetch(`tickers/${c}.json?t=${SG.list?SG.list.generated_at:""}`); if(!r.ok) throw new Error("HTTP "+r.status); SG.cache[c]=await r.json(); }
+  return SG.cache[c];
+}
+function sgOpen(raw){
+  const c=(raw||"").trim().toUpperCase(); $("#sg-err").textContent="";
+  if (!c) return;
+  if (SG.list && !SG.list.rows.some(x=>x.c===c)){ $("#sg-err").textContent=`Mã ${c} không thuộc rổ VN100 hoặc chưa có dữ liệu.`; return; }
+  if (sgCode()===c) renderSignal(); else location.hash="signal/"+c;
+}
+let sgInit=false;
+async function renderSignal(){
+  if (!sgInit){ sgInit=true;
+    segInit($("#sg-range"),SG_RANGES,String(SG.range),v=>{ SG.range=+v; store.set("sgRange",v); sgRenderChart(); });
+    segInit($("#sg-tview"),[["sig","Có tín hiệu"],["all","Tất cả VN100"]],SG.view,v=>{ SG.view=v; sgRenderTable(); });
+    const q=$("#sg-q"); q.addEventListener("keydown",e=>{ if(e.key==="Enter") sgOpen(q.value); });
+    q.addEventListener("change",()=>{ if(SG.list && SG.list.rows.some(x=>x.c===q.value.trim().toUpperCase())) sgOpen(q.value); });
+    q.addEventListener("input",()=>{ $("#sg-err").textContent=""; });
+    $("#sg-exp").checked=SG.exp; $("#sg-exp").addEventListener("change",e=>{ SG.exp=e.target.checked; store.set("sgExp",SG.exp?"1":"0"); sgRenderTable(); sgRenderChart(); });
+  }
+  try{ await sgLoadList(); }catch(e){ $("#sg-tsub").textContent="Chưa có dữ liệu tín hiệu (signals.json): "+e.message; return; }
+  sgRenderTable(); sgRenderChart();
+}
+function sgSigs(list){ return (list||[]).filter(k=>SG.exp||!SG_EXP.has(k)); }
+function sgRenderTable(){
+  const L=SG.list, tb=$("#sg-table"); tb.textContent="";
+  const stale=L.rows.filter(r=>r.stale).map(r=>r.c);
+  $("#sg-tsub").textContent=`Phiên ${dmy(L.last_date)} · ${L.n} mã có dữ liệu`+(L.missing.length?` · chưa có dữ liệu: ${L.missing.join(", ")}`:"")+(stale.length?` · không giao dịch phiên này: ${stale.join(", ")}`:"")+". Bấm một dòng để mở chart.";
+  const cols=[["c","Mã"],["sec","Ngành"],["p","Giá"],["chg","%"],["x","X"],["dx","X tăng/giảm"],["rsi","RSI 14"],["mfi","MFI 14"],["bbw","BBW %"],["sig","Tín hiệu"]];
+  let rows=L.rows.map(r=>({...r, s:sgSigs(r.sig)}));
+  if (SG.view==="sig") rows=rows.filter(r=>r.s.length);
+  const {k,dir}=SG.sort;
+  const val=r=> k==="sig" ? r.s.length*1000-(r.x??100) : r[k];
+  rows.sort((a,b)=>{ const va=val(a), vb=val(b); if(va==null) return 1; if(vb==null) return -1; return (typeof va==="string" ? va.localeCompare(vb) : va-vb)*dir; });
+  const thead=el("thead"), tr=el("tr");
+  for (const [key,lab] of cols){ const th=el("th",{class:"sortable",text:lab+(SG.sort.k===key?(SG.sort.dir>0?" ▲":" ▼"):"")});
+    if (key==="sec"||key==="sig") th.style.textAlign="left";
+    th.addEventListener("click",()=>{ SG.sort = SG.sort.k===key ? {k:key,dir:-SG.sort.dir} : {k:key,dir:(key==="c"||key==="sec")?1:-1}; sgRenderTable(); }); tr.append(th); }
+  thead.append(tr); tb.append(thead);
+  const body=el("tbody");
+  if (!rows.length){ const td=el("td",{text:"Không mã nào có tín hiệu ở phiên này.",colspan:cols.length}); td.style.textAlign="left"; td.style.color=css("--ink2"); body.append(el("tr",{},td)); }
+  for (const r of rows){
+    const t=el("tr",{class:"clk"}); t.addEventListener("click",()=>sgOpen(r.c));
+    const name=el("td",{title:r.n}); name.append(el("b",{text:r.c})); t.append(name);
+    const sec=el("td",{text:r.sec||"",style:"text-align:left;max-width:180px;overflow:hidden;text-overflow:ellipsis"}); t.append(sec);
+    t.append(el("td",{text:fmtN(r.p,2)}));
+    t.append(el("td",{text:fmtP(r.chg,2),class:r.chg>0?"pos":r.chg<0?"neg":""}));
+    t.append(el("td",{text:fmtN(r.x,1)}));
+    const dx=el("td",{text:r.dx==null?"–":r.dx>0?"▲ tăng":"▼ giảm"}); dx.style.color=r.dx>0?css("--mag"):css("--s1"); t.append(dx);
+    t.append(el("td",{text:fmtN(r.rsi,1)})); t.append(el("td",{text:fmtN(r.mfi,1)})); t.append(el("td",{text:fmtN(r.bbw,1)}));
+    const sg=el("td",{style:"text-align:left"}); for (const s of r.s) sg.append(el("span",{class:"tag t-"+s,text:SG_LAB[s]})); t.append(sg);
+    body.append(t);
+  }
+  tb.append(body);
+}
+async function sgRenderChart(){
+  const c=sgCode(), card=$("#sg-card");
+  if (!c){ card.classList.add("hide"); return; }
+  $("#sg-q").value=c;
+  if (SG.list && !SG.list.rows.some(x=>x.c===c)){ card.classList.add("hide"); $("#sg-err").textContent=`Mã ${c} không thuộc rổ VN100 hoặc chưa có dữ liệu.`; return; }
+  let D; try{ D=await sgLoadCode(c); }catch(e){ $("#sg-err").textContent=`Không tải được dữ liệu mã ${c}: ${e.message}`; return; }
+  if (sgCode()!==c) return;
+  card.classList.remove("hide");
+  const N=D.d.length, i=N-1, chg=D.cl[i-1]?(D.cl[i]/D.cl[i-1]-1)*100:null;
+  const h=$("#sg-head"); h.textContent="";
+  h.append(el("span",{class:"code",text:c}), el("span",{text:D.n,style:"color:var(--ink2)"}), el("span",{class:"px",text:fmtN(D.cl[i],2)}), el("span",{class:chg>0?"pos":chg<0?"neg":"",text:fmtP(chg,2)}));
+  const row=SG.list.rows.find(x=>x.c===c), tags=el("span"); for (const s of sgSigs(row&&row.sig)) tags.append(el("span",{class:"tag t-"+s,text:SG_LAB[s]})); h.append(tags);
+  $("#sg-sub").textContent=`${D.sec||""}${D.sec?" · ":""}Phiên ${dmy(D.d[i])} · giá điều chỉnh đầy đủ, nghìn đồng · rê chuột hoặc chạm vào chart để xem số liệu từng phiên`;
+  const n=Math.min(SG.range,N), k0=N-n;
+  multiPane($("#sg-chart"), D, k0);
+  $("#sg-note").textContent="Khung X: hồng khi X tăng, xanh khi X giảm; chấm xanh là X quay lên khi đang dưới 30. Khung RSI: mũi tên khi RSI cắt lên 30."+(SG.exp?" Tam giác hồng: Break, tam giác xanh: Bắt đáy T+ (thử nghiệm).":"");
+}
+function multiPane(host, D, k0){
+  host.textContent="";
+  const n=D.d.length-k0, sl=a=>a.slice(k0), d=sl(D.d);
+  const o=sl(D.o), hi=sl(D.h), lo=sl(D.l), cl=sl(D.cl), vol=sl(D.v), vma=sl(D.vma), X=sl(D.x), R=sl(D.rsi), M=sl(D.mfi), B=sl(D.bbw);
+  const mk={}; for (const [key,arr] of Object.entries(D.marks)) mk[key]=new Set(arr.filter(j=>j>=k0).map(j=>j-k0));
+  const W=Math.max(320,host.clientWidth), narrow=W<560;
+  const m={l:46,r:narrow?8:56}, pw=W-m.l-m.r, gap=22;
+  const panes=[{id:"x",h:narrow?120:150},{id:"p",h:narrow?240:320},{id:"rsi",h:92},{id:"mfi",h:92},{id:"bbw",h:92}];
+  let y=8; for (const p of panes){ p.t=y+14; p.b=p.t+p.h; y=p.b+gap; }
+  const H=y-gap+24;
+  const step=n>1?pw/(n-1):pw, XP=j=>m.l+(n<=1?pw/2:j*step);
+  const root=svg("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img"});
+  const grid=css("--grid"), axis=css("--axis"), ink2=css("--ink2"), up=css("--up"), down=css("--down"), mag=css("--mag"), blue=css("--s1"), surf=css("--surface");
+  const txt=(x,y,s,attrs={})=>{ const t=svg("text",{x,y,...attrs}); t.textContent=s; root.append(t); return t; };
+  const scale=(p,lo,hi)=>v=>p.t+(1-(v-lo)/(hi-lo))*p.h;
+  const hgrid=(p,Y,ticks,fmt,dashAt=[])=>{ for (const t of ticks){ const yy=Y(t); root.append(svg("line",{x1:m.l,x2:m.l+pw,y1:yy,y2:yy,stroke:dashAt.includes(t)?axis:grid,"stroke-width":1,"stroke-dasharray":dashAt.includes(t)?"4 3":""})); txt(m.l-6,yy+4,fmt(t),{"text-anchor":"end"}); } };
+  const line=(vals,Y,color,w=1.6,dash="")=>{ let s="",pen=false; for(let j=0;j<n;j++){ const v=vals[j]; if(v==null){pen=false;continue;} s+=(pen?"L":"M")+XP(j).toFixed(1)+","+Y(v).toFixed(1); pen=true; } const p=svg("path",{d:s,fill:"none",stroke:color,"stroke-width":w,"stroke-linejoin":"round"}); if(dash)p.setAttribute("stroke-dasharray",dash); root.append(p); };
+  const endLab=(p,v,Y,s,color)=>{ if(narrow||v==null) return; const yy=Math.max(p.t+8,Math.min(p.b-2,Y(v)+4)); txt(m.l+pw+6,yy,s,{style:`fill:${color};font-weight:600`}); };
+  const title=(p,s)=>txt(m.l,p.t-4,s,{style:`fill:${ink2};font-weight:600`});
+  // ---- X
+  const px=panes[0]; let R0=100; for (const v of X) if(v!=null) R0=Math.max(R0,Math.abs(v)*1.05);
+  const YX=scale(px,-R0,R0);
+  hgrid(px,YX,[-100,-50,-30,0,30,50,100].filter(t=>Math.abs(t)<=R0),v=>String(v),[30,-30]);
+  root.append(svg("line",{x1:m.l,x2:m.l+pw,y1:YX(0),y2:YX(0),stroke:axis}));
+  for (const sgn of [1,-1]) for (let j=1;j<n;j++){ if(X[j]==null||X[j-1]==null) continue;
+    root.append(svg("line",{x1:XP(j-1),y1:YX(sgn*X[j-1]),x2:XP(j),y2:YX(sgn*X[j]),stroke:X[j]>X[j-1]?mag:blue,"stroke-width":2,"stroke-linecap":"round"})); }
+  for (const j of mk.xup||[]) root.append(svg("circle",{cx:XP(j),cy:YX(X[j]),r:3.5,fill:up,stroke:surf,"stroke-width":1.2}));
+  const xl=X[n-1], xc=n>1&&X[n-1]>X[n-2]?mag:blue;
+  const tt=txt(m.l,px.t-4,"",{style:`font-weight:600`}); tt.textContent=`X = ${fmtN(xl,2)}`; tt.style.fill=xc;
+  endLab(px,xl,YX,fmtN(xl,1),xc); if (Math.abs(YX(xl)-YX(-xl))>14) endLab(px,-xl,YX,fmtN(-xl,1),xc);
+  // ---- giá + khối lượng
+  const pp=panes[1]; let pl=Infinity, ph=-Infinity; for(let j=0;j<n;j++){ if(lo[j]<pl)pl=lo[j]; if(hi[j]>ph)ph=hi[j]; }
+  const span=ph-pl||1; const plo=pl-span*0.22, phi=ph+span*0.05, YP=scale(pp,plo,phi);
+  hgrid(pp,YP,niceTicks(pl,ph,6),v=>v>=100?v.toFixed(0):v.toFixed(1));
+  let vmax=0; for(let j=0;j<n;j++) vmax=Math.max(vmax,vol[j]||0);
+  const vh=pp.h*0.18, YV=v=>pp.b-(v/(vmax||1))*vh, bw=Math.max(1,Math.min(9,step*0.62));
+  for(let j=0;j<n;j++){ const isUp=cl[j]>=o[j]; root.append(svg("rect",{x:XP(j)-bw/2,y:YV(vol[j]),width:bw,height:Math.max(0.5,pp.b-YV(vol[j])),fill:isUp?up:down,opacity:.22})); }
+  line(vma.map(v=>v==null?null:v),YV,ink2,1,"3 2");
+  for(let j=0;j<n;j++){ const isUp=cl[j]>=o[j], col=isUp?up:down, x=XP(j);
+    root.append(svg("line",{x1:x,x2:x,y1:YP(hi[j]),y2:YP(lo[j]),stroke:col,"stroke-width":1}));
+    const y1=YP(Math.max(o[j],cl[j])), y2=YP(Math.min(o[j],cl[j]));
+    root.append(svg("rect",{x:x-bw/2,y:y1,width:bw,height:Math.max(1,y2-y1),fill:col})); }
+  if (SG.exp){ const tri=(j,color)=>{ const x=XP(j), yy=YP(lo[j])+6; root.append(svg("path",{d:`M${x},${yy}l4.5,8h-9z`,fill:color})); };
+    for (const j of mk.brk||[]) tri(j,mag); for (const j of mk.bot||[]) tri(j,up); }
+  title(pp,narrow?"Giá và khối lượng":"Giá (nến) và khối lượng (cột mờ, nét đứt: trung bình 20 phiên)");
+  endLab(pp,cl[n-1],YP,fmtN(cl[n-1],2),css("--ink"));
+  // ---- RSI, MFI, BBW
+  const osc=(p,vals,lab,lines,color)=>{ const Y=scale(p,0,100); hgrid(p,Y,[0,...lines,100],v=>String(v),lines); line(vals,Y,color,1.6); title(p,`${lab} ${fmtN(vals[n-1],1)}`); endLab(p,vals[n-1],Y,fmtN(vals[n-1],1),color); return Y; };
+  const YR=osc(panes[2],R,"RSI(14)",[30,70],css("--s7"));
+  for (const j of mk.rsi30||[]){ const x=XP(j), yy=YR(30)+4; root.append(svg("path",{d:`M${x},${yy}l4.5,8h-2.5v5h-4v-5h-2.5z`,fill:up})); }
+  osc(panes[3],M,"MFI(14)",[20,80],css("--s3"));
+  const pb=panes[4]; let bl=Infinity,bh=-Infinity; for(const v of B) if(v!=null){ if(v<bl)bl=v; if(v>bh)bh=v; }
+  if (!isFinite(bl)){ bl=0; bh=1; } const bp=(bh-bl)*0.08||1, YB=scale(pb,Math.max(0,bl-bp),bh+bp);
+  hgrid(pb,YB,niceTicks(Math.max(0,bl-bp),bh+bp,4),v=>v.toFixed(0)); line(B,YB,css("--s2"),1.6);
+  title(pb,`BBW(20, 2) ${fmtN(B[n-1],1)}%`); endLab(pb,B[n-1],YB,fmtN(B[n-1],1),css("--s2"));
+  // ---- trục ngày
+  const sd=(new Date(d[n-1])-new Date(d[0]))/864e5; let lastKey=null,lastX=-99;
+  for (let j=0;j<n;j++){ const key=sd>150?d[j].slice(0,7):d[j].slice(0,7)+(d[j].slice(8)<"16"?"a":"b");
+    if (key!==lastKey){ lastKey=key; if(j===0) continue; const x=XP(j); if(x-lastX>46){ lastX=x; txt(x,H-6,sd>150?`${d[j].slice(5,7)}/${d[j].slice(2,4)}`:`${d[j].slice(8,10)}/${d[j].slice(5,7)}`,{"text-anchor":"middle"});
+      for (const p of panes) root.append(svg("line",{x1:x,x2:x,y1:p.t,y2:p.b,stroke:grid,"stroke-width":1,opacity:.6})); } } }
+  // ---- hover
+  const cross=svg("line",{y1:panes[0].t,y2:panes[panes.length-1].b,stroke:axis,"stroke-width":1,visibility:"hidden"}); root.append(cross);
+  const hit=svg("rect",{x:m.l,y:panes[0].t,width:pw,height:panes[panes.length-1].b-panes[0].t,fill:"transparent"}); root.append(hit);
+  const tip=el("div",{class:"tip"}); host.append(root,tip);
+  const show=ev=>{ const r=root.getBoundingClientRect(), xx=(ev.clientX-r.left)*(W/r.width); const j=Math.max(0,Math.min(n-1,Math.round((xx-m.l)/step)));
+    cross.setAttribute("x1",XP(j)); cross.setAttribute("x2",XP(j)); cross.setAttribute("visibility","visible");
+    const ch=j>0?(cl[j]/cl[j-1]-1)*100:(k0>0&&D.cl[k0-1]?(cl[0]/D.cl[k0-1]-1)*100:null);
+    tip.textContent=""; tip.append(el("div",{class:"d",text:dmy(d[j])}));
+    const rowT=(lab,val,color)=>{ const i=el("i"); if(color) i.style.borderTopColor=color; else i.style.border="0"; tip.append(el("div",{class:"r"},i,el("span",{text:lab}),el("b",{text:val}))); };
+    rowT("Mở · Cao",`${fmtN(o[j],2)} · ${fmtN(hi[j],2)}`); rowT("Thấp · Đóng",`${fmtN(lo[j],2)} · ${fmtN(cl[j],2)}`); rowT("Thay đổi",fmtP(ch,2)); rowT("Khối lượng",fmtV(vol[j]));
+    rowT("X",fmtN(X[j],2),j>0&&X[j]>X[j-1]?mag:blue); rowT("RSI(14)",fmtN(R[j],1),css("--s7")); rowT("MFI(14)",fmtN(M[j],1),css("--s3")); rowT("BBW",fmtN(B[j],1)+"%",css("--s2"));
+    const sigs=Object.keys(mk).filter(key=>mk[key].has(j)&&(SG.exp||!SG_EXP.has(key))); if(sigs.length) tip.append(el("div",{class:"d",text:sigs.map(key=>SG_LAB[key]).join(" · "),style:"margin:4px 0 0"}));
+    tip.style.display="block"; const tw=tip.offsetWidth, hx=XP(j)*(r.width/W);
+    tip.style.left=(hx+14+tw>r.width?Math.max(0,hx-tw-14):hx+14)+"px"; tip.style.top=(panes[1].t*(r.height/H))+"px"; };
+  hit.addEventListener("pointermove",show); hit.addEventListener("pointerdown",show);
+  hit.addEventListener("pointerleave",()=>{ cross.setAttribute("visibility","hidden"); tip.style.display="none"; });
+}
+
 /* ---------- boot ---------- */
-const RENDER={index:renderIndex, sector:()=>{renderSectorNow();renderSectorHist();}, sma:renderSma, flow:renderFlow, vix:renderVix};
-function currentTab(){ const h=location.hash.replace("#",""); return RENDER[h]?h:"index"; }
+const RENDER={index:renderIndex, sector:()=>{renderSectorNow();renderSectorHist();}, sma:renderSma, flow:renderFlow, vix:renderVix, signal:renderSignal};
+function currentTab(){ const h=location.hash.replace("#","").split("/")[0]; return RENDER[h]?h:"index"; }
 function showTab(){ const t=currentTab(); $$("nav a").forEach(a=>a.classList.toggle("on",a.dataset.tab===t)); $$("section[id^=tab-]").forEach(s=>s.classList.toggle("hide",s.id!=="tab-"+t)); if(DATA) RENDER[t](); }
 function setBase(b){ state.base=b; store.set("base",b); $$("[data-base]").forEach(h=>$$("button",h).forEach(x=>x.classList.toggle("on",x.dataset.v===b))); RENDER[currentTab()](); }
 async function boot(){
