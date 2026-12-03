@@ -587,6 +587,15 @@
    "type": "STOCKDIV"
   }
  ],
+ "AMY": [
+  {
+   "dividend": 2000.0,
+   "effectiveDate": "2026-12-08",
+   "note": "Trả cổ tức năm 2026 (2000 đ/cp)",
+   "ratio": 20.0,
+   "type": "DIVIDEND"
+  }
+ ],
  "ANT": [
   {
    "effectiveDate": "2023-07-28",
@@ -10963,6 +10972,12 @@
    "note": "Phát hành 200,000,000 cp cho CĐHH, giá 10000 đ/cp",
    "ratio": 67.23,
    "type": "ISSUE"
+  },
+  {
+   "effectiveDate": "2026-12-04",
+   "note": "Trả cổ tức năm 2025, tỷ lệ 100:10",
+   "ratio": 10.0,
+   "type": "STOCKDIV"
   }
  ],
  "SKG": [
