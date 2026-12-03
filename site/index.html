@@ -305,6 +305,13 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
   <div class="filters">
     <input type="search" id="sg-q" list="sg-list" placeholder="Gõ mã VN100, ví dụ BSR" autocomplete="off" spellcheck="false" style="width:220px;text-transform:uppercase" aria-label="Mã cổ phiếu">
     <datalist id="sg-list"></datalist>
+    <div class="seg" id="sg-nav">
+      <button type="button" id="sg-prev" title="Mã trước theo thứ tự A–Z (phím ←)" aria-label="Mã trước">◀</button>
+      <button type="button" id="sg-next" title="Mã tiếp theo theo thứ tự A–Z (phím →)">Tiếp ▶</button>
+      <button type="button" id="sg-play" title="Tự chuyển sang mã tiếp theo sau mỗi vài giây">⏵ Tự chạy</button>
+    </div>
+    <select id="sg-speed" title="Thời gian dừng ở mỗi mã khi tự chạy" aria-label="Tốc độ tự chạy"><option value="3">3 giây</option><option value="5">5 giây</option><option value="8">8 giây</option></select>
+    <span class="asof" id="sg-pos"></span>
     <div class="seg" id="sg-range"></div>
     <label class="chk"><input type="checkbox" id="sg-exp"> Hiện tín hiệu thử nghiệm</label>
     <span class="sg-err" id="sg-err"></span>
@@ -813,6 +820,14 @@ function sgOpen(raw){
   if (SG.list && !SG.list.rows.some(x=>x.c===c)){ $("#sg-err").textContent=`Mã ${c} không thuộc rổ VN100 hoặc chưa có dữ liệu.`; return; }
   if (sgCode()===c) renderSignal(); else location.hash="signal/"+c;
 }
+function sgOrder(){ return SG.list ? SG.list.rows.map(r=>r.c).sort() : []; }
+function sgNeighbor(d){ const L=sgOrder(); if(!L.length) return null; const i=L.indexOf(sgCode()); return i<0 ? (d>0?L[0]:L[L.length-1]) : L[(i+d+L.length)%L.length]; }
+function sgStep(d){ const c=sgNeighbor(d); if(c){ $("#sg-err").textContent=""; location.hash="signal/"+c; } }
+function sgPlay(on){
+  clearInterval(SG.timer); SG.timer=null;
+  const b=$("#sg-play"); b.classList.toggle("on",on); b.textContent=on?"■ Dừng":"⏵ Tự chạy";
+  if (on){ if(!sgCode()) sgStep(1); SG.timer=setInterval(()=>{ if(currentTab()!=="signal"){ sgPlay(false); return; } sgStep(1); }, (+$("#sg-speed").value||5)*1000); }
+}
 let sgInit=false;
 async function renderSignal(){
   if (!sgInit){ sgInit=true;
@@ -820,7 +835,13 @@ async function renderSignal(){
     segInit($("#sg-tview"),[["sig","Có tín hiệu"],["all","Tất cả VN100"]],SG.view,v=>{ SG.view=v; sgRenderTable(); });
     const q=$("#sg-q"); q.addEventListener("keydown",e=>{ if(e.key==="Enter") sgOpen(q.value); });
     q.addEventListener("change",()=>{ if(SG.list && SG.list.rows.some(x=>x.c===q.value.trim().toUpperCase())) sgOpen(q.value); });
-    q.addEventListener("input",()=>{ $("#sg-err").textContent=""; });
+    q.addEventListener("input",()=>{ $("#sg-err").textContent=""; if(SG.timer) sgPlay(false); });
+    $("#sg-prev").addEventListener("click",()=>sgStep(-1));
+    $("#sg-next").addEventListener("click",()=>sgStep(1));
+    $("#sg-play").addEventListener("click",()=>sgPlay(!SG.timer));
+    const sp=$("#sg-speed"); sp.value=store.get("sgSpeed","5"); sp.addEventListener("change",()=>{ store.set("sgSpeed",sp.value); if(SG.timer) sgPlay(true); });
+    document.addEventListener("keydown",e=>{ if(currentTab()!=="signal"||e.altKey||e.ctrlKey||e.metaKey) return; const t=e.target.tagName; if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA") return;
+      if(e.key==="ArrowRight"){ e.preventDefault(); sgStep(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); sgStep(-1); } });
     $("#sg-exp").checked=SG.exp; $("#sg-exp").addEventListener("change",e=>{ SG.exp=e.target.checked; store.set("sgExp",SG.exp?"1":"0"); sgRenderTable(); sgRenderChart(); });
   }
   try{ await sgLoadList(); }catch(e){ $("#sg-tsub").textContent="Chưa có dữ liệu tín hiệu (signals.json): "+e.message; return; }
@@ -860,12 +881,14 @@ function sgRenderTable(){
 }
 async function sgRenderChart(){
   const c=sgCode(), card=$("#sg-card");
-  if (!c){ card.classList.add("hide"); return; }
+  if (!c){ card.classList.add("hide"); $("#sg-pos").textContent=""; return; }
   $("#sg-q").value=c;
   if (SG.list && !SG.list.rows.some(x=>x.c===c)){ card.classList.add("hide"); $("#sg-err").textContent=`Mã ${c} không thuộc rổ VN100 hoặc chưa có dữ liệu.`; return; }
   let D; try{ D=await sgLoadCode(c); }catch(e){ $("#sg-err").textContent=`Không tải được dữ liệu mã ${c}: ${e.message}`; return; }
   if (sgCode()!==c) return;
   card.classList.remove("hide");
+  const ord=sgOrder(); $("#sg-pos").textContent=ord.length?`${ord.indexOf(c)+1}/${ord.length} · A–Z`:"";
+  const nx=sgNeighbor(1); if(nx&&nx!==c) sgLoadCode(nx).catch(()=>{});
   const N=D.d.length, i=N-1, chg=D.cl[i-1]?(D.cl[i]/D.cl[i-1]-1)*100:null;
   const h=$("#sg-head"); h.textContent="";
   h.append(el("span",{class:"code",text:c}), el("span",{text:D.n,style:"color:var(--ink2)"}), el("span",{class:"px",text:fmtN(D.cl[i],2)}), el("span",{class:chg>0?"pos":chg<0?"neg":"",text:fmtP(chg,2)}));
