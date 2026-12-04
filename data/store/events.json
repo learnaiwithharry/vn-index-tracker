@@ -3479,6 +3479,12 @@
    "note": "Trả cổ tức năm 2025 (1400 đ/cp)",
    "ratio": 14.0,
    "type": "DIVIDEND"
+  },
+  {
+   "effectiveDate": "2026-12-09",
+   "note": "Tỷ lệ 100:100",
+   "ratio": 100.0,
+   "type": "KINDDIV"
   }
  ],
  "DQC": [
