@@ -9,7 +9,7 @@ Chỉ báo:
 - X   = DEMA(DEMA(Stoch %K(10), alpha=0.20), alpha=0.13); Stoch %K(10) = 100*(C-LLV(L,10))/(HHV(H,10)-LLV(L,10)).
         DEMA(x, a) = 2*EMA(x) - EMA(EMA(x)), EMA hệ số a (a=0.20 tương đương EMA 9 phiên; a=0.13 ~ 14,4 phiên).
         Tái lập từ chart tham khảo: khớp nhãn giá trị cuối của 7 mã đối chiếu tới +-0.06 điểm.
-- RSI(14) kiểu Wilder; MFI(14); BBW = độ rộng dải Bollinger(20, 2) = 4*độ lệch chuẩn/SMA20*100 (%).
+- SMA50, SMA200 của giá đóng cửa điều chỉnh; RSI(14) kiểu Wilder; MFI(14); BBW = độ rộng dải Bollinger(20, 2) = 4*độ lệch chuẩn/SMA20*100 (%).
 - Tín hiệu: RSI(14) cắt lên 30; X quay đầu tăng khi đang dưới 30.
   Thử nghiệm (chưa chốt luật): "Break", "Bắt đáy T+".
 """
@@ -114,6 +114,8 @@ def compute_code(d):
     M = mfi(c, h, l, va, 14)
     B = bbw(c, 20, 2.0)
     vma = pd.Series(va).rolling(20, min_periods=5).mean().values
+    s50 = pd.Series(c).rolling(50, min_periods=50).mean().values
+    s200 = pd.Series(c).rolling(200, min_periods=200).mean().values
     pc = np.r_[np.nan, c[:-1]]
     ret = (c / pc - 1) * 100
     dX = np.r_[np.nan, np.diff(X)]
@@ -130,7 +132,7 @@ def compute_code(d):
     }
     for k in sig:
         sig[k] = np.nan_to_num(sig[k], nan=0).astype(bool)
-    return dict(o=o, h=h, l=l, c=c, va=va, vma=vma, X=X, R=R, M=M, B=B, ret=ret, dX=dX, sig=sig)
+    return dict(o=o, h=h, l=l, c=c, va=va, vma=vma, s50=s50, s200=s200, X=X, R=R, M=M, B=B, ret=ret, dX=dX, sig=sig)
 
 
 def main():
@@ -161,6 +163,7 @@ def main():
             "d": dates[k0:],
             "o": r2(r["o"][sl], 3), "h": r2(r["h"][sl], 3), "l": r2(r["l"][sl], 3), "cl": r2(r["c"][sl], 3),
             "v": [int(round(x)) for x in r["va"][sl]], "vma": r2(r["vma"][sl], 0),
+            "sma50": r2(r["s50"][sl], 3), "sma200": r2(r["s200"][sl], 3),
             "x": r2(r["X"][sl]), "rsi": r2(r["R"][sl]), "mfi": r2(r["M"][sl]), "bbw": r2(r["B"][sl]),
             "marks": marks,
         }

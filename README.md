@@ -6,7 +6,7 @@ Trang theo dõi cá nhân, tự cập nhật sau mỗi phiên giao dịch:
 - **Sector Rotation** – hiệu suất 18 nhóm ngành (ICB cấp 2 theo FiinPro) so với các chỉ số.
 - **Tracking SMA** – vị trí của chỉ số, từng ngành và từng mã so với SMA20, SMA50, SMA200.
 - **Money Flow** – bảng biến động giá phiên gần nhất, 5 phiên gần nhất và 22 phiên gần nhất của VN30 và từng ngành.
-- **Tín hiệu** – gõ một mã thuộc rổ VN100 để xem khung X, nến kèm khối lượng, RSI(14), MFI(14), độ rộng dải Bollinger; kèm bảng các mã có tín hiệu ở phiên gần nhất.
+- **Tín hiệu** – gõ một mã thuộc rổ VN100 (hoặc bấm "Mã tiếp theo" để đi lần lượt A–Z) để xem khung X, nến kèm SMA50/SMA200, khối lượng, RSI(14), MFI(14), độ rộng dải Bollinger; kèm bảng các mã có tín hiệu ở phiên gần nhất.
 
 ## Cách hoạt động
 
@@ -44,6 +44,11 @@ chạy một lần rồi sửa lại.
 - VN-Index không gồm Vingroup: `r_ex = (r_VNIndex − w × r_Vin) / (1 − w)`, với `r_VNIndex` là biến động của chỉ số
   chính thức và `w` là tỷ trọng vốn hóa của nhóm ở phiên trước.
 - Thứ tự cột ngành ở tab Money Flow được chốt theo vốn hóa ngày 13/11/2026 (`data/sector_order.json`).
+
+## Độ rộng thị trường (tab Tracking SMA)
+
+Tỷ lệ % số mã cổ phiếu HOSE có giá đóng cửa (điều chỉnh đầy đủ) nằm trên SMA20/50/100/200 của chính nó, theo từng phiên;
+chỉ tính các mã đã đủ số phiên và đang niêm yết trên HOSE ở phiên đó. Lịch sử chỉ gồm các mã có trong kho dữ liệu.
 
 ## Tab Tín hiệu
 
