@@ -275,6 +275,20 @@ def main():
     idx_sma.append({"name": "VN-Index không gồm Vingroup", "close": round(float(exvin.iloc[-1]), 2), "g": sma_gaps(exvin)})
     sec_sma = [{"name": s, "g": sma_gaps(sec_levels[s])} for s in order]
 
+    # ---------- Độ rộng thị trường (market breadth): % mã HOSE đóng cửa trên SMA20/50/100/200
+    # Giá điều chỉnh đầy đủ (tích lũy r_adj); chỉ tính các phiên mã đang niêm yết trên HOSE; mỗi mã cần đủ n phiên.
+    Bm = df.loc[df["fl"] == "H", ["code", "date", "r_adj"]].copy()
+    Bm["lv"] = (1 + Bm["r_adj"].fillna(0.0)).groupby(Bm["code"], sort=False).cumprod()
+    breadth = {"n": {}}
+    for nn in (20, 50, 100, 200):
+        sm = Bm.groupby("code", sort=False)["lv"].transform(lambda s, k=nn: s.rolling(k, min_periods=k).mean())
+        ok = sm.notna()
+        gg = pd.DataFrame({"date": Bm["date"], "a": (Bm["lv"] > sm) & ok, "ok": ok}).groupby("date")[["a", "ok"]].sum()
+        pct = (gg["a"] / gg["ok"].where(gg["ok"] >= 30) * 100).reindex(dates)
+        breadth[f"p{nn}"] = rnd(pct, 1)
+        if last in gg.index:
+            breadth["n"][str(nn)] = [int(gg.loc[last, "a"]), int(gg.loc[last, "ok"])]
+
     # ---------- Money flow
     def dmy(d):
         return f"{d[8:10]}/{d[5:7]}/{d[:4]}"
@@ -326,6 +340,7 @@ def main():
         "sectors": sec_series,
         "order": order,
         "sma": {"idx": idx_sma, "sec": sec_sma},
+        "breadth": breadth,
         "stocks": stocks,
         "vn30": [c for c in meta.get("VN30", []) if c in set(codes_live)],
         "vn100": [c for c in meta.get("VN100", []) if c in set(codes_live)],

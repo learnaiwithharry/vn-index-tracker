@@ -97,8 +97,9 @@ def index_members():
 
 # ---------------------------------------------------------------- per-code fetch
 def fetch_prices(code, start):
+    """Trả (px, oh): px cho kho data/store/px; oh = giá điều chỉnh đầy đủ + khối lượng cho kho data/store/ohlc."""
     rows = vnd_all("stock_prices", f"code:{code}~date:gte:{start}", "date:asc")
-    out = {}
+    out, oh = {}, {}
     for r in rows:
         if r.get("close") in (None, 0):
             continue
@@ -106,7 +107,10 @@ def fetch_prices(code, start):
         fl = {"HOSE": "H", "HNX": "N", "UPCOM": "U"}.get(r.get("floor"), "O")
         out[r["date"]] = [fl, r["close"], r.get("basicPrice") or "", r.get("ceilingPrice") or "", r.get("floorPrice") or "",
                           round(val / 1e9, 3)]
-    return out
+        o, h, l, c = (r.get(k) for k in ("adOpen", "adHigh", "adLow", "adClose"))
+        if all(v not in (None, 0) for v in (o, h, l, c)):
+            oh[r["date"]] = [o, h, l, c, int(r.get("nmVolume") or 0), r["close"]]
+    return out, oh
 
 
 def fetch_mcap(code, start):
@@ -224,6 +228,58 @@ def save_month(ym, d):
     return True
 
 
+# Kho OHLCV đã điều chỉnh đầy đủ (chia tách, thưởng, cổ tức cổ phiếu VÀ cổ tức tiền mặt) cho rổ VN100.
+# Mỗi mã một file vì mỗi lần có sự kiện quyền, toàn bộ lịch sử giá điều chỉnh của mã đó thay đổi.
+OHLC_HEADER = ["date", "o", "h", "l", "c", "v", "craw"]   # o,h,l,c: giá điều chỉnh; v: KL khớp lệnh; craw: giá đóng cửa gốc
+OHLC_TOL = 3e-4   # lệch tương đối của giá điều chỉnh ở các phiên cũ => nguồn vừa điều chỉnh lại => tải lại toàn bộ
+
+
+def ohlc_path(code):
+    return os.path.join(STORE, "ohlc", f"{code}.csv")
+
+
+def load_ohlc(code):
+    p = ohlc_path(code)
+    d = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            for r in csv.reader(f):
+                if r and r[0] != "date":
+                    d[r[0]] = r[1:]
+    return d
+
+
+def save_ohlc(code, d):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(OHLC_HEADER)
+    for k in sorted(d):
+        w.writerow([k] + d[k])
+    txt = buf.getvalue()
+    p = ohlc_path(code)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    if os.path.exists(p) and open(p, encoding="utf-8").read() == txt:
+        return False
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(txt)
+    return True
+
+
+def ohlc_rows(oh, skip_date=None):
+    return {d: [fmt(v[0]), fmt(v[1]), fmt(v[2]), fmt(v[3]), str(int(v[4])), fmt(v[5])]
+            for d, v in oh.items() if d != skip_date}
+
+
+def ohlc_stale(old, oh):
+    """True nếu giá điều chỉnh của các phiên đã lưu khác với nguồn (nguồn đã điều chỉnh lại sau sự kiện quyền)."""
+    for d, v in oh.items():
+        if d in old and old[d][3] not in ("", None):
+            c_old = float(old[d][3])
+            if c_old > 0 and abs(float(v[3]) / c_old - 1) > OHLC_TOL:
+                return True
+    return False
+
+
 def read_json(p, default):
     try:
         with open(p, encoding="utf-8") as f:
@@ -269,12 +325,21 @@ def main():
     codes = sorted(known | set(listed))
     print(f"universe: {len(codes)} mã (file ngành {len(sectors)}, niêm yết theo VND {len(listed)}, mới {new_codes})")
 
-    # ---- prices + mcap
+    # ---- prices + mcap (+ OHLCV điều chỉnh cho VN100)
+    vn100 = set(meta.get("VN100", []))
+    skip_today = None if session_closed else today
+
     def work(code):
         s = a.start if (full or code in new_codes) else start
         res = {"code": code}
         try:
-            res["px"] = fetch_prices(code, s)
+            res["px"], oh = fetch_prices(code, s)
+            if code in vn100:
+                old = load_ohlc(code)
+                need_full = full or s == a.start or not old or ohlc_stale(old, oh)
+                if need_full and s != a.start:
+                    _, oh = fetch_prices(code, a.start)
+                res["oh"], res["oh_full"] = oh, need_full
         except Exception as e:  # noqa
             res["err_px"] = str(e)
         try:
@@ -321,6 +386,21 @@ def main():
                 max_date = d
     changed = [ym for ym in sorted(by_month) if save_month(ym, by_month[ym])]
     print(f"rows={n_rows} months changed={len(changed)} last_date={max_date}")
+
+    # ---- OHLCV điều chỉnh (VN100)
+    n_oh, n_full = 0, []
+    for r in results:
+        if "oh" not in r or not r["oh"]:
+            continue
+        new = ohlc_rows(r["oh"], skip_today)
+        if r["oh_full"]:
+            cur = new
+            n_full.append(r["code"])
+        else:
+            cur = load_ohlc(r["code"])
+            cur.update(new)
+        n_oh += save_ohlc(r["code"], cur)
+    print(f"ohlc: {n_oh} mã thay đổi; tải lại toàn bộ lịch sử: {len(n_full)} mã {n_full[:12]}")
 
     # ---- events
     ev_p = os.path.join(STORE, "events.json")

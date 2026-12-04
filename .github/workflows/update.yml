@@ -46,6 +46,9 @@ jobs:
         run: python scripts/fetch.py
       - name: Tính toán
         run: python scripts/compute.py
+      - name: Tính tín hiệu VN100
+        continue-on-error: true
+        run: python scripts/signals.py
       - name: Lưu dữ liệu vào repo
         run: |
           git config user.name "github-actions[bot]"
