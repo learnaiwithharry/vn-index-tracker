@@ -7606,6 +7606,12 @@
    "note": "Tỷ lệ 100:20",
    "ratio": 20.0,
    "type": "KINDDIV"
+  },
+  {
+   "effectiveDate": "2026-12-08",
+   "note": "Phát hành 936,000,000 cp cho CĐHH, giá 10000 đ/cp",
+   "ratio": 25.0,
+   "type": "ISSUE"
   }
  ],
  "MSH": [
