@@ -231,6 +231,8 @@ def save_month(ym, d):
 # Kho OHLCV đã điều chỉnh đầy đủ (chia tách, thưởng, cổ tức cổ phiếu VÀ cổ tức tiền mặt) cho rổ VN100.
 # Mỗi mã một file vì mỗi lần có sự kiện quyền, toàn bộ lịch sử giá điều chỉnh của mã đó thay đổi.
 OHLC_HEADER = ["date", "o", "h", "l", "c", "v", "craw"]   # o,h,l,c: giá điều chỉnh; v: KL khớp lệnh; craw: giá đóng cửa gốc
+# Mã ngoài VN100 vẫn cần cho tab Tín hiệu (không thuộc kho px, không vào các tab khác)
+OHLC_EXTRA = ["MSR"]
 OHLC_TOL = 3e-4   # lệch tương đối của giá điều chỉnh ở các phiên cũ => nguồn vừa điều chỉnh lại => tải lại toàn bộ
 
 
@@ -400,6 +402,25 @@ def main():
             cur = load_ohlc(r["code"])
             cur.update(new)
         n_oh += save_ohlc(r["code"], cur)
+    # mã bổ sung ngoài VN100 (vd MSR trên UPCoM): chỉ tải OHLCV, không ghi vào kho px
+    done = {r["code"] for r in results if r.get("oh")}
+    for code in OHLC_EXTRA:
+        if code in done:
+            continue
+        try:
+            old = load_ohlc(code)
+            _, oh = fetch_prices(code, a.start if (full or not old) else start)
+            if old and not full and ohlc_stale(old, oh):
+                _, oh = fetch_prices(code, a.start)
+                old = {}
+                n_full.append(code)
+            elif not old:
+                n_full.append(code)
+            cur = dict(old)
+            cur.update(ohlc_rows(oh, skip_today))
+            n_oh += save_ohlc(code, cur)
+        except Exception as e:  # noqa
+            print(f"ohlc {code}: lỗi {e}")
     print(f"ohlc: {n_oh} mã thay đổi; tải lại toàn bộ lịch sử: {len(n_full)} mã {n_full[:12]}")
 
     # ---- events

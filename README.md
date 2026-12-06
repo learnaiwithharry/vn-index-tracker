@@ -47,8 +47,14 @@ chạy một lần rồi sửa lại.
 
 ## Độ rộng thị trường (tab Tracking SMA)
 
-Tỷ lệ % số mã cổ phiếu HOSE có giá đóng cửa (điều chỉnh đầy đủ) nằm trên SMA20/50/100/200 của chính nó, theo từng phiên;
+Tỷ lệ % số mã cổ phiếu HOSE có giá đóng cửa (điều chỉnh đầy đủ) nằm trên SMA20/50/200 của chính nó, theo từng phiên;
 chỉ tính các mã đã đủ số phiên và đang niêm yết trên HOSE ở phiên đó. Lịch sử chỉ gồm các mã có trong kho dữ liệu.
+
+## Ngành mạnh hơn thị trường (tab Tracking SMA)
+
+RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 × RS / SMA50(RS); RS-Momentum = 100 × RS-Ratio / RS-Ratio
+10 phiên trước. Bốn ô: Dẫn dắt, Suy yếu, Tụt hậu, Cải thiện. "Mạnh lên sớm": ở ô Cải thiện (hoặc vừa vào Dẫn dắt trong
+10 phiên), tỷ lệ mã trên SMA20 tăng so với 5 phiên trước và cao hơn toàn thị trường.
 
 ## Tab Tín hiệu
 
@@ -57,6 +63,8 @@ chỉ tính các mã đã đủ số phiên và đang niêm yết trên HOSE ở
 - **RSI(14)** kiểu Wilder; **MFI(14)**; **BBW** = (dải trên − dải dưới) / SMA20 × 100 của dải Bollinger(20, 2).
 - Tín hiệu: RSI(14) cắt lên 30; X quay đầu tăng khi đang dưới 30. Hai tín hiệu "Break" và "Bắt đáy T+" là thử nghiệm,
   mặc định ẩn trên trang.
+- Có thanh trượt để xem lùi về quá khứ tới 31/03/2020; huy hiệu xanh/đỏ cho biết SMA50 nằm trên/dưới SMA200 ở phiên
+  cuối khung đang xem (nền đặc khi cắt nhau đúng phiên đó). Ngoài VN100 có thêm mã MSR.
 - Tất cả tính trên giá điều chỉnh đầy đủ của VNDirect (`adOpen/adHigh/adLow/adClose`), khác với quy ước chỉ số giá
   dùng ở các tab còn lại.
 

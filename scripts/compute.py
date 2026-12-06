@@ -267,6 +267,7 @@ def main():
         g = sma_gaps(a)
         lr = lastrow.loc[c]
         stocks.append({"c": c, "n": names.get(c, c), "s": sec_index[sec_of[c]], "p": round(float(lr["close"]), 2),
+                       "r": round(float(lr["r_adj"]) * 100, 2) if np.isfinite(lr["r_adj"]) else None,
                        "m": round(float(lr["sh"] * lr["close"]), 0) if np.isfinite(lr["sh"]) else None, "g": g})
     idx_sma = []
     for nm, lab in (("VNINDEX", "VN-Index"), ("VN30", "VN30"), ("VN100", "VN100")):
@@ -275,12 +276,12 @@ def main():
     idx_sma.append({"name": "VN-Index không gồm Vingroup", "close": round(float(exvin.iloc[-1]), 2), "g": sma_gaps(exvin)})
     sec_sma = [{"name": s, "g": sma_gaps(sec_levels[s])} for s in order]
 
-    # ---------- Độ rộng thị trường (market breadth): % mã HOSE đóng cửa trên SMA20/50/100/200
+    # ---------- Độ rộng thị trường (market breadth): % mã HOSE đóng cửa trên SMA20/50/200
     # Giá điều chỉnh đầy đủ (tích lũy r_adj); chỉ tính các phiên mã đang niêm yết trên HOSE; mỗi mã cần đủ n phiên.
     Bm = df.loc[df["fl"] == "H", ["code", "date", "r_adj"]].copy()
     Bm["lv"] = (1 + Bm["r_adj"].fillna(0.0)).groupby(Bm["code"], sort=False).cumprod()
     breadth = {"n": {}}
-    for nn in (20, 50, 100, 200):
+    for nn in (20, 50, 200):
         sm = Bm.groupby("code", sort=False)["lv"].transform(lambda s, k=nn: s.rolling(k, min_periods=k).mean())
         ok = sm.notna()
         gg = pd.DataFrame({"date": Bm["date"], "a": (Bm["lv"] > sm) & ok, "ok": ok}).groupby("date")[["a", "ok"]].sum()
@@ -288,6 +289,48 @@ def main():
         breadth[f"p{nn}"] = rnd(pct, 1)
         if last in gg.index:
             breadth["n"][str(nn)] = [int(gg.loc[last, "a"]), int(gg.loc[last, "ok"])]
+
+    # ---------- Ngành nào đang mạnh hơn thị trường: sức mạnh tương đối kiểu RRG + độ rộng trong ngành
+    # RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 * RS / SMA50(RS); RS-Momentum = 100 * RS-Ratio / RS-Ratio 10 phiên trước.
+    vni = idx["VNINDEX"].reindex(dates).ffill()
+    Dg = D[["code", "date", "adj"]].copy()
+    Dg["sec"] = Dg["code"].map(sec_of)
+    for k in (20, 50):
+        smk = Dg.groupby("code", sort=False)["adj"].transform(lambda x, k=k: x.rolling(k, min_periods=k).mean())
+        Dg[f"a{k}"] = (Dg["adj"] > smk).where(smk.notna())
+    sb = Dg.groupby(["date", "sec"])[["a20", "a50"]].mean() * 100
+    tail_off = [20, 15, 10, 5, 0]
+    L = len(dates)
+    p20m = pd.Series(breadth["p20"], index=dates)
+    sec_rs = []
+    for s_ in order:
+        lv = pd.Series(sec_levels[s_].values, index=dates)
+        rs = (lv / vni).ewm(span=5, adjust=False).mean()
+        rsr = 100 * rs / rs.rolling(50, min_periods=50).mean()
+        rsm = 100 * rsr / rsr.shift(10)
+        def ex(k):
+            v = (lv.iloc[-1] / lv.iloc[-1 - k]) / (vni.iloc[-1] / vni.iloc[-1 - k]) - 1
+            return round(float(v) * 100, 2) if np.isfinite(v) else None
+        try:
+            b_now = sb.loc[(last, s_)]
+            b_5 = sb.loc[(dates[-6], s_)]
+        except KeyError:
+            b_now = b_5 = pd.Series({"a20": np.nan, "a50": np.nan})
+        rr, mm = float(rsr.iloc[-1]), float(rsm.iloc[-1])
+        quad = None if not (np.isfinite(rr) and np.isfinite(mm)) else (
+            "lead" if rr >= 100 and mm >= 100 else "weak" if rr >= 100 else "lag" if mm < 100 else "impr")
+        crossed = bool(((rsr.iloc[-11:-1] < 100).any()) and rr >= 100) if np.isfinite(rr) else False
+        d20 = float(b_now["a20"] - b_5["a20"]) if np.isfinite(b_now["a20"]) and np.isfinite(b_5["a20"]) else None
+        early = bool(quad in ("impr", "lead") and (quad == "impr" or crossed) and d20 is not None and d20 > 0
+                     and np.isfinite(b_now["a20"]) and b_now["a20"] > (p20m.iloc[-1] or 0))
+        sec_rs.append({"name": s_, "quad": quad, "early": early, "rr": round(rr, 2) if np.isfinite(rr) else None,
+                       "rm": round(mm, 2) if np.isfinite(mm) else None, "ex5": ex(5), "ex20": ex(20),
+                       "b20": None if not np.isfinite(b_now["a20"]) else round(float(b_now["a20"]), 1),
+                       "d20": None if d20 is None else round(d20, 1),
+                       "b50": None if not np.isfinite(b_now["a50"]) else round(float(b_now["a50"]), 1),
+                       "n": int(cntnow.get(s_, 0)),
+                       "tail": [[None if not np.isfinite(rsr.iloc[-1 - o]) else round(float(rsr.iloc[-1 - o]), 2),
+                                 None if not np.isfinite(rsm.iloc[-1 - o]) else round(float(rsm.iloc[-1 - o]), 2)] for o in tail_off]})
 
     # ---------- Money flow
     def dmy(d):
@@ -341,6 +384,7 @@ def main():
         "order": order,
         "sma": {"idx": idx_sma, "sec": sec_sma},
         "breadth": breadth,
+        "secrs": sec_rs,
         "stocks": stocks,
         "vn30": [c for c in meta.get("VN30", []) if c in set(codes_live)],
         "vn100": [c for c in meta.get("VN100", []) if c in set(codes_live)],
