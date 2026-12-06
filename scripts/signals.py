@@ -21,7 +21,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.environ.get("VNIT_STORE", os.path.join(ROOT, "data", "store"))
 SITE = os.environ.get("VNIT_SITE", os.path.join(ROOT, "site"))
 ICT = dt.timezone(dt.timedelta(hours=7))
-KEEP = 260          # số phiên đưa lên trang cho mỗi mã (~1 năm)
+KEEP = None         # đưa toàn bộ lịch sử (từ 2020) để xem lùi về quá khứ; trang chỉ cho kéo về tới Mốc 0 31/03/2020
+EXTRA = ["MSR"]     # mã ngoài VN100 vẫn tính (không hiện trong bảng, chỉ hiện khi gõ mã hoặc bấm "Mã tiếp theo")
 X_LOW = 30.0
 
 
@@ -121,7 +122,8 @@ def compute_code(d):
     dX = np.r_[np.nan, np.diff(X)]
     dX1 = np.r_[np.nan, dX[:-1]]
     clpos = np.where(h > l, (c - l) / np.where(h > l, h - l, 1), 0.5)
-    vr20 = va / np.r_[np.nan, vma[:-1]]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        vr20 = va / np.r_[np.nan, vma[:-1]]
     hh20p = np.r_[np.nan, pd.Series(h).rolling(20, min_periods=20).max().values[:-1]]
     sig = {
         "rsi30": np.r_[False, (R[1:] > 30) & (R[:-1] <= 30)],
@@ -138,6 +140,7 @@ def compute_code(d):
 def main():
     meta = json.load(open(os.path.join(STORE, "meta.json"), encoding="utf-8"))
     vn100 = sorted(meta.get("VN100", []))
+    codes = sorted(set(vn100) | set(EXTRA))
     names, secs = read_names()
     for c, x in (meta.get("listed") or {}).items():
         names.setdefault(c, x.get("name") or c)
@@ -147,15 +150,15 @@ def main():
         os.remove(f)
 
     rows, missing, last_all = [], [], ""
-    for code in vn100:
+    for code in codes:
         d = load_code(code)
         if d is None:
-            missing.append(code)
+            if code in vn100:
+                missing.append(code)
             continue
         r = compute_code(d)
         dates = d["date"].tolist()
-        last_all = max(last_all, dates[-1])
-        k0 = max(0, len(dates) - KEEP)
+        k0 = 0 if KEEP is None else max(0, len(dates) - KEEP)
         sl = slice(k0, None)
         marks = {k: [int(i - k0) for i in np.where(v)[0] if i >= k0] for k, v in r["sig"].items()}
         js = {
@@ -169,23 +172,30 @@ def main():
         }
         with open(os.path.join(outdir, f"{code}.json"), "w", encoding="utf-8") as f:
             json.dump(js, f, ensure_ascii=False, separators=(",", ":"))
+        if code in vn100:
+            last_all = max(last_all, dates[-1])
         i = len(dates) - 1
+        a50, a200 = r["s50"], r["s200"]
+        ma = None if not (np.isfinite(a50[i]) and np.isfinite(a200[i])) else (1 if a50[i] > a200[i] else -1)
+        prev = None if i < 1 or not (np.isfinite(a50[i - 1]) and np.isfinite(a200[i - 1])) else (1 if a50[i - 1] > a200[i - 1] else -1)
+        cross = None if (ma is None or prev is None or ma == prev) else ("up" if ma > 0 else "down")
         today_sig = [k for k in ("rsi30", "xup", "brk", "bot") if r["sig"][k][i]]
         rows.append({
             "c": code, "n": names.get(code, code), "sec": secs.get(code, ""), "date": dates[-1],
             "p": round(float(r["c"][i]), 2), "chg": r2([r["ret"][i]])[0],
             "x": r2([r["X"][i]])[0], "dx": r2([r["dX"][i]])[0], "rsi": r2([r["R"][i]])[0],
             "mfi": r2([r["M"][i]])[0], "bbw": r2([r["B"][i]])[0], "sig": today_sig,
+            "ma": ma, "cross": cross, "extra": code not in vn100,
         })
     for row in rows:
         row["stale"] = row["date"] < last_all
         if row["stale"]:
             row["sig"] = []
     out = {"last_date": last_all, "generated_at": dt.datetime.now(ICT).isoformat(timespec="minutes"),
-           "n": len(rows), "missing": missing, "rows": rows, "vn100": vn100}
+           "n": sum(1 for r in rows if not r["extra"]), "missing": missing, "rows": rows, "vn100": vn100}
     with open(os.path.join(SITE, "signals.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    n_sig = sum(1 for r in rows if r["sig"])
+    n_sig = sum(1 for r in rows if r["sig"] and not r["extra"])
     print(f"signals: {len(rows)} mã, phiên {last_all}, {n_sig} mã có tín hiệu; thiếu dữ liệu: {missing}")
 
 

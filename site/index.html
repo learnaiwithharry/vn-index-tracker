@@ -117,6 +117,17 @@ footer p{margin:4px 0;max-width:100ch}
 .tag.t-brk{color:var(--mag);border-color:var(--mag);background:transparent}
 .tag.t-bot{color:var(--good-text);border-style:dashed;background:transparent}
 tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
+.ma-badge{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:650;padding:4px 12px;border-radius:999px;border:2px solid;white-space:nowrap}
+.ma-badge.up{color:var(--good-text);border-color:var(--up);background:rgba(var(--upRGB),.12)}
+.ma-badge.down{color:var(--bad-text);border-color:var(--down);background:rgba(var(--downRGB),.12)}
+.ma-badge.cross{color:#fff}.ma-badge.cross.up{background:var(--up)}.ma-badge.cross.down{background:var(--down)}
+.ma-badge.na{color:var(--ink2);border-color:var(--border);background:var(--wash)}
+#sg-card.ma-up{box-shadow:inset 0 5px 0 var(--up)} #sg-card.ma-down{box-shadow:inset 0 5px 0 var(--down)}
+.sg-slide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:12.5px;color:var(--ink2)}
+.sg-slide input[type=range]{flex:1;min-width:180px;accent-color:var(--ink)}
+.rrg g.it{cursor:pointer} .rrg.focus g.it{opacity:.18} .rrg.focus g.it.on{opacity:1}
+.quad{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;white-space:nowrap;border:1px solid}
+.quad.lead{color:var(--good-text);border-color:var(--up)} .quad.weak{color:var(--s4);border-color:var(--s4)} .quad.lag{color:var(--bad-text);border-color:var(--down)} .quad.impr{color:var(--s1);border-color:var(--s1)}
 .chk{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;cursor:pointer}
 @media (max-width:640px){td:first-child,th:first-child{max-width:150px}.wrap{padding:12px 10px 40px}.card{padding:12px}.tile .val{font-size:22px}}
 </style>
@@ -227,9 +238,11 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
     <p class="note">Mỗi đường là tỷ lệ % số mã cổ phiếu HOSE có giá đóng cửa (đã điều chỉnh đầy đủ) nằm trên đường SMA tương ứng của chính nó; chỉ tính các mã đã có đủ số phiên. Vùng trên 80% thường là thị trường hưng phấn, dưới 20% là bi quan cực độ. Lịch sử chỉ gồm các mã đang có trong kho dữ liệu, nên những năm xa có thể thiếu một số mã đã hủy niêm yết. Biểu đồ nhỏ phía dưới là VN-Index cùng giai đoạn để đối chiếu.</p>
   </div>
   <div class="card">
-    <h2>Theo nhóm ngành</h2>
+    <h2>Ngành nào đang mạnh hơn thị trường</h2>
     <p class="sub" id="sm-secsub"></p>
+    <div class="chart" id="sm-rrg"></div>
     <div class="tablewrap"><table id="sm-sec"></table></div>
+    <p class="note">Sức mạnh tương đối (RS) = chỉ số ngành chia VN-Index. <b>RS-Ratio</b> = 100 × RS / trung bình 50 phiên của RS: trên 100 là ngành đang chạy tốt hơn thị trường. <b>RS-Momentum</b> = 100 × RS-Ratio / RS-Ratio 10 phiên trước: trên 100 là sức mạnh tương đối đang tăng lên. Các ngành thường đi vòng theo chiều kim đồng hồ: Cải thiện → Dẫn dắt → Suy yếu → Tụt hậu. Đuôi trên biểu đồ là vị trí 5, 10, 15, 20 phiên trước. <b>★ Mạnh lên sớm</b>: ngành ở ô Cải thiện, hoặc vừa vào ô Dẫn dắt trong 10 phiên qua, đồng thời tỷ lệ mã trên SMA20 đang tăng so với 5 phiên trước và cao hơn toàn thị trường.</p>
   </div>
   <div class="card">
     <h2>Từng mã</h2>
@@ -318,6 +331,8 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
     <div class="sg-head" id="sg-head"></div>
     <p class="sub" id="sg-sub"></p>
     <div class="chart" id="sg-chart"></div>
+    <div class="sg-slide"><span>31/03/2020</span><input type="range" id="sg-slider" min="0" max="1" value="1" step="1" aria-label="Kéo về quá khứ"><span>Hiện tại</span>
+      <span id="sg-slab" style="font-variant-numeric:tabular-nums"></span><button type="button" id="sg-now" class="hide">Về phiên mới nhất</button></div>
     <p class="note" id="sg-note"></p>
   </div>
   <div class="card">
@@ -619,20 +634,59 @@ function renderSma(){
   DATA.sma.idx.forEach((x,k)=>{ const isEx=k===DATA.sma.idx.length-1;
     tib.append(el("tr",{class:"bench"},el("td",{text:x.name+(isEx?` (Mốc 0: ${dmy(state.base)})`:"")}),el("td",{text:fmtN(isEx?exPts:x.close)}),...x.g.map(statusCell))); });
   renderBreadth();
-  // sector table
-  $("#sm-secsub").textContent=`Mỗi ô: số mã trên / dưới SMA. Cột cuối là khoảng cách của chỉ số ngành so với SMA50 của chính nó; ★ đánh dấu ngành đang trên SMA50 và có khoảng cách lớn hơn VN-Index (${fmtP(vniG50,2)}).`;
-  const ts=$("#sm-sec"); ts.textContent="";
-  ts.append(el("thead",{},el("tr",{},el("th",{text:"Nhóm ngành"}),el("th",{text:"Số mã"}),...SMAS.flatMap(s=>[el("th",{text:s+" trên / dưới"}),el("th",{text:"% trên"})]),el("th",{text:"Chỉ số ngành vs SMA50"}))));
-  const tsb=el("tbody"); ts.append(tsb);
-  const addRow=(name,list,g50,cls)=>{ const tr=el("tr",{class:cls||""},el("td",{text:name}),el("td",{text:list.length}));
-    SMAS.forEach((_,j)=>{ const c=countAB(list,j); const td=el("td"); td.append(el("div",{style:"display:flex;align-items:center;gap:8px;justify-content:flex-end"},el("span",{text:`${c.a} / ${c.b}`}),bar3(c))); tr.append(td);
-      const pct=c.a+c.b?c.a/(c.a+c.b)*100:null; tr.append(el("td",{text:pct==null?"–":pct.toFixed(0)+"%"})); });
-    const lead=g50!=null&&g50>0&&g50>vniG50; const td=el("td"); td.append(el("span",{class:g50>=0?"pos":"neg",text:(lead?"★ ":"")+fmtP(g50,2)})); tr.append(td); tsb.append(tr); };
-  addRow("Toàn thị trường HOSE",S,vniG50,"bench sep");
-  DATA.order.forEach((name,k)=>addRow(name,S.filter(s=>s.s===k),DATA.sma.sec[k].g[1]));
+  renderSecRS();
   // stock table
   const sel=$("#sm-secsel"); if(!sel.options.length){ sel.append(el("option",{value:"",text:"Mọi ngành"})); DATA.order.forEach((nm,k)=>sel.append(el("option",{value:k,text:nm}))); }
   renderSmaStocks();
+}
+const QUAD={lead:["Dẫn dắt","--up"],weak:["Suy yếu","--s4"],lag:["Tụt hậu","--down"],impr:["Cải thiện","--s1"]};
+let secSort={k:"early",dir:-1}, secFocus=null;
+function renderSecRS(){
+  const R=DATA.secrs; if(!R){ $("#sm-secsub").textContent="Chưa có dữ liệu."; return; }
+  const nE=R.filter(r=>r.early).length;
+  $("#sm-secsub").textContent=`Phiên ${dmy(LAST)}: ${nE?nE+" ngành có dấu hiệu mạnh lên sớm ("+R.filter(r=>r.early).map(r=>r.name).join(", ")+")":"chưa ngành nào có dấu hiệu mạnh lên sớm"}. Bấm vào một ngành (chấm trên biểu đồ hoặc dòng trong bảng) để làm nổi bật; rê chuột lên chấm để xem tên các ngành nằm sát tâm.`;
+  // ---- biểu đồ RRG
+  const host=$("#sm-rrg"); host.textContent="";
+  const W=Math.max(320,host.clientWidth), H=Math.min(520,Math.max(340,W*0.55)), m={l:46,r:16,t:14,b:34}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  let dx=1.5, dy=1.5; for(const r of R) for(const [a,b] of r.tail){ if(a!=null) dx=Math.max(dx,Math.abs(a-100)); if(b!=null) dy=Math.max(dy,Math.abs(b-100)); }
+  dx*=1.12; dy*=1.12;
+  const X=v=>m.l+(v-(100-dx))/(2*dx)*pw, Y=v=>m.t+(1-(v-(100-dy))/(2*dy))*ph;
+  const root=svg("svg",{viewBox:`0 0 ${W} ${H}`,height:H,class:"rrg"+(secFocus!=null?" focus":"")});
+  const qs=[["impr",m.l,m.t],["lead",X(100),m.t],["lag",m.l,Y(100)],["weak",X(100),Y(100)]];
+  for(const [q,x,y] of qs){ const c=css(QUAD[q][1]); root.append(svg("rect",{x,y,width:q==="impr"||q==="lag"?X(100)-m.l:m.l+pw-X(100),height:q==="impr"||q==="lead"?Y(100)-m.t:m.t+ph-Y(100),fill:c,opacity:.06}));
+    const t=svg("text",{x:q==="impr"||q==="lag"?x+6:m.l+pw-6,y:q==="impr"||q==="lead"?m.t+14:m.t+ph-6,"text-anchor":q==="impr"||q==="lag"?"start":"end",style:`fill:${c};font-weight:650`}); t.textContent=QUAD[q][0]; root.append(t); }
+  root.append(svg("line",{x1:X(100),x2:X(100),y1:m.t,y2:m.t+ph,stroke:css("--axis")}), svg("line",{x1:m.l,x2:m.l+pw,y1:Y(100),y2:Y(100),stroke:css("--axis")}));
+  for(const v of niceTicks(100-dx,100+dx,6)){ const t=svg("text",{x:X(v),y:H-14,"text-anchor":"middle"}); t.textContent=v.toFixed(0); root.append(t); }
+  for(const v of niceTicks(100-dy,100+dy,5)){ const t=svg("text",{x:m.l-6,y:Y(v)+4,"text-anchor":"end"}); t.textContent=v.toFixed(0); root.append(t); }
+  { const t=svg("text",{x:m.l+pw/2,y:H-1,"text-anchor":"middle"}); t.textContent="RS-Ratio (so với VN-Index)"; root.append(t); }
+  { const t=svg("text",{x:12,y:m.t+ph/2,"text-anchor":"middle",transform:`rotate(-90 12 ${m.t+ph/2})`}); t.textContent="RS-Momentum"; root.append(t); }
+  R.forEach((r,k)=>{ if(r.quad==null) return; const c=css(QUAD[r.quad][1]), g=svg("g",{class:"it"+(secFocus===k?" on":"")});
+    const pts=r.tail.filter(p=>p[0]!=null&&p[1]!=null);
+    g.append(svg("path",{d:pts.map((p,j)=>(j?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(""),fill:"none",stroke:c,"stroke-width":1.4,opacity:.55}));
+    pts.slice(0,-1).forEach(p=>g.append(svg("circle",{cx:X(p[0]),cy:Y(p[1]),r:2,fill:c,opacity:.55})));
+    const hd=pts[pts.length-1]; g.append(svg("circle",{cx:X(hd[0]),cy:Y(hd[1]),r:r.early?6:4.5,fill:c,stroke:css("--surface"),"stroke-width":1.5}));
+    if (r.early||secFocus===k||Math.abs(hd[0]-100)>dx*0.3||Math.abs(hd[1]-100)>dy*0.3){ const t=svg("text",{x:X(hd[0])+8,y:Y(hd[1])+4,style:`fill:${css("--ink")};font-weight:${r.early?650:400}`}); t.textContent=(r.early?"★ ":"")+(r.name.length>22?r.name.slice(0,21)+"…":r.name); g.append(t); }
+    const tt=svg("title"); tt.textContent=`${r.name}: RS-Ratio ${fmtN(r.rr,2)}, RS-Momentum ${fmtN(r.rm,2)}`; g.append(tt);
+    g.addEventListener("click",()=>{ secFocus=secFocus===k?null:k; renderSecRS(); }); root.append(g); });
+  host.append(root);
+  // ---- bảng
+  const cols=[["name","Nhóm ngành"],["quad","Trạng thái"],["ex5","Hơn/kém VN-Index 5 phiên"],["ex20","20 phiên"],["rr","RS-Ratio"],["rm","RS-Momentum"],["b20","% mã trên SMA20"],["d20","Thay đổi 5 phiên"],["b50","% mã trên SMA50"],["n","Số mã"]];
+  const qo={lead:4,impr:3,weak:2,lag:1};
+  const val=r=>secSort.k==="early"?(r.early?1000:0)+(r.rm??0):secSort.k==="quad"?qo[r.quad]??0:r[secSort.k];
+  const rows=R.map((r,k)=>({...r,k})).sort((a,b)=>{ const x=val(a),y=val(b); if(x==null) return 1; if(y==null) return -1; return (typeof x==="string"?x.localeCompare(y):x-y)*secSort.dir; });
+  const t=$("#sm-sec"); t.textContent="";
+  const hr=el("tr"); for(const [k,lab] of cols){ const th=el("th",{class:"sortable",text:lab+(secSort.k===k?(secSort.dir<0?" ▼":" ▲"):"")}); if(k==="name"||k==="quad") th.style.textAlign="left";
+    th.addEventListener("click",()=>{ secSort=secSort.k===k?{k,dir:-secSort.dir}:{k,dir:k==="name"?1:-1}; renderSecRS(); }); hr.append(th); }
+  t.append(el("thead",{},hr)); const body=el("tbody"); t.append(body);
+  const mk=$("#sm-mktsub");
+  { const B=DATA.breadth, n20=(B.n||{})["20"]; body.append(el("tr",{class:"bench sep"},el("td",{text:"Toàn thị trường HOSE"}),el("td"),el("td"),el("td"),el("td"),el("td"),el("td",{text:n20?(n20[0]/n20[1]*100).toFixed(1)+"%":"–"}),el("td"),el("td",{text:B.p50[B.p50.length-1]!=null?B.p50[B.p50.length-1].toFixed(1)+"%":"–"}),el("td",{text:DATA.stocks.length}))); }
+  for(const r of rows){ const tr=el("tr",{class:"clk"+(secFocus===r.k?" bench":"")}); tr.addEventListener("click",()=>{ secFocus=secFocus===r.k?null:r.k; renderSecRS(); });
+    const nm=el("td",{style:"text-align:left"}); nm.append(el("b",{text:r.name})); if(r.early) nm.append(el("span",{class:"star",text:" ★ Mạnh lên sớm"})); tr.append(nm);
+    const q=el("td",{style:"text-align:left"}); if(r.quad) q.append(el("span",{class:"quad "+r.quad,text:QUAD[r.quad][0]})); tr.append(q);
+    for(const k of ["ex5","ex20"]) tr.append(el("td",{text:fmtP(r[k],2),class:r[k]>0?"pos":r[k]<0?"neg":""}));
+    tr.append(el("td",{text:fmtN(r.rr,1),class:r.rr>=100?"pos":"neg"})); tr.append(el("td",{text:fmtN(r.rm,1),class:r.rm>=100?"pos":"neg"}));
+    tr.append(el("td",{text:r.b20==null?"–":r.b20.toFixed(0)+"%"})); tr.append(el("td",{text:r.d20==null?"–":(r.d20>0?"▲ +":r.d20<0?"▼ ":"")+r.d20.toFixed(0)+" điểm",class:r.d20>0?"pos":r.d20<0?"neg":""}));
+    tr.append(el("td",{text:r.b50==null?"–":r.b50.toFixed(0)+"%"})); tr.append(el("td",{text:r.n})); body.append(tr); }
 }
 const BR_RANGES=[["126","6T"],["250","1N"],["750","3N"],["0","Tất cả"]];
 let brInit=false;
@@ -640,9 +694,9 @@ function renderBreadth(){
   const B=DATA.breadth; if(!B){ $("#sm-mktsub").textContent="Chưa có dữ liệu độ rộng thị trường."; return; }
   if(!brInit){ brInit=true; segInit($("#sm-brange"),BR_RANGES,store.get("brRange","250"),v=>{ store.set("brRange",v); renderBreadth(); }); }
   const k=+store.get("brRange","250"), N=DATES.length, i0=k?Math.max(0,N-k):0;
-  const defs=[["20","SMA20","--s1"],["50","SMA50","--s4"],["100","SMA100","--s3"],["200","SMA200","--s7"]];
+  const defs=[["20","SMA20","--s1"],["50","SMA50","--s4"],["200","SMA200","--s7"]];
   const lastTxt=defs.map(([n,lab])=>{ const c=(B.n||{})[n]; return c?`${lab} ${(c[0]/c[1]*100).toFixed(0)}% (${c[0]}/${c[1]} mã)`:null; }).filter(Boolean).join(" · ");
-  $("#sm-mktsub").textContent=`Tỷ lệ % số mã HOSE đóng cửa trên SMA20/50/100/200, phiên ${dmy(LAST)}: ${lastTxt}.`;
+  $("#sm-mktsub").textContent=`Tỷ lệ % số mã HOSE đóng cửa trên SMA20/50/200, phiên ${dmy(LAST)}: ${lastTxt}.`;
   const series=defs.map(([n,lab,col])=>({name:lab,color:css(col),values:B["p"+n].slice(i0),width:n==="200"||n==="50"?2.2:1.6}));
   const lg=$("#sm-blegend"); lg.textContent="";
   for (const s2 of series) lg.append(el("span",{class:"chip on",style:"cursor:default"},el("span",{style:`display:inline-block;width:16px;border-top:2px solid ${s2.color}`}),document.createTextNode(s2.name)));
@@ -666,6 +720,7 @@ function renderSmaStocks(){
   const caps=[0,1,2].map(j=>colCap(DATA.stocks.map(s=>s.g[j])));
   for (const s of list){ const tr=el("tr",{},el("td",{title:s.n}),el("td",{text:DATA.order[s.s],style:"text-align:left"}),el("td",{text:fmtN(s.p)}),el("td",{text:s.m==null?"–":fmtN(s.m,0)}));
     tr.firstChild.append(el("b",{text:s.c}),isLead(s)?el("span",{class:"star",text:" ★"}):null);
+    if (s.r!=null) tr.firstChild.append(el("span",{class:s.r>0?"pos":s.r<0?"neg":"",style:"font-size:12px;margin-left:6px;font-weight:500;white-space:nowrap",text:(s.r>0?"▲ +":s.r<0?"▼ ":"● ")+s.r.toFixed(2)+"%"}));
     s.g.forEach((g,j)=>tr.append(heatCell(g,caps[j]))); body.append(tr); }
 }
 
@@ -810,8 +865,9 @@ function scatterChart(host,{points,xline=null,ylines=[],xFmt,yFmt,color,height=3
 }
 
 /* ---------- tín hiệu (VN100) ---------- */
-const SG = { list:null, cache:{}, range:+store.get("sgRange","190"), exp:store.get("sgExp","0")==="1", view:"sig", sort:{k:"sig",dir:-1} };
-const SG_RANGES=[["66","3T"],["132","6T"],["190","9T"],["260","1N"]];
+const SG_RANGES=[["132","6T"],["190","9T"],["260","1N"]];
+const SG = { list:null, cache:{}, range:SG_RANGES.some(r=>r[0]===store.get("sgRange","190"))?+store.get("sgRange","190"):190, pastRange:260, end:null, exp:store.get("sgExp","0")==="1", view:"sig", sort:{k:"sig",dir:-1} };
+const SG_M0="2020-03-31";
 const SG_LAB={rsi30:"RSI cắt lên 30", xup:"X quay lên vùng thấp", brk:"Break (thử nghiệm)", bot:"Bắt đáy T+ (thử nghiệm)"};
 const SG_EXP=new Set(["brk","bot"]);
 const fmtV = v => v==null ? "–" : v>=1e6 ? (v/1e6).toFixed(2)+" tr" : v>=1e3 ? (v/1e3).toFixed(0)+" k" : String(v);
@@ -840,7 +896,12 @@ function sgStep(d){ const c=sgNeighbor(d); if(c){ $("#sg-err").textContent=""; l
 let sgInit=false;
 async function renderSignal(){
   if (!sgInit){ sgInit=true;
-    segInit($("#sg-range"),SG_RANGES,String(SG.range),v=>{ SG.range=+v; store.set("sgRange",v); sgRenderChart(); });
+    segInit($("#sg-range"),SG_RANGES,String(SG.range),v=>{ if(SG.end==null){ SG.range=+v; store.set("sgRange",v); } else SG.pastRange=+v; sgRenderChart(); });
+    const sl=$("#sg-slider"); let raf=0;
+    sl.addEventListener("input",()=>{ const D=SG.cache[sgCode()]; if(!D) return; const v=+sl.value;
+      if (v>=D.d.length-1) SG.end=null; else { if(SG.end==null) SG.pastRange=260; SG.end=D.d[v]; }
+      cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>sgDraw(D)); });
+    $("#sg-now").addEventListener("click",()=>{ SG.end=null; const D=SG.cache[sgCode()]; if(D) sgDraw(D); });
     segInit($("#sg-tview"),[["sig","Có tín hiệu"],["all","Tất cả VN100"]],SG.view,v=>{ SG.view=v; sgRenderTable(); });
     const q=$("#sg-q"); q.addEventListener("keydown",e=>{ if(e.key==="Enter") sgOpen(q.value); });
     q.addEventListener("change",()=>{ if(SG.list && SG.list.rows.some(x=>x.c===q.value.trim().toUpperCase())) sgOpen(q.value); });
@@ -856,10 +917,10 @@ async function renderSignal(){
 function sgSigs(list){ return (list||[]).filter(k=>SG.exp||!SG_EXP.has(k)); }
 function sgRenderTable(){
   const L=SG.list, tb=$("#sg-table"); tb.textContent="";
-  const stale=L.rows.filter(r=>r.stale).map(r=>r.c);
+  const stale=L.rows.filter(r=>r.stale&&!r.extra).map(r=>r.c);
   $("#sg-tsub").textContent=`Phiên ${dmy(L.last_date)} · ${L.n} mã có dữ liệu`+(L.missing.length?` · chưa có dữ liệu: ${L.missing.join(", ")}`:"")+(stale.length?` · không giao dịch phiên này: ${stale.join(", ")}`:"")+". Bấm một dòng để mở chart.";
-  const cols=[["c","Mã"],["sec","Ngành"],["p","Giá"],["chg","%"],["x","X"],["dx","X tăng/giảm"],["rsi","RSI 14"],["mfi","MFI 14"],["bbw","BBW %"],["sig","Tín hiệu"]];
-  let rows=L.rows.map(r=>({...r, s:sgSigs(r.sig)}));
+  const cols=[["c","Mã"],["sec","Ngành"],["p","Giá"],["chg","%"],["ma","SMA50/200"],["x","X"],["dx","X tăng/giảm"],["rsi","RSI 14"],["mfi","MFI 14"],["bbw","BBW %"],["sig","Tín hiệu"]];
+  let rows=L.rows.filter(r=>!r.extra).map(r=>({...r, s:sgSigs(r.sig)}));
   if (SG.view==="sig") rows=rows.filter(r=>r.s.length);
   const {k,dir}=SG.sort;
   const val=r=> k==="sig" ? r.s.length*1000-(r.x??100) : r[k];
@@ -877,6 +938,7 @@ function sgRenderTable(){
     const sec=el("td",{text:r.sec||"",style:"text-align:left;max-width:180px;overflow:hidden;text-overflow:ellipsis"}); t.append(sec);
     t.append(el("td",{text:fmtN(r.p,2)}));
     t.append(el("td",{text:fmtP(r.chg,2),class:r.chg>0?"pos":r.chg<0?"neg":""}));
+    const ma=el("td",{text:r.ma==null?"–":r.cross==="up"?"⚡ Cắt lên":r.cross==="down"?"⚡ Cắt xuống":r.ma>0?"▲ Trên":"▼ Dưới",class:r.ma>0?"pos":r.ma<0?"neg":""}); if(r.cross) ma.style.fontWeight="700"; t.append(ma);
     t.append(el("td",{text:fmtN(r.x,1)}));
     const dx=el("td",{text:r.dx==null?"–":r.dx>0?"▲ tăng":"▼ giảm"}); dx.style.color=r.dx>0?css("--mag"):css("--s1"); t.append(dx);
     t.append(el("td",{text:fmtN(r.rsi,1)})); t.append(el("td",{text:fmtN(r.mfi,1)})); t.append(el("td",{text:fmtN(r.bbw,1)}));
@@ -896,20 +958,41 @@ async function sgRenderChart(){
   card.classList.remove("hide");
   const ord=sgOrder(); $("#sg-pos").textContent=ord.length?`${ord.indexOf(c)+1}/${ord.length} · A–Z`:"";
   const nx=sgNeighbor(1); if(nx&&nx!==c) sgLoadCode(nx).catch(()=>{});
-  const N=D.d.length, i=N-1, chg=D.cl[i-1]?(D.cl[i]/D.cl[i-1]-1)*100:null;
+  sgDraw(D);
+}
+function sgWindow(D){
+  const N=D.d.length; let i0=D.d.findIndex(x=>x>=SG_M0); if(i0<0) i0=0;
+  let k1=N-1;
+  if (SG.end!=null){ let j=N-1; while(j>0&&D.d[j]>SG.end) j--; k1=j; if(k1>=N-1) SG.end=null; }
+  const w=SG.end==null?SG.range:SG.pastRange;
+  const k0=Math.max(i0,k1-w+1);
+  return {N,i0,k0,k1,w};
+}
+function sgMaState(D,j){ const a=D.sma50, b=D.sma200; if(!a||a[j]==null||b[j]==null) return {ma:null,cross:null};
+  const ma=a[j]>b[j]?1:-1; const pm=j>0&&a[j-1]!=null&&b[j-1]!=null?(a[j-1]>b[j-1]?1:-1):ma; return {ma,cross:pm!==ma?(ma>0?"up":"down"):null}; }
+function sgDraw(D){
+  const c=D.c, {N,i0,k0,k1,w}=sgWindow(D), i=k1, past=i<N-1;
+  const chg=D.cl[i-1]?(D.cl[i]/D.cl[i-1]-1)*100:null;
   const h=$("#sg-head"); h.textContent="";
   h.append(el("span",{class:"code",text:c}), el("span",{text:D.n,style:"color:var(--ink2)"}), el("span",{class:"px",text:fmtN(D.cl[i],2)}), el("span",{class:chg>0?"pos":chg<0?"neg":"",text:fmtP(chg,2)}));
-  const row=SG.list.rows.find(x=>x.c===c), tags=el("span"); for (const s of sgSigs(row&&row.sig)) tags.append(el("span",{class:"tag t-"+s,text:SG_LAB[s]})); h.append(tags);
-  $("#sg-sub").textContent=`${D.sec||""}${D.sec?" · ":""}Phiên ${dmy(D.d[i])} · giá điều chỉnh đầy đủ, nghìn đồng · rê chuột hoặc chạm vào chart để xem số liệu từng phiên`;
-  const n=Math.min(SG.range,N), k0=N-n;
-  multiPane($("#sg-chart"), D, k0);
-  $("#sg-note").textContent="Khung X: hồng khi X tăng, xanh khi X giảm; chấm xanh là X quay lên khi đang dưới 30. Khung RSI: mũi tên khi RSI cắt lên 30."+(SG.exp?" Tam giác hồng: Break, tam giác xanh: Bắt đáy T+ (thử nghiệm).":"");
+  const st=sgMaState(D,i), card=$("#sg-card");
+  card.classList.toggle("ma-up",st.ma>0); card.classList.toggle("ma-down",st.ma<0);
+  const bt = st.ma==null ? "Chưa đủ 200 phiên để tính SMA200" : st.cross==="up" ? "⚡ SMA50 cắt lên SMA200 phiên này" : st.cross==="down" ? "⚡ SMA50 cắt xuống SMA200 phiên này" : st.ma>0 ? "▲ SMA50 trên SMA200" : "▼ SMA50 dưới SMA200";
+  h.append(el("span",{class:"ma-badge "+(st.ma==null?"na":st.ma>0?"up":"down")+(st.cross?" cross":""),text:bt}));
+  if (!past){ const row=SG.list.rows.find(x=>x.c===c), tags=el("span"); for (const s2 of sgSigs(row&&row.sig)) tags.append(el("span",{class:"tag t-"+s2,text:SG_LAB[s2]})); h.append(tags); }
+  $("#sg-sub").textContent=`${D.sec||""}${D.sec?" · ":""}${past?"Đang xem về quá khứ, phiên cuối khung: ":"Phiên "}${dmy(D.d[i])} · giá điều chỉnh đầy đủ, nghìn đồng · rê chuột hoặc chạm vào chart để xem số liệu từng phiên`;
+  for (const b of $("#sg-range").children) b.classList.toggle("on", b.dataset.v===String(w));
+  const sl=$("#sg-slider"); sl.min=String(Math.min(N-1,i0+259)); sl.max=String(N-1); sl.value=String(k1); sl.disabled=+sl.min>=N-1;
+  $("#sg-slab").textContent=`Khung đang xem: ${dmy(D.d[k0])} – ${dmy(D.d[k1])}`; $("#sg-now").classList.toggle("hide",!past);
+  multiPane($("#sg-chart"), D, k0, k1);
+  $("#sg-note").textContent="Viền trên của khung và huy hiệu cạnh tên mã: xanh khi SMA50 nằm trên SMA200, đỏ khi nằm dưới, nền đặc khi hai đường cắt nhau đúng phiên đang xem; chấm tròn trên chart giá đánh dấu các lần giao cắt. Khung X: hồng khi X tăng, xanh khi X giảm; chấm xanh là X quay lên khi đang dưới 30. Khung RSI: mũi tên khi RSI cắt lên 30."+(SG.exp?" Tam giác hồng: Break, tam giác xanh: Bắt đáy T+ (thử nghiệm).":"")+" Kéo thanh trượt để xem lùi về quá khứ (tới 31/03/2020).";
 }
-function multiPane(host, D, k0){
+function multiPane(host, D, k0, k1){
   host.textContent="";
-  const n=D.d.length-k0, sl=a=>a.slice(k0), d=sl(D.d);
+  if (k1==null) k1=D.d.length-1;
+  const n=k1-k0+1, sl=a=>a.slice(k0,k1+1), d=sl(D.d);
   const o=sl(D.o), hi=sl(D.h), lo=sl(D.l), cl=sl(D.cl), vol=sl(D.v), vma=sl(D.vma), s50=sl(D.sma50||[]), s200=sl(D.sma200||[]), X=sl(D.x), R=sl(D.rsi), M=sl(D.mfi), B=sl(D.bbw);
-  const mk={}; for (const [key,arr] of Object.entries(D.marks)) mk[key]=new Set(arr.filter(j=>j>=k0).map(j=>j-k0));
+  const mk={}; for (const [key,arr] of Object.entries(D.marks)) mk[key]=new Set(arr.filter(j=>j>=k0&&j<=k1).map(j=>j-k0));
   const W=Math.max(320,host.clientWidth), narrow=W<560;
   const m={l:46,r:narrow?8:56}, pw=W-m.l-m.r, gap=22;
   const panes=[{id:"x",h:narrow?120:150},{id:"p",h:narrow?240:320},{id:"v",h:narrow?90:120},{id:"rsi",h:92},{id:"mfi",h:92},{id:"bbw",h:92}];
@@ -946,6 +1029,8 @@ function multiPane(host, D, k0){
     const y1=YP(Math.max(o[j],cl[j])), y2=YP(Math.min(o[j],cl[j]));
     root.append(svg("rect",{x:x-bw/2,y:y1,width:bw,height:Math.max(1,y2-y1),fill:col})); }
   line(s200,YP,c200,1.8); line(s50,YP,c50,1.8);
+  for(let j=1;j<n;j++){ if(s50[j]==null||s200[j]==null||s50[j-1]==null||s200[j-1]==null) continue; const a=s50[j]>s200[j], b=s50[j-1]>s200[j-1];
+    if(a!==b) root.append(svg("circle",{cx:XP(j),cy:YP(s50[j]),r:5.5,fill:a?up:down,stroke:surf,"stroke-width":1.5})); }
   if (SG.exp){ const tri=(j,color)=>{ const x=XP(j), yy=Math.min(pp.b-9,YP(lo[j])+6); root.append(svg("path",{d:`M${x},${yy}l4.5,8h-9z`,fill:color})); };
     for (const j of mk.brk||[]) tri(j,mag); for (const j of mk.bot||[]) tri(j,up); }
   { const t=txt(m.l,pp.t-4,"",{style:`fill:${ink2};font-weight:600`}); const add=(s,col)=>{ const ts=svg("tspan",{}); ts.textContent=s; if(col) ts.setAttribute("style",`fill:${col}`); t.append(ts); };
