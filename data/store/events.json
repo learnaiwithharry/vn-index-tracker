@@ -521,6 +521,14 @@
    "type": "DIVIDEND"
   }
  ],
+ "AFX": [
+  {
+   "effectiveDate": "2026-12-09",
+   "note": "Trả cổ tức năm 2025, tỷ lệ 100:30",
+   "ratio": 30.0,
+   "type": "STOCKDIV"
+  }
+ ],
  "AGG": [
   {
    "effectiveDate": "2022-01-25",
@@ -1101,6 +1109,12 @@
    "note": "Tỷ lệ 100:6.84",
    "ratio": 6.84,
    "type": "KINDDIV"
+  },
+  {
+   "effectiveDate": "2026-12-08",
+   "note": "Trả cổ tức năm 2023, tỷ lệ 100:17.96",
+   "ratio": 17.96,
+   "type": "STOCKDIV"
   }
  ],
  "BKG": [
@@ -3328,6 +3342,13 @@
    "effectiveDate": "2026-08-18",
    "note": "Trả cổ tức năm 2025 (4000 đ/cp)",
    "ratio": 40.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 2000.0,
+   "effectiveDate": "2026-12-11",
+   "note": "Trả cổ tức năm 2026 (2000 đ/cp)",
+   "ratio": 20.0,
    "type": "DIVIDEND"
   }
  ],
@@ -14059,6 +14080,13 @@
    "effectiveDate": "2025-09-29",
    "note": "Trả cổ tức năm 2025 (2000 đ/cp)",
    "ratio": 20.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 3000.0,
+   "effectiveDate": "2026-12-09",
+   "note": "Trả cổ tức năm 2026 (3000 đ/cp)",
+   "ratio": 30.0,
    "type": "DIVIDEND"
   }
  ],
