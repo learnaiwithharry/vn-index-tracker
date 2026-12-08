@@ -112,17 +112,21 @@ footer p{margin:4px 0;max-width:100ch}
 .sg-head .px{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .sg-err{color:var(--bad-text);font-size:13px}
 .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;margin:1px 3px 1px 0;border:1px solid var(--border);color:var(--ink2);background:var(--wash);white-space:nowrap}
-.tag.t-rsi30{color:var(--good-text);border-color:rgba(var(--upRGB),.45);background:rgba(var(--upRGB),.10)}
-.tag.t-xup{color:var(--s1);border-color:var(--s1);background:transparent}
-.tag.t-brk{color:var(--mag);border-color:var(--mag);background:transparent}
-.tag.t-bot{color:var(--good-text);border-style:dashed;background:transparent}
+.tag.t-combo{color:var(--good-text);border-color:var(--up);background:rgba(var(--upRGB),.12);font-weight:600}
 tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
 .ma-badge{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:650;padding:4px 12px;border-radius:999px;border:2px solid;white-space:nowrap}
 .ma-badge.up{color:var(--good-text);border-color:var(--up);background:rgba(var(--upRGB),.12)}
 .ma-badge.down{color:var(--bad-text);border-color:var(--down);background:rgba(var(--downRGB),.12)}
 .ma-badge.cross{color:#fff}.ma-badge.cross.up{background:var(--up)}.ma-badge.cross.down{background:var(--down)}
 .ma-badge.na{color:var(--ink2);border-color:var(--border);background:var(--wash)}
-#sg-card.ma-up{box-shadow:inset 0 5px 0 var(--up)} #sg-card.ma-down{box-shadow:inset 0 5px 0 var(--down)}
+.sg-top{margin:-16px -16px 10px;padding:12px 16px 8px;border-radius:11px 11px 0 0;border-bottom:1px solid var(--border)}
+.sg-top .sub{margin:0}
+.sg-top.ma-up{background:rgba(var(--upRGB),.26);border-bottom:3px solid var(--up)}
+.sg-top.ma-down{background:rgba(var(--downRGB),.26);border-bottom:3px solid var(--down)}
+.sg-top.ma-up .sub,.sg-top.ma-down .sub{color:var(--ink)}
+.sg-top.cross.ma-up{background:var(--up)} .sg-top.cross.ma-down{background:var(--down)}
+.sg-top.cross,.sg-top.cross .sub,.sg-top.cross .pos,.sg-top.cross .neg,.sg-top.cross span{color:#fff!important}
+.sg-top.cross .ma-badge{border-color:#fff;background:rgba(255,255,255,.18)}
 .sg-slide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:12.5px;color:var(--ink2)}
 .sg-slide input[type=range]{flex:1;min-width:180px;accent-color:var(--ink)}
 .rrg g.it{cursor:pointer} .rrg.focus g.it{opacity:.18} .rrg.focus g.it.on{opacity:1}
@@ -324,12 +328,14 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
     <div class="seg"><button type="button" id="sg-next" title="Mã tiếp theo theo thứ tự A–Z (phím →; phím ← để lùi)">Mã tiếp theo ▶</button></div>
     <span class="asof" id="sg-pos"></span>
     <div class="seg" id="sg-range"></div>
-    <label class="chk"><input type="checkbox" id="sg-exp"> Hiện tín hiệu thử nghiệm</label>
+    <label class="chk" title="X quay lên từ vùng gần 0 và RSI(14) cắt lên 30 trong cùng 10 phiên, khi dưới 25% số mã HOSE nằm trên SMA50"><input type="checkbox" id="sg-exp"> Hiện tín hiệu X + RSI (độ rộng &lt; 25%)</label>
     <span class="sg-err" id="sg-err"></span>
   </div>
   <div class="card hide" id="sg-card">
-    <div class="sg-head" id="sg-head"></div>
-    <p class="sub" id="sg-sub"></p>
+    <div class="sg-top" id="sg-top">
+      <div class="sg-head" id="sg-head"></div>
+      <p class="sub" id="sg-sub"></p>
+    </div>
     <div class="chart" id="sg-chart"></div>
     <div class="sg-slide"><span>31/03/2020</span><input type="range" id="sg-slider" min="0" max="1" value="1" step="1" aria-label="Kéo về quá khứ"><span>Hiện tại</span>
       <span id="sg-slab" style="font-variant-numeric:tabular-nums"></span><button type="button" id="sg-now" class="hide">Về phiên mới nhất</button></div>
@@ -866,10 +872,9 @@ function scatterChart(host,{points,xline=null,ylines=[],xFmt,yFmt,color,height=3
 
 /* ---------- tín hiệu (VN100) ---------- */
 const SG_RANGES=[["132","6T"],["190","9T"],["260","1N"]];
-const SG = { list:null, cache:{}, range:SG_RANGES.some(r=>r[0]===store.get("sgRange","190"))?+store.get("sgRange","190"):190, pastRange:260, end:null, exp:store.get("sgExp","0")==="1", view:"sig", sort:{k:"sig",dir:-1} };
+const SG = { list:null, cache:{}, range:SG_RANGES.some(r=>r[0]===store.get("sgRange","190"))?+store.get("sgRange","190"):190, pastRange:260, end:null, exp:store.get("sgSig","1")==="1", view:"sig", sort:{k:"sig",dir:-1} };
 const SG_M0="2020-03-31";
-const SG_LAB={rsi30:"RSI cắt lên 30", xup:"X quay lên vùng thấp", brk:"Break (thử nghiệm)", bot:"Bắt đáy T+ (thử nghiệm)"};
-const SG_EXP=new Set(["brk","bot"]);
+const SG_LAB={combo:"▲ X + RSI, độ rộng < 25%"};
 const fmtV = v => v==null ? "–" : v>=1e6 ? (v/1e6).toFixed(2)+" tr" : v>=1e3 ? (v/1e3).toFixed(0)+" k" : String(v);
 function sgCode(){ const p=location.hash.slice(1).split("/"); return p[0]==="signal" && p[1] ? decodeURIComponent(p[1]).toUpperCase() : null; }
 async function sgLoadList(){
@@ -909,16 +914,17 @@ async function renderSignal(){
     $("#sg-next").addEventListener("click",()=>sgStep(1));
     document.addEventListener("keydown",e=>{ if(currentTab()!=="signal"||e.altKey||e.ctrlKey||e.metaKey) return; const t=e.target.tagName; if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA") return;
       if(e.key==="ArrowRight"){ e.preventDefault(); sgStep(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); sgStep(-1); } });
-    $("#sg-exp").checked=SG.exp; $("#sg-exp").addEventListener("change",e=>{ SG.exp=e.target.checked; store.set("sgExp",SG.exp?"1":"0"); sgRenderTable(); sgRenderChart(); });
+    $("#sg-exp").checked=SG.exp; $("#sg-exp").addEventListener("change",e=>{ SG.exp=e.target.checked; store.set("sgSig",SG.exp?"1":"0"); sgRenderTable(); sgRenderChart(); });
   }
   try{ await sgLoadList(); }catch(e){ $("#sg-tsub").textContent="Chưa có dữ liệu tín hiệu (signals.json): "+e.message; return; }
   sgRenderTable(); sgRenderChart();
 }
-function sgSigs(list){ return (list||[]).filter(k=>SG.exp||!SG_EXP.has(k)); }
+function sgSigs(list){ return SG.exp ? (list||[]).filter(k=>SG_LAB[k]) : []; }
 function sgRenderTable(){
   const L=SG.list, tb=$("#sg-table"); tb.textContent="";
   const stale=L.rows.filter(r=>r.stale&&!r.extra).map(r=>r.c);
-  $("#sg-tsub").textContent=`Phiên ${dmy(L.last_date)} · ${L.n} mã có dữ liệu`+(L.missing.length?` · chưa có dữ liệu: ${L.missing.join(", ")}`:"")+(stale.length?` · không giao dịch phiên này: ${stale.join(", ")}`:"")+". Bấm một dòng để mở chart.";
+  const bTxt = L.b50==null ? "" : ` · độ rộng HOSE: ${fmtN(L.b50,1)}% số mã trên SMA50 (${L.b50<(L.b50_max||25)?"dưới":"không dưới"} ngưỡng ${L.b50_max||25}%)`;
+  $("#sg-tsub").textContent=`Phiên ${dmy(L.last_date)} · ${L.n} mã có dữ liệu`+bTxt+(L.missing.length?` · chưa có dữ liệu: ${L.missing.join(", ")}`:"")+(stale.length?` · không giao dịch phiên này: ${stale.join(", ")}`:"")+". Bấm một dòng để mở chart.";
   const cols=[["c","Mã"],["sec","Ngành"],["p","Giá"],["chg","%"],["ma","SMA50/200"],["x","X"],["dx","X tăng/giảm"],["rsi","RSI 14"],["mfi","MFI 14"],["bbw","BBW %"],["sig","Tín hiệu"]];
   let rows=L.rows.filter(r=>!r.extra).map(r=>({...r, s:sgSigs(r.sig)}));
   if (SG.view==="sig") rows=rows.filter(r=>r.s.length);
@@ -931,7 +937,7 @@ function sgRenderTable(){
     th.addEventListener("click",()=>{ SG.sort = SG.sort.k===key ? {k:key,dir:-SG.sort.dir} : {k:key,dir:(key==="c"||key==="sec")?1:-1}; sgRenderTable(); }); tr.append(th); }
   thead.append(tr); tb.append(thead);
   const body=el("tbody");
-  if (!rows.length){ const td=el("td",{text:"Không mã nào có tín hiệu ở phiên này.",colspan:cols.length}); td.style.textAlign="left"; td.style.color=css("--ink2"); body.append(el("tr",{},td)); }
+  if (!rows.length){ const td=el("td",{text:SG.exp?"Không mã nào có tín hiệu X + RSI (độ rộng < 25%) ở phiên này.":"Đang tắt hiển thị tín hiệu.",colspan:cols.length}); td.style.textAlign="left"; td.style.color=css("--ink2"); body.append(el("tr",{},td)); }
   for (const r of rows){
     const t=el("tr",{class:"clk"}); t.addEventListener("click",()=>sgOpen(r.c));
     const name=el("td",{title:r.n}); name.append(el("b",{text:r.c})); t.append(name);
@@ -975,8 +981,8 @@ function sgDraw(D){
   const chg=D.cl[i-1]?(D.cl[i]/D.cl[i-1]-1)*100:null;
   const h=$("#sg-head"); h.textContent="";
   h.append(el("span",{class:"code",text:c}), el("span",{text:D.n,style:"color:var(--ink2)"}), el("span",{class:"px",text:fmtN(D.cl[i],2)}), el("span",{class:chg>0?"pos":chg<0?"neg":"",text:fmtP(chg,2)}));
-  const st=sgMaState(D,i), card=$("#sg-card");
-  card.classList.toggle("ma-up",st.ma>0); card.classList.toggle("ma-down",st.ma<0);
+  const st=sgMaState(D,i), top=$("#sg-top");
+  top.classList.toggle("ma-up",st.ma>0); top.classList.toggle("ma-down",st.ma<0); top.classList.toggle("cross",!!st.cross);
   const bt = st.ma==null ? "Chưa đủ 200 phiên để tính SMA200" : st.cross==="up" ? "⚡ SMA50 cắt lên SMA200 phiên này" : st.cross==="down" ? "⚡ SMA50 cắt xuống SMA200 phiên này" : st.ma>0 ? "▲ SMA50 trên SMA200" : "▼ SMA50 dưới SMA200";
   h.append(el("span",{class:"ma-badge "+(st.ma==null?"na":st.ma>0?"up":"down")+(st.cross?" cross":""),text:bt}));
   if (!past){ const row=SG.list.rows.find(x=>x.c===c), tags=el("span"); for (const s2 of sgSigs(row&&row.sig)) tags.append(el("span",{class:"tag t-"+s2,text:SG_LAB[s2]})); h.append(tags); }
@@ -985,14 +991,14 @@ function sgDraw(D){
   const sl=$("#sg-slider"); sl.min=String(Math.min(N-1,i0+259)); sl.max=String(N-1); sl.value=String(k1); sl.disabled=+sl.min>=N-1;
   $("#sg-slab").textContent=`Khung đang xem: ${dmy(D.d[k0])} – ${dmy(D.d[k1])}`; $("#sg-now").classList.toggle("hide",!past);
   multiPane($("#sg-chart"), D, k0, k1);
-  $("#sg-note").textContent="Viền trên của khung và huy hiệu cạnh tên mã: xanh khi SMA50 nằm trên SMA200, đỏ khi nằm dưới, nền đặc khi hai đường cắt nhau đúng phiên đang xem; chấm tròn trên chart giá đánh dấu các lần giao cắt. Khung X: hồng khi X tăng, xanh khi X giảm; chấm xanh là X quay lên khi đang dưới 30. Khung RSI: mũi tên khi RSI cắt lên 30."+(SG.exp?" Tam giác hồng: Break, tam giác xanh: Bắt đáy T+ (thử nghiệm).":"")+" Kéo thanh trượt để xem lùi về quá khứ (tới 31/03/2020).";
+  $("#sg-note").textContent="Vùng tên mã: nền xanh khi SMA50 nằm trên SMA200, nền đỏ khi nằm dưới, màu đặc khi hai đường cắt nhau đúng phiên đang xem; chấm tròn trên chart giá đánh dấu các lần giao cắt. Khung X: hồng khi X tăng, xanh khi X giảm. "+(SG.exp?"Tam giác xanh lá dưới X và dưới RSI: X quay lên từ vùng gần 0 (đáy ≤ 10) và RSI(14) cắt lên 30 trong cùng 10 phiên, đúng lúc dưới 25% số mã HOSE nằm trên SMA50 (kiểm định 2020–2026: khoảng 47% lần đạt +10% trước khi chạm −7% trong 20 phiên, so với 37% nếu mua ngẫu nhiên cùng điều kiện độ rộng). ":"")+"Kéo thanh trượt để xem lùi về quá khứ (tới 31/03/2020).";
 }
 function multiPane(host, D, k0, k1){
   host.textContent="";
   if (k1==null) k1=D.d.length-1;
   const n=k1-k0+1, sl=a=>a.slice(k0,k1+1), d=sl(D.d);
-  const o=sl(D.o), hi=sl(D.h), lo=sl(D.l), cl=sl(D.cl), vol=sl(D.v), vma=sl(D.vma), s50=sl(D.sma50||[]), s200=sl(D.sma200||[]), X=sl(D.x), R=sl(D.rsi), M=sl(D.mfi), B=sl(D.bbw);
-  const mk={}; for (const [key,arr] of Object.entries(D.marks)) mk[key]=new Set(arr.filter(j=>j>=k0&&j<=k1).map(j=>j-k0));
+  const o=sl(D.o), hi=sl(D.h), lo=sl(D.l), cl=sl(D.cl), vol=sl(D.v), vma=sl(D.vma), s50=sl(D.sma50||[]), s150=sl(D.sma150||[]), s200=sl(D.sma200||[]), X=sl(D.x), R=sl(D.rsi), M=sl(D.mfi), B=sl(D.bbw);
+  const mk={}; if (SG.exp) for (const [key,arr] of Object.entries(D.marks)) if (SG_LAB[key]) mk[key]=new Set(arr.filter(j=>j>=k0&&j<=k1).map(j=>j-k0));
   const W=Math.max(320,host.clientWidth), narrow=W<560;
   const m={l:46,r:narrow?8:56}, pw=W-m.l-m.r, gap=22;
   const panes=[{id:"x",h:narrow?120:150},{id:"p",h:narrow?240:320},{id:"v",h:narrow?90:120},{id:"rsi",h:92},{id:"mfi",h:92},{id:"bbw",h:92}];
@@ -1014,13 +1020,14 @@ function multiPane(host, D, k0, k1){
   root.append(svg("line",{x1:m.l,x2:m.l+pw,y1:YX(0),y2:YX(0),stroke:axis}));
   for (const sgn of [1,-1]) for (let j=1;j<n;j++){ if(X[j]==null||X[j-1]==null) continue;
     root.append(svg("line",{x1:XP(j-1),y1:YX(sgn*X[j-1]),x2:XP(j),y2:YX(sgn*X[j]),stroke:X[j]>X[j-1]?mag:blue,"stroke-width":2,"stroke-linecap":"round"})); }
-  for (const j of mk.xup||[]) root.append(svg("circle",{cx:XP(j),cy:YX(X[j]),r:3.5,fill:up,stroke:surf,"stroke-width":1.2}));
+  const upTri=(x,yy)=>root.append(svg("path",{d:`M${x},${yy}l8,13h-16z`,fill:up,stroke:surf,"stroke-width":1.5,"stroke-linejoin":"round"}));
+  for (const j of mk.combo||[]) if (X[j]!=null) upTri(XP(j),Math.min(px.b-14,YX(-Math.abs(X[j]))+5));
   const xl=X[n-1], xc=n>1&&X[n-1]>X[n-2]?mag:blue;
   const tt=txt(m.l,px.t-4,"",{style:`font-weight:600`}); tt.textContent=`X = ${fmtN(xl,2)}`; tt.style.fill=xc;
   endLab(px,xl,YX,fmtN(xl,1),xc); if (Math.abs(YX(xl)-YX(-xl))>14) endLab(px,-xl,YX,fmtN(-xl,1),xc);
   // ---- giá + SMA50/SMA200
-  const pp=panes[1], c50=css("--s4"), c200=css("--s1"); let pl=Infinity, ph=-Infinity;
-  for(let j=0;j<n;j++){ for (const v of [lo[j],hi[j],s50[j],s200[j]]) if(v!=null){ if(v<pl)pl=v; if(v>ph)ph=v; } }
+  const pp=panes[1], c50=css("--s4"), c150=css("--s7"), c200=css("--s1"); let pl=Infinity, ph=-Infinity;
+  for(let j=0;j<n;j++){ for (const v of [lo[j],hi[j],s50[j],s150[j],s200[j]]) if(v!=null){ if(v<pl)pl=v; if(v>ph)ph=v; } }
   const span=ph-pl||1; const YP=scale(pp,pl-span*0.04,ph+span*0.04);
   hgrid(pp,YP,niceTicks(pl,ph,6),v=>v>=100?v.toFixed(0):v.toFixed(1));
   const bw=Math.max(1,Math.min(9,step*0.62));
@@ -1028,13 +1035,11 @@ function multiPane(host, D, k0, k1){
     root.append(svg("line",{x1:x,x2:x,y1:YP(hi[j]),y2:YP(lo[j]),stroke:col,"stroke-width":1}));
     const y1=YP(Math.max(o[j],cl[j])), y2=YP(Math.min(o[j],cl[j]));
     root.append(svg("rect",{x:x-bw/2,y:y1,width:bw,height:Math.max(1,y2-y1),fill:col})); }
-  line(s200,YP,c200,1.8); line(s50,YP,c50,1.8);
+  line(s200,YP,c200,1.8); line(s150,YP,c150,1.6); line(s50,YP,c50,1.8);
   for(let j=1;j<n;j++){ if(s50[j]==null||s200[j]==null||s50[j-1]==null||s200[j-1]==null) continue; const a=s50[j]>s200[j], b=s50[j-1]>s200[j-1];
     if(a!==b) root.append(svg("circle",{cx:XP(j),cy:YP(s50[j]),r:5.5,fill:a?up:down,stroke:surf,"stroke-width":1.5})); }
-  if (SG.exp){ const tri=(j,color)=>{ const x=XP(j), yy=Math.min(pp.b-9,YP(lo[j])+6); root.append(svg("path",{d:`M${x},${yy}l4.5,8h-9z`,fill:color})); };
-    for (const j of mk.brk||[]) tri(j,mag); for (const j of mk.bot||[]) tri(j,up); }
   { const t=txt(m.l,pp.t-4,"",{style:`fill:${ink2};font-weight:600`}); const add=(s,col)=>{ const ts=svg("tspan",{}); ts.textContent=s; if(col) ts.setAttribute("style",`fill:${col}`); t.append(ts); };
-    add("Giá (nến)   "); add(`SMA50 ${fmtN(s50[n-1],2)}`,c50); add("   "); add(`SMA200 ${fmtN(s200[n-1],2)}`,c200); }
+    add("Giá (nến)   "); add(`SMA50 ${fmtN(s50[n-1],2)}`,c50); add("   "); add(`SMA150 ${fmtN(s150[n-1],2)}`,c150); add("   "); add(`SMA200 ${fmtN(s200[n-1],2)}`,c200); }
   endLab(pp,cl[n-1],YP,fmtN(cl[n-1],2),css("--ink"));
   // ---- khối lượng
   const pv=panes[2]; let vmax=0; for(let j=0;j<n;j++) vmax=Math.max(vmax,vol[j]||0,vma[j]||0);
@@ -1047,7 +1052,7 @@ function multiPane(host, D, k0, k1){
   // ---- RSI, MFI, BBW
   const osc=(p,vals,lab,lines,color)=>{ const Y=scale(p,0,100); hgrid(p,Y,[0,...lines,100],v=>String(v),lines); line(vals,Y,color,1.6); title(p,`${lab} ${fmtN(vals[n-1],1)}`); endLab(p,vals[n-1],Y,fmtN(vals[n-1],1),color); return Y; };
   const YR=osc(panes[3],R,"RSI(14)",[30,70],css("--s7"));
-  for (const j of mk.rsi30||[]){ const x=XP(j), yy=YR(30)+4; root.append(svg("path",{d:`M${x},${yy}l4.5,8h-2.5v5h-4v-5h-2.5z`,fill:up})); }
+  for (const j of mk.combo||[]) if (R[j]!=null) upTri(XP(j),Math.min(panes[3].b-14,YR(R[j])+5));
   osc(panes[4],M,"MFI(14)",[20,80],css("--s3"));
   const pb=panes[5]; let bl=Infinity,bh=-Infinity; for(const v of B) if(v!=null){ if(v<bl)bl=v; if(v>bh)bh=v; }
   if (!isFinite(bl)){ bl=0; bh=1; } const bp=(bh-bl)*0.08||1, YB=scale(pb,Math.max(0,bl-bp),bh+bp);
@@ -1067,9 +1072,9 @@ function multiPane(host, D, k0, k1){
     const ch=j>0?(cl[j]/cl[j-1]-1)*100:(k0>0&&D.cl[k0-1]?(cl[0]/D.cl[k0-1]-1)*100:null);
     tip.textContent=""; tip.append(el("div",{class:"d",text:dmy(d[j])}));
     const rowT=(lab,val,color)=>{ const i=el("i"); if(color) i.style.borderTopColor=color; else i.style.border="0"; tip.append(el("div",{class:"r"},i,el("span",{text:lab}),el("b",{text:val}))); };
-    rowT("Mở · Cao",`${fmtN(o[j],2)} · ${fmtN(hi[j],2)}`); rowT("Thấp · Đóng",`${fmtN(lo[j],2)} · ${fmtN(cl[j],2)}`); rowT("Thay đổi",fmtP(ch,2)); rowT("SMA50 · SMA200",`${fmtN(s50[j],2)} · ${fmtN(s200[j],2)}`); rowT("Khối lượng",fmtV(vol[j]));
+    rowT("Mở · Cao",`${fmtN(o[j],2)} · ${fmtN(hi[j],2)}`); rowT("Thấp · Đóng",`${fmtN(lo[j],2)} · ${fmtN(cl[j],2)}`); rowT("Thay đổi",fmtP(ch,2)); rowT("SMA50 · 150 · 200",`${fmtN(s50[j],2)} · ${fmtN(s150[j],2)} · ${fmtN(s200[j],2)}`); rowT("Khối lượng",fmtV(vol[j]));
     rowT("X",fmtN(X[j],2),j>0&&X[j]>X[j-1]?mag:blue); rowT("RSI(14)",fmtN(R[j],1),css("--s7")); rowT("MFI(14)",fmtN(M[j],1),css("--s3")); rowT("BBW",fmtN(B[j],1)+"%",css("--s2"));
-    const sigs=Object.keys(mk).filter(key=>mk[key].has(j)&&(SG.exp||!SG_EXP.has(key))); if(sigs.length) tip.append(el("div",{class:"d",text:sigs.map(key=>SG_LAB[key]).join(" · "),style:"margin:4px 0 0"}));
+    const sigs=Object.keys(mk).filter(key=>mk[key].has(j)); if(sigs.length) tip.append(el("div",{class:"d",text:sigs.map(key=>SG_LAB[key]).join(" · "),style:"margin:4px 0 0"}));
     tip.style.display="block"; const tw=tip.offsetWidth, hx=XP(j)*(r.width/W);
     tip.style.left=(hx+14+tw>r.width?Math.max(0,hx-tw-14):hx+14)+"px"; tip.style.top=(panes[1].t*(r.height/H))+"px"; };
   hit.addEventListener("pointermove",show); hit.addEventListener("pointerdown",show);
