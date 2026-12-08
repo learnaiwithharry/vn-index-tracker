@@ -524,6 +524,12 @@
  "AFX": [
   {
    "effectiveDate": "2026-12-09",
+   "note": "Phát hành 35,000,000 cp cho CĐHH, giá 10000 đ/cp",
+   "ratio": 100.0,
+   "type": "ISSUE"
+  },
+  {
+   "effectiveDate": "2026-12-09",
    "note": "Trả cổ tức năm 2025, tỷ lệ 100:30",
    "ratio": 30.0,
    "type": "STOCKDIV"
@@ -14631,6 +14637,13 @@
    "effectiveDate": "2026-11-11",
    "note": "Trả cổ tức đợt 1/2026 (2500 đ/cp)",
    "ratio": 25.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 1500.0,
+   "effectiveDate": "2026-12-17",
+   "note": "Trả cổ tức đợt 2/2026 (1500 đ/cp)",
+   "ratio": 15.0,
    "type": "DIVIDEND"
   }
  ],
