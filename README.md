@@ -6,7 +6,7 @@ Trang theo dõi cá nhân, tự cập nhật sau mỗi phiên giao dịch:
 - **Sector Rotation** – hiệu suất 18 nhóm ngành (ICB cấp 2 theo FiinPro) so với các chỉ số.
 - **Tracking SMA** – vị trí của chỉ số, từng ngành và từng mã so với SMA20, SMA50, SMA200.
 - **Money Flow** – bảng biến động giá phiên gần nhất, 5 phiên gần nhất và 22 phiên gần nhất của VN30 và từng ngành.
-- **Tín hiệu** – gõ một mã thuộc rổ VN100 (hoặc bấm "Mã tiếp theo" để đi lần lượt A–Z) để xem khung X, nến kèm SMA50/SMA200, khối lượng, RSI(14), MFI(14), độ rộng dải Bollinger; kèm bảng các mã có tín hiệu ở phiên gần nhất.
+- **Tín hiệu** – gõ một mã thuộc rổ VN100 (hoặc bấm "Mã tiếp theo" để đi lần lượt A–Z) để xem khung X, nến kèm SMA50/SMA150/SMA200, khối lượng, RSI(14), MFI(14), độ rộng dải Bollinger; kèm bảng các mã có tín hiệu ở phiên gần nhất.
 
 ## Cách hoạt động
 
@@ -61,10 +61,11 @@ RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 × RS / SM
 - **X** = DEMA(DEMA(Stochastic %K(10), α = 0,20), α = 0,13), với %K = 100 × (C − LLV(L,10)) / (HHV(H,10) − LLV(L,10)) và
   DEMA(x) = 2·EMA(x) − EMA(EMA(x)). Vẽ đối xứng ±X; hồng khi X tăng, xanh khi X giảm.
 - **RSI(14)** kiểu Wilder; **MFI(14)**; **BBW** = (dải trên − dải dưới) / SMA20 × 100 của dải Bollinger(20, 2).
-- Tín hiệu: RSI(14) cắt lên 30; X quay đầu tăng khi đang dưới 30. Hai tín hiệu "Break" và "Bắt đáy T+" là thử nghiệm,
-  mặc định ẩn trên trang.
-- Có thanh trượt để xem lùi về quá khứ tới 31/03/2020; huy hiệu xanh/đỏ cho biết SMA50 nằm trên/dưới SMA200 ở phiên
-  cuối khung đang xem (nền đặc khi cắt nhau đúng phiên đó). Ngoài VN100 có thêm mã MSR.
+- Tín hiệu (một loại duy nhất, có nút bật/tắt): X quay đầu tăng từ đáy ≤ 10 và RSI(14) cắt lên 30, cả hai trong 10 phiên
+  gần nhất, đúng lúc dưới 25% số mã HOSE đóng cửa trên SMA50; mỗi mã nghỉ 10 phiên sau một tín hiệu. Vẽ bằng tam giác
+  xanh lá ở khung X và khung RSI. Chọn theo kiểm định các kịch bản A–F (12/2026).
+- Có thanh trượt để xem lùi về quá khứ tới 31/03/2020; vùng tên mã tô xanh/đỏ khi SMA50 nằm trên/dưới SMA200 ở phiên
+  cuối khung đang xem (màu đặc khi cắt nhau đúng phiên đó). Ngoài VN100 có thêm mã MSR.
 - Tất cả tính trên giá điều chỉnh đầy đủ của VNDirect (`adOpen/adHigh/adLow/adClose`), khác với quy ước chỉ số giá
   dùng ở các tab còn lại.
 

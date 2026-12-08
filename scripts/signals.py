@@ -9,9 +9,12 @@ Chỉ báo:
 - X   = DEMA(DEMA(Stoch %K(10), alpha=0.20), alpha=0.13); Stoch %K(10) = 100*(C-LLV(L,10))/(HHV(H,10)-LLV(L,10)).
         DEMA(x, a) = 2*EMA(x) - EMA(EMA(x)), EMA hệ số a (a=0.20 tương đương EMA 9 phiên; a=0.13 ~ 14,4 phiên).
         Tái lập từ chart tham khảo: khớp nhãn giá trị cuối của 7 mã đối chiếu tới +-0.06 điểm.
-- SMA50, SMA200 của giá đóng cửa điều chỉnh; RSI(14) kiểu Wilder; MFI(14); BBW = độ rộng dải Bollinger(20, 2) = 4*độ lệch chuẩn/SMA20*100 (%).
-- Tín hiệu: RSI(14) cắt lên 30; X quay đầu tăng khi đang dưới 30.
-  Thử nghiệm (chưa chốt luật): "Break", "Bắt đáy T+".
+- SMA50, SMA150, SMA200 của giá đóng cửa điều chỉnh; RSI(14) kiểu Wilder; MFI(14);
+  BBW = độ rộng dải Bollinger(20, 2) = 4*độ lệch chuẩn/SMA20*100 (%).
+- Tín hiệu duy nhất "combo" (theo kiểm định A–F, 12/2026): X quay đầu tăng từ đáy <= 10 VÀ RSI(14) cắt lên 30,
+  cả hai xảy ra trong 10 phiên gần nhất và ít nhất một xảy ra đúng phiên đó, KÈM độ rộng thị trường
+  (% mã HOSE đóng cửa trên SMA50, lấy từ site/data.json do compute.py tính) dưới 25% ở phiên đó.
+  Sau một tín hiệu, mã đó nghỉ 10 phiên mới xét tín hiệu mới.
 """
 import csv, datetime as dt, glob, json, os, sys
 import numpy as np
@@ -23,7 +26,10 @@ SITE = os.environ.get("VNIT_SITE", os.path.join(ROOT, "site"))
 ICT = dt.timezone(dt.timedelta(hours=7))
 KEEP = None         # đưa toàn bộ lịch sử (từ 2020) để xem lùi về quá khứ; trang chỉ cho kéo về tới Mốc 0 31/03/2020
 EXTRA = ["MSR"]     # mã ngoài VN100 vẫn tính (không hiện trong bảng, chỉ hiện khi gõ mã hoặc bấm "Mã tiếp theo")
-X_LOW = 30.0
+X_TH = 10.0        # đáy X tối đa để tính là "X quay lên gần 0"
+COMBO_W = 10       # cửa sổ (phiên) để X và RSI cùng xảy ra
+COOLDOWN = 10      # số phiên nghỉ sau một tín hiệu
+B50_MAX = 25.0     # ngưỡng độ rộng: % mã HOSE trên SMA50 phải dưới mức này
 
 
 # ---------------------------------------------------------------- indicators
@@ -104,7 +110,42 @@ def r2(a, n=2):
     return [None if (v is None or not np.isfinite(v)) else round(float(v), n) for v in a]
 
 
-def compute_code(d):
+def read_breadth():
+    """% mã HOSE đóng cửa trên SMA50 theo ngày, từ site/data.json (compute.py chạy trước)."""
+    p = os.path.join(SITE, "data.json")
+    try:
+        js = json.load(open(p, encoding="utf-8"))
+        return {d: v for d, v in zip(js["dates"], js["breadth"]["p50"]) if v is not None}
+    except Exception as e:
+        print(f"signals: không đọc được độ rộng thị trường từ {p}: {e}", file=sys.stderr)
+        return {}
+
+
+def recent(flag, w):
+    return pd.Series(flag.astype(int)).rolling(w, min_periods=1).max().values.astype(bool)
+
+
+def combo_flags(X, R, b50):
+    """X quay lên từ đáy <= X_TH + RSI cắt lên 30 trong COMBO_W phiên, độ rộng < B50_MAX, nghỉ COOLDOWN phiên."""
+    n = len(X)
+    xt = np.zeros(n, bool)
+    xt[2:] = (X[1:-1] <= X[:-2]) & (X[1:-1] <= X_TH) & (X[2:] > X[1:-1])
+    Rf = np.nan_to_num(R, nan=50)
+    r30 = np.r_[False, (Rf[1:] > 30) & (Rf[:-1] <= 30)]
+    hit = recent(xt, COMBO_W) & recent(r30, COMBO_W) & (xt | r30)
+    out = np.zeros(n, bool)
+    last = -10 ** 9
+    for t in np.where(hit)[0]:
+        if t - last < COOLDOWN:
+            continue
+        if not (np.isfinite(b50[t]) and b50[t] < B50_MAX):
+            continue
+        out[t] = True
+        last = t
+    return out
+
+
+def compute_code(d, breadth=None):
     o, h, l, c = (d[k].values.astype(float) for k in ("o", "h", "l", "c"))
     craw = d["craw"].values.astype(float) if "craw" in d else c
     v = d["v"].values.astype(float)
@@ -116,25 +157,14 @@ def compute_code(d):
     B = bbw(c, 20, 2.0)
     vma = pd.Series(va).rolling(20, min_periods=5).mean().values
     s50 = pd.Series(c).rolling(50, min_periods=50).mean().values
+    s150 = pd.Series(c).rolling(150, min_periods=150).mean().values
     s200 = pd.Series(c).rolling(200, min_periods=200).mean().values
     pc = np.r_[np.nan, c[:-1]]
     ret = (c / pc - 1) * 100
     dX = np.r_[np.nan, np.diff(X)]
-    dX1 = np.r_[np.nan, dX[:-1]]
-    clpos = np.where(h > l, (c - l) / np.where(h > l, h - l, 1), 0.5)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        vr20 = va / np.r_[np.nan, vma[:-1]]
-    hh20p = np.r_[np.nan, pd.Series(h).rolling(20, min_periods=20).max().values[:-1]]
-    sig = {
-        "rsi30": np.r_[False, (R[1:] > 30) & (R[:-1] <= 30)],
-        "xup": (dX > 0) & (dX1 <= 0) & (X < X_LOW),
-        # thử nghiệm
-        "brk": (ret >= 3.3) & (vr20 >= 1.15) & (R > 50) & (clpos >= 0.6),
-        "bot": (ret >= 2.0) & (dX < 0) & (c <= hh20p * 0.97) & (clpos >= 0.65),
-    }
-    for k in sig:
-        sig[k] = np.nan_to_num(sig[k], nan=0).astype(bool)
-    return dict(o=o, h=h, l=l, c=c, va=va, vma=vma, s50=s50, s200=s200, X=X, R=R, M=M, B=B, ret=ret, dX=dX, sig=sig)
+    b50 = np.array([(breadth or {}).get(x, np.nan) for x in d["date"]], dtype=float)
+    sig = {"combo": combo_flags(X, R, b50)}
+    return dict(o=o, h=h, l=l, c=c, va=va, vma=vma, s50=s50, s150=s150, s200=s200, b50=b50, X=X, R=R, M=M, B=B, ret=ret, dX=dX, sig=sig)
 
 
 def main():
@@ -142,6 +172,7 @@ def main():
     vn100 = sorted(meta.get("VN100", []))
     codes = sorted(set(vn100) | set(EXTRA))
     names, secs = read_names()
+    breadth = read_breadth()
     for c, x in (meta.get("listed") or {}).items():
         names.setdefault(c, x.get("name") or c)
     outdir = os.path.join(SITE, "tickers")
@@ -156,7 +187,7 @@ def main():
             if code in vn100:
                 missing.append(code)
             continue
-        r = compute_code(d)
+        r = compute_code(d, breadth)
         dates = d["date"].tolist()
         k0 = 0 if KEEP is None else max(0, len(dates) - KEEP)
         sl = slice(k0, None)
@@ -166,7 +197,7 @@ def main():
             "d": dates[k0:],
             "o": r2(r["o"][sl], 3), "h": r2(r["h"][sl], 3), "l": r2(r["l"][sl], 3), "cl": r2(r["c"][sl], 3),
             "v": [int(round(x)) for x in r["va"][sl]], "vma": r2(r["vma"][sl], 0),
-            "sma50": r2(r["s50"][sl], 3), "sma200": r2(r["s200"][sl], 3),
+            "sma50": r2(r["s50"][sl], 3), "sma150": r2(r["s150"][sl], 3), "sma200": r2(r["s200"][sl], 3),
             "x": r2(r["X"][sl]), "rsi": r2(r["R"][sl]), "mfi": r2(r["M"][sl]), "bbw": r2(r["B"][sl]),
             "marks": marks,
         }
@@ -179,7 +210,7 @@ def main():
         ma = None if not (np.isfinite(a50[i]) and np.isfinite(a200[i])) else (1 if a50[i] > a200[i] else -1)
         prev = None if i < 1 or not (np.isfinite(a50[i - 1]) and np.isfinite(a200[i - 1])) else (1 if a50[i - 1] > a200[i - 1] else -1)
         cross = None if (ma is None or prev is None or ma == prev) else ("up" if ma > 0 else "down")
-        today_sig = [k for k in ("rsi30", "xup", "brk", "bot") if r["sig"][k][i]]
+        today_sig = [k for k in r["sig"] if r["sig"][k][i]]
         rows.append({
             "c": code, "n": names.get(code, code), "sec": secs.get(code, ""), "date": dates[-1],
             "p": round(float(r["c"][i]), 2), "chg": r2([r["ret"][i]])[0],
@@ -192,7 +223,8 @@ def main():
         if row["stale"]:
             row["sig"] = []
     out = {"last_date": last_all, "generated_at": dt.datetime.now(ICT).isoformat(timespec="minutes"),
-           "n": sum(1 for r in rows if not r["extra"]), "missing": missing, "rows": rows, "vn100": vn100}
+           "n": sum(1 for r in rows if not r["extra"]),
+           "b50": breadth.get(last_all), "b50_max": B50_MAX, "missing": missing, "rows": rows, "vn100": vn100}
     with open(os.path.join(SITE, "signals.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     n_sig = sum(1 for r in rows if r["sig"] and not r["extra"])
