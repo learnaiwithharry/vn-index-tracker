@@ -64,8 +64,13 @@ RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 × RS / SM
 - Tín hiệu (một loại duy nhất, có nút bật/tắt): X quay đầu tăng từ đáy ≤ 10 và RSI(14) cắt lên 30, cả hai trong 10 phiên
   gần nhất, đúng lúc dưới 25% số mã HOSE đóng cửa trên SMA50; mỗi mã nghỉ 10 phiên sau một tín hiệu. Vẽ bằng tam giác
   xanh lá ở khung X và khung RSI. Chọn theo kiểm định các kịch bản A–F (12/2026).
-- Có thanh trượt để xem lùi về quá khứ tới 31/03/2020; vùng tên mã tô xanh/đỏ khi SMA50 nằm trên/dưới SMA200 ở phiên
-  cuối khung đang xem (màu đặc khi cắt nhau đúng phiên đó). Ngoài VN100 có thêm mã MSR.
+- **RS (1–99)** kiểu IBD/Minervini: điểm = 0,4·P(63) + 0,2·P(126) + 0,2·P(189) + 0,2·P(252), P(k) = hiệu suất k phiên của
+  giá điều chỉnh chia cho VN-Index không gồm Vingroup; xếp hạng phần trăm trên toàn bộ cổ phiếu HOSE + MSR, tính lại mỗi
+  phiên trong `compute.py` (ghi `data/cache/rs.csv.gz`, không lưu vào repo).
+- **8 thẻ Trend Template** (Minervini) cạnh tên mã, theo phiên cuối khung đang xem: giá > MA150 & MA200; MA150 > MA200;
+  MA200 cao hơn 22 phiên trước; MA50 > MA150 & MA200; giá > MA50; giá ≥ 1,3 × đáy 52 tuần; giá ≥ 0,75 × đỉnh 52 tuần;
+  RS ≥ 70. Xanh lá là đạt, gạch ngang là chưa đạt.
+- Có thanh trượt để xem lùi về quá khứ tới 31/03/2020. Ngoài VN100 có thêm mã MSR.
 - Tất cả tính trên giá điều chỉnh đầy đủ của VNDirect (`adOpen/adHigh/adLow/adClose`), khác với quy ước chỉ số giá
   dùng ở các tab còn lại.
 
