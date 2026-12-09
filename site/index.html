@@ -111,21 +111,24 @@ footer p{margin:4px 0;max-width:100ch}
 .sg-head .code{font-size:20px;font-weight:650;letter-spacing:-.01em}
 .sg-head .px{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .sg-err{color:var(--bad-text);font-size:13px}
+.sg-nav{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+#sg-next{font-weight:650;padding:7px 16px}
 .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;margin:1px 3px 1px 0;border:1px solid var(--border);color:var(--ink2);background:var(--wash);white-space:nowrap}
-.tag.t-combo{color:var(--good-text);border-color:var(--up);background:rgba(var(--upRGB),.12);font-weight:600}
+.tag.t-combo{color:#fff;border-color:var(--mag);background:var(--mag);font-weight:600}
+.tag.t-x,.tag.t-rsi{color:var(--good-text);border-color:var(--up);background:rgba(var(--upRGB),.10)}
 tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
 .sg-top{margin:-16px -16px 10px;padding:12px 16px 10px;border-radius:11px 11px 0 0;border-bottom:1px solid var(--border)}
 .sg-top .sub{margin:0}
 .rs-badge{display:inline-flex;align-items:baseline;gap:6px;font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
 .rs-badge b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .rs-badge small{font-size:12px;font-weight:500;color:var(--ink2)}
-.tt-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;align-items:center}
-.tt{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 10px;border-radius:999px;border:1.5px solid var(--border);color:var(--ink);background:transparent;white-space:nowrap;cursor:default}
-.tt i{font-style:normal;font-weight:700;font-size:11px;opacity:.75}
-.tt.off{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.85}
-.tt.on{background:var(--up);border-color:var(--up);color:#fff;font-weight:650;box-shadow:0 0 0 3px rgba(var(--upRGB),.22)}
-.tt.on i{opacity:1}
-.tt-sum{font-size:12.5px;font-weight:650;color:var(--ink2);margin-left:2px}
+#sg-tt{margin:8px 0 0}
+.tt-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;align-items:center}
+.tt{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:600;padding:3px 11px;border-radius:999px;border:2px solid var(--border);color:var(--ink);background:transparent;white-space:nowrap;cursor:default}
+.tt i{font-style:normal;font-size:12px;opacity:.7}
+.tt.off{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink2)}
+.tt.on{border-color:var(--good-text);background:rgba(var(--upRGB),.16);color:var(--good-text)}
+.tt-sum{font-size:13px;font-weight:650;color:var(--ink2);margin-left:4px}
 .sg-slide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:12.5px;color:var(--ink2)}
 .sg-slide input[type=range]{flex:1;min-width:180px;accent-color:var(--ink)}
 .rrg g.it{cursor:pointer} .rrg.focus g.it{opacity:.18} .rrg.focus g.it.on{opacity:1}
@@ -324,17 +327,16 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
   <div class="filters">
     <input type="search" id="sg-q" list="sg-list" placeholder="Gõ mã VN100, ví dụ BSR" autocomplete="off" spellcheck="false" style="width:220px;text-transform:uppercase" aria-label="Mã cổ phiếu">
     <datalist id="sg-list"></datalist>
-    <div class="seg"><button type="button" id="sg-next" title="Mã tiếp theo theo thứ tự A–Z (phím →; phím ← để lùi)">Mã tiếp theo ▶</button></div>
-    <span class="asof" id="sg-pos"></span>
     <div class="seg" id="sg-range"></div>
-    <label class="chk" title="X quay lên từ vùng gần 0 và RSI(14) cắt lên 30 trong cùng 10 phiên, khi dưới 25% số mã HOSE nằm trên SMA50"><input type="checkbox" id="sg-exp"> Hiện tín hiệu X + RSI (độ rộng &lt; 25%)</label>
+    <label class="chk" title="Tam giác xanh lá: X quay lên từ đáy ≤ 10, RSI(14) cắt lên 30. Tam giác hồng: combo X + RSI trong 10 phiên khi dưới 25% số mã HOSE nằm trên SMA50"><input type="checkbox" id="sg-sig"> Hiện tín hiệu</label>
     <span class="sg-err" id="sg-err"></span>
+    <span class="sg-nav"><span class="asof" id="sg-pos"></span><span class="seg"><button type="button" id="sg-next" title="Mã tiếp theo theo thứ tự A–Z (phím →; phím ← để lùi)">Mã tiếp theo ▶</button></span></span>
   </div>
   <div class="card hide" id="sg-card">
     <div class="sg-top" id="sg-top">
       <div class="sg-head" id="sg-head"></div>
       <p class="sub" id="sg-sub"></p>
-      <div class="tt-row" id="sg-tt"></div>
+      <div id="sg-tt"></div>
     </div>
     <div class="chart" id="sg-chart"></div>
     <div class="sg-slide"><span>31/03/2020</span><input type="range" id="sg-slider" min="0" max="1" value="1" step="1" aria-label="Kéo về quá khứ"><span>Hiện tại</span>
@@ -872,9 +874,10 @@ function scatterChart(host,{points,xline=null,ylines=[],xFmt,yFmt,color,height=3
 
 /* ---------- tín hiệu (VN100) ---------- */
 const SG_RANGES=[["132","6T"],["190","9T"],["260","1N"]];
-const SG = { list:null, cache:{}, range:SG_RANGES.some(r=>r[0]===store.get("sgRange","190"))?+store.get("sgRange","190"):190, pastRange:260, end:null, exp:store.get("sgSig","1")==="1", view:"sig", sort:{k:"sig",dir:-1} };
+const SG = { list:null, cache:{}, range:SG_RANGES.some(r=>r[0]===store.get("sgRange","190"))?+store.get("sgRange","190"):190, pastRange:260, end:null, sig:store.get("sgSig","1")==="1", view:"sig", sort:{k:"sig",dir:-1} };
 const SG_M0="2020-03-31";
-const SG_LAB={combo:"▲ X + RSI, độ rộng < 25%"};
+const SG_LAB={combo:"Combo X + RSI · độ rộng < 25%", x:"X quay lên từ đáy ≤ 10", rsi:"RSI cắt lên 30"};
+const SG_RANK={combo:100, x:1, rsi:1};
 const fmtV = v => v==null ? "–" : v>=1e6 ? (v/1e6).toFixed(2)+" tr" : v>=1e3 ? (v/1e3).toFixed(0)+" k" : String(v);
 function sgCode(){ const p=location.hash.slice(1).split("/"); return p[0]==="signal" && p[1] ? decodeURIComponent(p[1]).toUpperCase() : null; }
 async function sgLoadList(){
@@ -914,12 +917,13 @@ async function renderSignal(){
     $("#sg-next").addEventListener("click",()=>sgStep(1));
     document.addEventListener("keydown",e=>{ if(currentTab()!=="signal"||e.altKey||e.ctrlKey||e.metaKey) return; const t=e.target.tagName; if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA") return;
       if(e.key==="ArrowRight"){ e.preventDefault(); sgStep(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); sgStep(-1); } });
-    $("#sg-exp").checked=SG.exp; $("#sg-exp").addEventListener("change",e=>{ SG.exp=e.target.checked; store.set("sgSig",SG.exp?"1":"0"); sgRenderTable(); sgRenderChart(); });
+    $("#sg-sig").checked=SG.sig; $("#sg-sig").addEventListener("change",e=>{ SG.sig=e.target.checked; store.set("sgSig",SG.sig?"1":"0"); sgRenderTable(); sgRenderChart(); });
   }
   try{ await sgLoadList(); }catch(e){ $("#sg-tsub").textContent="Chưa có dữ liệu tín hiệu (signals.json): "+e.message; return; }
   sgRenderTable(); sgRenderChart();
 }
-function sgSigs(list){ return SG.exp ? (list||[]).filter(k=>SG_LAB[k]) : []; }
+function sgSigs(list){ return SG.sig ? Object.keys(SG_LAB).filter(k=>(list||[]).includes(k)) : []; }
+const sgTag=k=>el("span",{class:"tag t-"+k,text:SG_LAB[k]});
 function sgRenderTable(){
   const L=SG.list, tb=$("#sg-table"); tb.textContent="";
   const stale=L.rows.filter(r=>r.stale&&!r.extra).map(r=>r.c);
@@ -929,7 +933,7 @@ function sgRenderTable(){
   let rows=L.rows.filter(r=>!r.extra).map(r=>({...r, s:sgSigs(r.sig)}));
   if (SG.view==="sig") rows=rows.filter(r=>r.s.length);
   const {k,dir}=SG.sort;
-  const val=r=> k==="sig" ? r.s.length*1000-(r.x??100) : r[k];
+  const val=r=> k==="sig" ? r.s.reduce((a,s)=>a+SG_RANK[s],0)*1000-(r.x??100) : r[k];
   rows.sort((a,b)=>{ const va=val(a), vb=val(b); if(va==null) return 1; if(vb==null) return -1; return (typeof va==="string" ? va.localeCompare(vb) : va-vb)*dir; });
   const thead=el("thead"), tr=el("tr");
   for (const [key,lab] of cols){ const th=el("th",{class:"sortable",text:lab+(SG.sort.k===key?(SG.sort.dir>0?" ▲":" ▼"):"")});
@@ -937,7 +941,7 @@ function sgRenderTable(){
     th.addEventListener("click",()=>{ SG.sort = SG.sort.k===key ? {k:key,dir:-SG.sort.dir} : {k:key,dir:(key==="c"||key==="sec")?1:-1}; sgRenderTable(); }); tr.append(th); }
   thead.append(tr); tb.append(thead);
   const body=el("tbody");
-  if (!rows.length){ const td=el("td",{text:SG.exp?"Không mã nào có tín hiệu X + RSI (độ rộng < 25%) ở phiên này.":"Đang tắt hiển thị tín hiệu.",colspan:cols.length}); td.style.textAlign="left"; td.style.color=css("--ink2"); body.append(el("tr",{},td)); }
+  if (!rows.length){ const td=el("td",{text:SG.sig?"Không mã nào có tín hiệu ở phiên này.":"Đang tắt hiển thị tín hiệu.",colspan:cols.length}); td.style.textAlign="left"; td.style.color=css("--ink2"); body.append(el("tr",{},td)); }
   for (const r of rows){
     const t=el("tr",{class:"clk"}); t.addEventListener("click",()=>sgOpen(r.c));
     const name=el("td",{title:r.n}); name.append(el("b",{text:r.c})); t.append(name);
@@ -950,7 +954,7 @@ function sgRenderTable(){
     t.append(el("td",{text:fmtN(r.x,1)}));
     const dx=el("td",{text:r.dx==null?"–":r.dx>0?"▲ tăng":"▼ giảm"}); dx.style.color=r.dx>0?css("--mag"):css("--s1"); t.append(dx);
     t.append(el("td",{text:fmtN(r.rsi,1)})); t.append(el("td",{text:fmtN(r.mfi,1)})); t.append(el("td",{text:fmtN(r.bbw,1)}));
-    const sg=el("td",{style:"text-align:left"}); for (const s of r.s) sg.append(el("span",{class:"tag t-"+s,text:SG_LAB[s]})); t.append(sg);
+    const sg=el("td",{style:"text-align:left"}); for (const s of r.s) sg.append(sgTag(s)); t.append(sg);
     body.append(t);
   }
   tb.append(body);
@@ -984,12 +988,10 @@ function sgTrendTags(D,i){
   const f=v=>fmtN(v,2), rsv=D.rs?D.rs[i]:null;
   const tip=[`Giá ${f(c)} · MA150 ${f(a150)} · MA200 ${f(a200)}`,`MA150 ${f(a150)} · MA200 ${f(a200)}`,`MA200 ${f(a200)} · 22 phiên trước ${f(a200p)}`,`MA50 ${f(a50)} · MA150 ${f(a150)} · MA200 ${f(a200)}`,`Giá ${f(c)} · MA50 ${f(a50)}`,
     `Đáy 52 tuần ${f(lo)} · giá cao hơn ${isFinite(lo)?fmtN((c/lo-1)*100,1):"–"}%`,`Đỉnh 52 tuần ${f(hi)} · giá thấp hơn ${isFinite(hi)?fmtN((1-c/hi)*100,1):"–"}%`,`RS ${rsv==null?"–":rsv}; tốt nhất trong vùng 80–90 trở lên`];
-  let n=0;
-  TT_LAB.forEach((lab,k)=>{ const ok=!!(m>>k&1); if(ok) n++; const t=el("span",{class:"tt "+(ok?"on":"off"),title:(ok?"Đạt: ":"Chưa đạt: ")+tip[k]}); t.append(el("i",{text:String(k+1)}),el("span",{text:lab})); box.append(t); });
-  box.append(el("span",{class:"tt-sum",text:`Trend Template: đạt ${n}/8`}));
+  const rows=[el("div",{class:"tt-row"}),el("div",{class:"tt-row"})]; let n=0;
+  TT_LAB.forEach((lab,k)=>{ const ok=!!(m>>k&1); if(ok) n++; const t=el("span",{class:"tt "+(ok?"on":"off"),title:(ok?"Đạt: ":"Chưa đạt: ")+tip[k]}); t.append(el("i",{text:String(k+1)}),el("span",{text:lab})); rows[k<5?0:1].append(t); });
+  rows[1].append(el("span",{class:"tt-sum",text:`Trend Template: đạt ${n}/8`})); box.append(...rows);
 }
-function sgMaState(D,j){ const a=D.sma50, b=D.sma200; if(!a||a[j]==null||b[j]==null) return {ma:null,cross:null};
-  const ma=a[j]>b[j]?1:-1; const pm=j>0&&a[j-1]!=null&&b[j-1]!=null?(a[j-1]>b[j-1]?1:-1):ma; return {ma,cross:pm!==ma?(ma>0?"up":"down"):null}; }
 function sgDraw(D){
   const c=D.c, {N,i0,k0,k1,w}=sgWindow(D), i=k1, past=i<N-1;
   const chg=D.cl[i-1]?(D.cl[i]/D.cl[i-1]-1)*100:null;
@@ -1001,20 +1003,20 @@ function sgDraw(D){
   if (rs4!=null&&rsv!=null){ const d=rsv-rs4; rb.append(el("small",{text:`${d?(d>0?"▲":"▼")+Math.abs(d)+" · ":""}4 tuần trước: ${rs4}`})); if(d) rb.lastChild.style.color=d>0?css("--good-text"):css("--bad-text"); }
   h.append(rb);
   sgTrendTags(D,i);
-  if (!past){ const row=SG.list.rows.find(x=>x.c===c), tags=el("span"); for (const s2 of sgSigs(row&&row.sig)) tags.append(el("span",{class:"tag t-"+s2,text:SG_LAB[s2]})); h.append(tags); }
+  const tags=el("span"); for (const k of sgSigs(Object.keys(D.marks).filter(k=>D.marks[k].includes(i)))) tags.append(sgTag(k)); h.append(tags);
   $("#sg-sub").textContent=`${D.sec||""}${D.sec?" · ":""}${past?"Đang xem về quá khứ, phiên cuối khung: ":"Phiên "}${dmy(D.d[i])} · giá điều chỉnh đầy đủ, nghìn đồng · rê chuột hoặc chạm vào chart để xem số liệu từng phiên`;
   for (const b of $("#sg-range").children) b.classList.toggle("on", b.dataset.v===String(w));
   const sl=$("#sg-slider"); sl.min=String(Math.min(N-1,i0+259)); sl.max=String(N-1); sl.value=String(k1); sl.disabled=+sl.min>=N-1;
   $("#sg-slab").textContent=`Khung đang xem: ${dmy(D.d[k0])} – ${dmy(D.d[k1])}`; $("#sg-now").classList.toggle("hide",!past);
   multiPane($("#sg-chart"), D, k0, k1);
-  $("#sg-note").textContent="RS (1–99): xếp hạng sức mạnh giá 12 tháng, quý gần nhất nặng nhất, so với VN-Index không gồm Vingroup trên toàn bộ cổ phiếu HOSE + MSR, tính lại sau mỗi phiên. 8 thẻ là Trend Template của Minervini ở phiên cuối khung đang xem: xanh lá là đạt, gạch ngang là chưa đạt; rê chuột lên thẻ để xem số liệu. Chấm tròn trên chart giá: SMA50 cắt SMA200. Khung X: hồng khi X tăng, xanh khi X giảm. "+(SG.exp?"Tam giác xanh lá dưới X và dưới RSI: X quay lên từ vùng gần 0 (đáy ≤ 10) và RSI(14) cắt lên 30 trong cùng 10 phiên, đúng lúc dưới 25% số mã HOSE nằm trên SMA50 (kiểm định 2020–2026: khoảng 47% lần đạt +10% trước khi chạm −7% trong 20 phiên, so với 37% nếu mua ngẫu nhiên cùng điều kiện độ rộng). ":"")+"Kéo thanh trượt để xem lùi về quá khứ (tới 31/03/2020).";
+  $("#sg-note").textContent="RS (1–99): xếp hạng sức mạnh giá 12 tháng, quý gần nhất nặng nhất, so với VN-Index không gồm Vingroup trên toàn bộ cổ phiếu HOSE + MSR, tính lại sau mỗi phiên. 8 thẻ là Trend Template của Minervini ở phiên cuối khung đang xem: xanh lá là đạt, gạch ngang là chưa đạt; rê chuột lên thẻ để xem số liệu. Chấm tròn trên chart giá: SMA50 cắt SMA200. Khung X: hồng khi X tăng, xanh khi X giảm. "+(SG.sig?"Tam giác xanh lá ở khung X: X quay lên từ đáy ≤ 10; ở khung RSI: RSI(14) cắt lên 30. Tam giác hồng lớn ở cả hai khung: combo, tức X và RSI cùng bật trong vòng 10 phiên đúng lúc dưới 25% số mã HOSE nằm trên SMA50 (kiểm định 2020–2026: khoảng 47% lần đạt +10% trước khi chạm −7% trong 20 phiên, so với 37% nếu mua ngẫu nhiên cùng điều kiện độ rộng; cửa sổ 10 phiên cho kết quả tốt hơn 3 hay 5 phiên). ":"")+"Kéo thanh trượt để xem lùi về quá khứ (tới 31/03/2020).";
 }
 function multiPane(host, D, k0, k1){
   host.textContent="";
   if (k1==null) k1=D.d.length-1;
   const n=k1-k0+1, sl=a=>a.slice(k0,k1+1), d=sl(D.d);
   const o=sl(D.o), hi=sl(D.h), lo=sl(D.l), cl=sl(D.cl), vol=sl(D.v), vma=sl(D.vma), s50=sl(D.sma50||[]), s150=sl(D.sma150||[]), s200=sl(D.sma200||[]), X=sl(D.x), R=sl(D.rsi), M=sl(D.mfi), B=sl(D.bbw);
-  const mk={}; if (SG.exp) for (const [key,arr] of Object.entries(D.marks)) if (SG_LAB[key]) mk[key]=new Set(arr.filter(j=>j>=k0&&j<=k1).map(j=>j-k0));
+  const mk={x:new Set(),rsi:new Set(),combo:new Set()}; if (SG.sig) for (const key in mk) for (const j of D.marks[key]||[]) if (j>=k0&&j<=k1) mk[key].add(j-k0);
   const W=Math.max(320,host.clientWidth), narrow=W<560;
   const m={l:46,r:narrow?8:56}, pw=W-m.l-m.r, gap=22;
   const panes=[{id:"x",h:narrow?120:150},{id:"p",h:narrow?240:320},{id:"v",h:narrow?90:120},{id:"rsi",h:92},{id:"mfi",h:92},{id:"bbw",h:92}];
@@ -1036,8 +1038,10 @@ function multiPane(host, D, k0, k1){
   root.append(svg("line",{x1:m.l,x2:m.l+pw,y1:YX(0),y2:YX(0),stroke:axis}));
   for (const sgn of [1,-1]) for (let j=1;j<n;j++){ if(X[j]==null||X[j-1]==null) continue;
     root.append(svg("line",{x1:XP(j-1),y1:YX(sgn*X[j-1]),x2:XP(j),y2:YX(sgn*X[j]),stroke:X[j]>X[j-1]?mag:blue,"stroke-width":2,"stroke-linecap":"round"})); }
-  const upTri=(x,yy)=>root.append(svg("path",{d:`M${x},${yy}l8,13h-16z`,fill:up,stroke:surf,"stroke-width":1.5,"stroke-linejoin":"round"}));
-  for (const j of mk.combo||[]) if (X[j]!=null) upTri(XP(j),Math.min(px.b-14,YX(-Math.abs(X[j]))+5));
+  // tam giác tín hiệu: xanh lá = X hoặc RSI riêng lẻ, hồng lớn hơn = combo (vẽ đè lên xanh nếu cùng phiên)
+  const marks=(key,vals,Y,p)=>{ for (const [set,big] of [[mk[key],false],[mk.combo,true]]) for (const j of set){ if(vals[j]==null||(!big&&mk.combo.has(j))) continue;
+    const s=big?11:7.5, x=XP(j), yy=Math.min(p.b-s*1.6-1,Y(vals[j])+5); root.append(svg("path",{d:`M${x},${yy}l${s},${s*1.6}h${-2*s}z`,fill:big?mag:up,stroke:surf,"stroke-width":1.5,"stroke-linejoin":"round"})); } };
+  marks("x",X.map(v=>v==null?null:-Math.abs(v)),YX,px);
   const xl=X[n-1], xc=n>1&&X[n-1]>X[n-2]?mag:blue;
   const tt=txt(m.l,px.t-4,"",{style:`font-weight:600`}); tt.textContent=`X = ${fmtN(xl,2)}`; tt.style.fill=xc;
   endLab(px,xl,YX,fmtN(xl,1),xc); if (Math.abs(YX(xl)-YX(-xl))>14) endLab(px,-xl,YX,fmtN(-xl,1),xc);
@@ -1068,7 +1072,7 @@ function multiPane(host, D, k0, k1){
   // ---- RSI, MFI, BBW
   const osc=(p,vals,lab,lines,color)=>{ const Y=scale(p,0,100); hgrid(p,Y,[0,...lines,100],v=>String(v),lines); line(vals,Y,color,1.6); title(p,`${lab} ${fmtN(vals[n-1],1)}`); endLab(p,vals[n-1],Y,fmtN(vals[n-1],1),color); return Y; };
   const YR=osc(panes[3],R,"RSI(14)",[30,70],css("--s7"));
-  for (const j of mk.combo||[]) if (R[j]!=null) upTri(XP(j),Math.min(panes[3].b-14,YR(R[j])+5));
+  marks("rsi",R,YR,panes[3]);
   osc(panes[4],M,"MFI(14)",[20,80],css("--s3"));
   const pb=panes[5]; let bl=Infinity,bh=-Infinity; for(const v of B) if(v!=null){ if(v<bl)bl=v; if(v>bh)bh=v; }
   if (!isFinite(bl)){ bl=0; bh=1; } const bp=(bh-bl)*0.08||1, YB=scale(pb,Math.max(0,bl-bp),bh+bp);
@@ -1090,7 +1094,7 @@ function multiPane(host, D, k0, k1){
     const rowT=(lab,val,color)=>{ const i=el("i"); if(color) i.style.borderTopColor=color; else i.style.border="0"; tip.append(el("div",{class:"r"},i,el("span",{text:lab}),el("b",{text:val}))); };
     rowT("Mở · Cao",`${fmtN(o[j],2)} · ${fmtN(hi[j],2)}`); rowT("Thấp · Đóng",`${fmtN(lo[j],2)} · ${fmtN(cl[j],2)}`); rowT("Thay đổi",fmtP(ch,2)); rowT("SMA50 · 150 · 200",`${fmtN(s50[j],2)} · ${fmtN(s150[j],2)} · ${fmtN(s200[j],2)}`); rowT("Khối lượng",fmtV(vol[j]));
     rowT("X",fmtN(X[j],2),j>0&&X[j]>X[j-1]?mag:blue); rowT("RSI(14)",fmtN(R[j],1),css("--s7")); rowT("MFI(14)",fmtN(M[j],1),css("--s3")); rowT("BBW",fmtN(B[j],1)+"%",css("--s2"));
-    const sigs=Object.keys(mk).filter(key=>mk[key].has(j)); if(sigs.length) tip.append(el("div",{class:"d",text:sigs.map(key=>SG_LAB[key]).join(" · "),style:"margin:4px 0 0"}));
+    const sigs=Object.keys(SG_LAB).filter(key=>mk[key].has(j)); if(sigs.length) tip.append(el("div",{class:"d",text:sigs.map(key=>SG_LAB[key]).join(" · "),style:"margin:4px 0 0"}));
     tip.style.display="block"; const tw=tip.offsetWidth, hx=XP(j)*(r.width/W);
     tip.style.left=(hx+14+tw>r.width?Math.max(0,hx-tw-14):hx+14)+"px"; tip.style.top=(panes[1].t*(r.height/H))+"px"; };
   hit.addEventListener("pointermove",show); hit.addEventListener("pointerdown",show);

@@ -61,9 +61,10 @@ RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 × RS / SM
 - **X** = DEMA(DEMA(Stochastic %K(10), α = 0,20), α = 0,13), với %K = 100 × (C − LLV(L,10)) / (HHV(H,10) − LLV(L,10)) và
   DEMA(x) = 2·EMA(x) − EMA(EMA(x)). Vẽ đối xứng ±X; hồng khi X tăng, xanh khi X giảm.
 - **RSI(14)** kiểu Wilder; **MFI(14)**; **BBW** = (dải trên − dải dưới) / SMA20 × 100 của dải Bollinger(20, 2).
-- Tín hiệu (một loại duy nhất, có nút bật/tắt): X quay đầu tăng từ đáy ≤ 10 và RSI(14) cắt lên 30, cả hai trong 10 phiên
-  gần nhất, đúng lúc dưới 25% số mã HOSE đóng cửa trên SMA50; mỗi mã nghỉ 10 phiên sau một tín hiệu. Vẽ bằng tam giác
-  xanh lá ở khung X và khung RSI. Chọn theo kiểm định các kịch bản A–F (12/2026).
+- Tín hiệu (có nút bật/tắt): tam giác xanh lá ở khung X khi X quay đầu tăng từ đáy ≤ 10; ở khung RSI khi RSI(14) cắt
+  lên 30. Tam giác hồng lớn hơn ở cả hai khung khi có combo: hai tín hiệu trên cùng xảy ra trong 10 phiên gần nhất, đúng
+  lúc dưới 25% số mã HOSE đóng cửa trên SMA50 (mỗi mã nghỉ 10 phiên sau một combo). Chọn theo kiểm định các kịch bản
+  A–F (12/2026); cửa sổ 10 phiên cho kết quả tốt hơn 1, 3 hay 5 phiên.
 - **RS (1–99)** kiểu IBD/Minervini: điểm = 0,4·P(63) + 0,2·P(126) + 0,2·P(189) + 0,2·P(252), P(k) = hiệu suất k phiên của
   giá điều chỉnh chia cho VN-Index không gồm Vingroup; xếp hạng phần trăm trên toàn bộ cổ phiếu HOSE + MSR, tính lại mỗi
   phiên trong `compute.py` (ghi `data/cache/rs.csv.gz`, không lưu vào repo).
