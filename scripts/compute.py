@@ -141,6 +141,38 @@ def sma_gaps(series):
     return out
 
 
+RS_CACHE = os.path.join(ROOT, "data", "cache", "rs.csv.gz")
+RS_EXTRA = ["MSR"]          # mã ngoài HOSE vẫn xếp hạng cùng rổ HOSE (giá điều chỉnh từ kho OHLC)
+
+
+def rs_ratings(df, dates, bench):
+    """RS Rating 1–99 kiểu IBD/Minervini cho mọi mã HOSE (+ RS_EXTRA), theo từng phiên.
+    Đường RS = giá điều chỉnh đầy đủ / VN-Index không gồm Vingroup.
+    Điểm = 0,4·P(63) + 0,2·P(126) + 0,2·P(189) + 0,2·P(252), P(k) = RS hôm nay / RS k phiên trước;
+    mã chưa đủ 252 phiên (ít nhất 63) thì chia lại trọng số theo các khung đã có.
+    Rating = thứ hạng phần trăm của điểm trong các mã có giá phiên đó, quy về 1–99."""
+    H = df[(df["fl"] == "H") & df["date"].isin(set(dates))]
+    R = H.pivot(index="date", columns="code", values="r_adj").reindex(dates)
+    has = H.pivot(index="date", columns="code", values="close").reindex(dates).notna()
+    S = (1 + R.fillna(0.0)).cumprod().where(has)
+    for c in RS_EXTRA:
+        p = os.path.join(STORE, "ohlc", f"{c}.csv")
+        if os.path.exists(p):
+            m = pd.read_csv(p, dtype={"date": str}).drop_duplicates("date", keep="last").set_index("date")
+            S[c] = m["c"].reindex(dates)
+    S = S.ffill(limit=10).where(S.notna().cummax())   # nghỉ giao dịch ngắn: giữ giá cũ
+    RL = S.div(bench.reindex(dates), axis=0)
+    w = {63: .4, 126: .2, 189: .2, 252: .2}
+    num, den = 0, 0
+    for k, v in w.items():
+        P = RL / RL.shift(k)
+        num = num + P.fillna(0) * v
+        den = den + P.notna() * v
+    sc = (num / den.where(den > 0)).where((RL / RL.shift(63)).notna())
+    pct = sc.rank(axis=1, pct=True)
+    return np.floor(pct * 98.999 + 1).where(sc.notna())
+
+
 def main():
     df, idx, meta, events, sectors, vix = load()
     # Phân ngành FiinPro của các mã HNX (toàn bộ cổ phiếu HNX chuyển sang HOSE từ 28/12/2026)
@@ -390,6 +422,14 @@ def main():
         "vn100": [c for c in meta.get("VN100", []) if c in set(codes_live)],
         "flow": flow,
     }
+    # ---------- RS Rating (dùng cho tab Tín hiệu; signals.py đọc file này)
+    try:
+        rs = rs_ratings(df, dates, exvin)
+        os.makedirs(os.path.dirname(RS_CACHE), exist_ok=True)
+        rs.astype("Int64").to_csv(RS_CACHE, compression="gzip")
+        print(f"rs: {int(rs.iloc[-1].notna().sum())} mã có RS phiên {dates[-1]}")
+    except Exception as e:  # noqa
+        print(f"rs: lỗi khi tính RS: {e}", file=sys.stderr)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

@@ -114,19 +114,18 @@ footer p{margin:4px 0;max-width:100ch}
 .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;margin:1px 3px 1px 0;border:1px solid var(--border);color:var(--ink2);background:var(--wash);white-space:nowrap}
 .tag.t-combo{color:var(--good-text);border-color:var(--up);background:rgba(var(--upRGB),.12);font-weight:600}
 tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
-.ma-badge{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:650;padding:4px 12px;border-radius:999px;border:2px solid;white-space:nowrap}
-.ma-badge.up{color:var(--good-text);border-color:var(--up);background:rgba(var(--upRGB),.12)}
-.ma-badge.down{color:var(--bad-text);border-color:var(--down);background:rgba(var(--downRGB),.12)}
-.ma-badge.cross{color:#fff}.ma-badge.cross.up{background:var(--up)}.ma-badge.cross.down{background:var(--down)}
-.ma-badge.na{color:var(--ink2);border-color:var(--border);background:var(--wash)}
-.sg-top{margin:-16px -16px 10px;padding:12px 16px 8px;border-radius:11px 11px 0 0;border-bottom:1px solid var(--border)}
+.sg-top{margin:-16px -16px 10px;padding:12px 16px 10px;border-radius:11px 11px 0 0;border-bottom:1px solid var(--border)}
 .sg-top .sub{margin:0}
-.sg-top.ma-up{background:rgba(var(--upRGB),.26);border-bottom:3px solid var(--up)}
-.sg-top.ma-down{background:rgba(var(--downRGB),.26);border-bottom:3px solid var(--down)}
-.sg-top.ma-up .sub,.sg-top.ma-down .sub{color:var(--ink)}
-.sg-top.cross.ma-up{background:var(--up)} .sg-top.cross.ma-down{background:var(--down)}
-.sg-top.cross,.sg-top.cross .sub,.sg-top.cross .pos,.sg-top.cross .neg,.sg-top.cross span{color:#fff!important}
-.sg-top.cross .ma-badge{border-color:#fff;background:rgba(255,255,255,.18)}
+.rs-badge{display:inline-flex;align-items:baseline;gap:6px;font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.rs-badge b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.rs-badge small{font-size:12px;font-weight:500;color:var(--ink2)}
+.tt-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;align-items:center}
+.tt{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 10px;border-radius:999px;border:1.5px solid var(--border);color:var(--ink);background:transparent;white-space:nowrap;cursor:default}
+.tt i{font-style:normal;font-weight:700;font-size:11px;opacity:.75}
+.tt.off{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.85}
+.tt.on{background:var(--up);border-color:var(--up);color:#fff;font-weight:650;box-shadow:0 0 0 3px rgba(var(--upRGB),.22)}
+.tt.on i{opacity:1}
+.tt-sum{font-size:12.5px;font-weight:650;color:var(--ink2);margin-left:2px}
 .sg-slide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:12.5px;color:var(--ink2)}
 .sg-slide input[type=range]{flex:1;min-width:180px;accent-color:var(--ink)}
 .rrg g.it{cursor:pointer} .rrg.focus g.it{opacity:.18} .rrg.focus g.it.on{opacity:1}
@@ -335,6 +334,7 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
     <div class="sg-top" id="sg-top">
       <div class="sg-head" id="sg-head"></div>
       <p class="sub" id="sg-sub"></p>
+      <div class="tt-row" id="sg-tt"></div>
     </div>
     <div class="chart" id="sg-chart"></div>
     <div class="sg-slide"><span>31/03/2020</span><input type="range" id="sg-slider" min="0" max="1" value="1" step="1" aria-label="Kéo về quá khứ"><span>Hiện tại</span>
@@ -925,7 +925,7 @@ function sgRenderTable(){
   const stale=L.rows.filter(r=>r.stale&&!r.extra).map(r=>r.c);
   const bTxt = L.b50==null ? "" : ` · độ rộng HOSE: ${fmtN(L.b50,1)}% số mã trên SMA50 (${L.b50<(L.b50_max||25)?"dưới":"không dưới"} ngưỡng ${L.b50_max||25}%)`;
   $("#sg-tsub").textContent=`Phiên ${dmy(L.last_date)} · ${L.n} mã có dữ liệu`+bTxt+(L.missing.length?` · chưa có dữ liệu: ${L.missing.join(", ")}`:"")+(stale.length?` · không giao dịch phiên này: ${stale.join(", ")}`:"")+". Bấm một dòng để mở chart.";
-  const cols=[["c","Mã"],["sec","Ngành"],["p","Giá"],["chg","%"],["ma","SMA50/200"],["x","X"],["dx","X tăng/giảm"],["rsi","RSI 14"],["mfi","MFI 14"],["bbw","BBW %"],["sig","Tín hiệu"]];
+  const cols=[["c","Mã"],["sec","Ngành"],["p","Giá"],["chg","%"],["rs","RS"],["tt","Trend Template"],["x","X"],["dx","X tăng/giảm"],["rsi","RSI 14"],["mfi","MFI 14"],["bbw","BBW %"],["sig","Tín hiệu"]];
   let rows=L.rows.filter(r=>!r.extra).map(r=>({...r, s:sgSigs(r.sig)}));
   if (SG.view==="sig") rows=rows.filter(r=>r.s.length);
   const {k,dir}=SG.sort;
@@ -944,7 +944,9 @@ function sgRenderTable(){
     const sec=el("td",{text:r.sec||"",style:"text-align:left;max-width:180px;overflow:hidden;text-overflow:ellipsis"}); t.append(sec);
     t.append(el("td",{text:fmtN(r.p,2)}));
     t.append(el("td",{text:fmtP(r.chg,2),class:r.chg>0?"pos":r.chg<0?"neg":""}));
-    const ma=el("td",{text:r.ma==null?"–":r.cross==="up"?"⚡ Cắt lên":r.cross==="down"?"⚡ Cắt xuống":r.ma>0?"▲ Trên":"▼ Dưới",class:r.ma>0?"pos":r.ma<0?"neg":""}); if(r.cross) ma.style.fontWeight="700"; t.append(ma);
+    const rsd=r.rs!=null&&r.rs4w!=null?r.rs-r.rs4w:null;
+    const rst=el("td",{title:r.rs4w!=null?`4 tuần trước: ${r.rs4w}`:""}); rst.append(el("b",{text:r.rs==null?"–":String(r.rs)})); if(rsd) rst.append(el("span",{text:` ${rsd>0?"▲":"▼"}${Math.abs(rsd)}`,class:rsd>0?"pos":"neg",style:"font-size:11.5px"})); t.append(rst);
+    const ttd=el("td",{text:r.tt==null?"–":`${r.tt}/8`}); if(r.tt===8){ ttd.style.color=css("--good-text"); ttd.style.fontWeight="700"; } t.append(ttd);
     t.append(el("td",{text:fmtN(r.x,1)}));
     const dx=el("td",{text:r.dx==null?"–":r.dx>0?"▲ tăng":"▼ giảm"}); dx.style.color=r.dx>0?css("--mag"):css("--s1"); t.append(dx);
     t.append(el("td",{text:fmtN(r.rsi,1)})); t.append(el("td",{text:fmtN(r.mfi,1)})); t.append(el("td",{text:fmtN(r.bbw,1)}));
@@ -974,6 +976,18 @@ function sgWindow(D){
   const k0=Math.max(i0,k1-w+1);
   return {N,i0,k0,k1,w};
 }
+const TT_LAB=["Giá > MA150 & MA200","MA150 > MA200","MA200 dốc lên ≥ 1 tháng","MA50 > MA150 & MA200","Giá > MA50","Cao hơn đáy 52 tuần ≥ 30%","Cách đỉnh 52 tuần ≤ 25%","RS ≥ 70"];
+function sgTrendTags(D,i){
+  const box=$("#sg-tt"); box.textContent="";
+  const m=D.tt?D.tt[i]:0, c=D.cl[i], a50=(D.sma50||[])[i], a150=(D.sma150||[])[i], a200=(D.sma200||[])[i], a200p=i>=22?(D.sma200||[])[i-22]:null;
+  let hi=-Infinity, lo=Infinity; for(let j=Math.max(0,i-251);j<=i;j++){ if(D.h[j]!=null&&D.h[j]>hi) hi=D.h[j]; if(D.l[j]!=null&&D.l[j]<lo) lo=D.l[j]; }
+  const f=v=>fmtN(v,2), rsv=D.rs?D.rs[i]:null;
+  const tip=[`Giá ${f(c)} · MA150 ${f(a150)} · MA200 ${f(a200)}`,`MA150 ${f(a150)} · MA200 ${f(a200)}`,`MA200 ${f(a200)} · 22 phiên trước ${f(a200p)}`,`MA50 ${f(a50)} · MA150 ${f(a150)} · MA200 ${f(a200)}`,`Giá ${f(c)} · MA50 ${f(a50)}`,
+    `Đáy 52 tuần ${f(lo)} · giá cao hơn ${isFinite(lo)?fmtN((c/lo-1)*100,1):"–"}%`,`Đỉnh 52 tuần ${f(hi)} · giá thấp hơn ${isFinite(hi)?fmtN((1-c/hi)*100,1):"–"}%`,`RS ${rsv==null?"–":rsv}; tốt nhất trong vùng 80–90 trở lên`];
+  let n=0;
+  TT_LAB.forEach((lab,k)=>{ const ok=!!(m>>k&1); if(ok) n++; const t=el("span",{class:"tt "+(ok?"on":"off"),title:(ok?"Đạt: ":"Chưa đạt: ")+tip[k]}); t.append(el("i",{text:String(k+1)}),el("span",{text:lab})); box.append(t); });
+  box.append(el("span",{class:"tt-sum",text:`Trend Template: đạt ${n}/8`}));
+}
 function sgMaState(D,j){ const a=D.sma50, b=D.sma200; if(!a||a[j]==null||b[j]==null) return {ma:null,cross:null};
   const ma=a[j]>b[j]?1:-1; const pm=j>0&&a[j-1]!=null&&b[j-1]!=null?(a[j-1]>b[j-1]?1:-1):ma; return {ma,cross:pm!==ma?(ma>0?"up":"down"):null}; }
 function sgDraw(D){
@@ -981,17 +995,19 @@ function sgDraw(D){
   const chg=D.cl[i-1]?(D.cl[i]/D.cl[i-1]-1)*100:null;
   const h=$("#sg-head"); h.textContent="";
   h.append(el("span",{class:"code",text:c}), el("span",{text:D.n,style:"color:var(--ink2)"}), el("span",{class:"px",text:fmtN(D.cl[i],2)}), el("span",{class:chg>0?"pos":chg<0?"neg":"",text:fmtP(chg,2)}));
-  const st=sgMaState(D,i), top=$("#sg-top");
-  top.classList.toggle("ma-up",st.ma>0); top.classList.toggle("ma-down",st.ma<0); top.classList.toggle("cross",!!st.cross);
-  const bt = st.ma==null ? "Chưa đủ 200 phiên để tính SMA200" : st.cross==="up" ? "⚡ SMA50 cắt lên SMA200 phiên này" : st.cross==="down" ? "⚡ SMA50 cắt xuống SMA200 phiên này" : st.ma>0 ? "▲ SMA50 trên SMA200" : "▼ SMA50 dưới SMA200";
-  h.append(el("span",{class:"ma-badge "+(st.ma==null?"na":st.ma>0?"up":"down")+(st.cross?" cross":""),text:bt}));
+  const rsv=D.rs?D.rs[i]:null, rs4=D.rs&&i>=20?D.rs[i-20]:null;
+  const rb=el("span",{class:"rs-badge",title:"Relative Strength 1–99: xếp hạng sức mạnh giá 12 tháng (quý gần nhất nặng nhất) so với VN-Index không gồm Vingroup, trên toàn bộ cổ phiếu HOSE + MSR. 99 = mạnh hơn 99% số mã."});
+  rb.append(el("span",{text:"RS"}),el("b",{text:rsv==null?"–":String(rsv)}));
+  if (rs4!=null&&rsv!=null){ const d=rsv-rs4; rb.append(el("small",{text:`${d?(d>0?"▲":"▼")+Math.abs(d)+" · ":""}4 tuần trước: ${rs4}`})); if(d) rb.lastChild.style.color=d>0?css("--good-text"):css("--bad-text"); }
+  h.append(rb);
+  sgTrendTags(D,i);
   if (!past){ const row=SG.list.rows.find(x=>x.c===c), tags=el("span"); for (const s2 of sgSigs(row&&row.sig)) tags.append(el("span",{class:"tag t-"+s2,text:SG_LAB[s2]})); h.append(tags); }
   $("#sg-sub").textContent=`${D.sec||""}${D.sec?" · ":""}${past?"Đang xem về quá khứ, phiên cuối khung: ":"Phiên "}${dmy(D.d[i])} · giá điều chỉnh đầy đủ, nghìn đồng · rê chuột hoặc chạm vào chart để xem số liệu từng phiên`;
   for (const b of $("#sg-range").children) b.classList.toggle("on", b.dataset.v===String(w));
   const sl=$("#sg-slider"); sl.min=String(Math.min(N-1,i0+259)); sl.max=String(N-1); sl.value=String(k1); sl.disabled=+sl.min>=N-1;
   $("#sg-slab").textContent=`Khung đang xem: ${dmy(D.d[k0])} – ${dmy(D.d[k1])}`; $("#sg-now").classList.toggle("hide",!past);
   multiPane($("#sg-chart"), D, k0, k1);
-  $("#sg-note").textContent="Vùng tên mã: nền xanh khi SMA50 nằm trên SMA200, nền đỏ khi nằm dưới, màu đặc khi hai đường cắt nhau đúng phiên đang xem; chấm tròn trên chart giá đánh dấu các lần giao cắt. Khung X: hồng khi X tăng, xanh khi X giảm. "+(SG.exp?"Tam giác xanh lá dưới X và dưới RSI: X quay lên từ vùng gần 0 (đáy ≤ 10) và RSI(14) cắt lên 30 trong cùng 10 phiên, đúng lúc dưới 25% số mã HOSE nằm trên SMA50 (kiểm định 2020–2026: khoảng 47% lần đạt +10% trước khi chạm −7% trong 20 phiên, so với 37% nếu mua ngẫu nhiên cùng điều kiện độ rộng). ":"")+"Kéo thanh trượt để xem lùi về quá khứ (tới 31/03/2020).";
+  $("#sg-note").textContent="RS (1–99): xếp hạng sức mạnh giá 12 tháng, quý gần nhất nặng nhất, so với VN-Index không gồm Vingroup trên toàn bộ cổ phiếu HOSE + MSR, tính lại sau mỗi phiên. 8 thẻ là Trend Template của Minervini ở phiên cuối khung đang xem: xanh lá là đạt, gạch ngang là chưa đạt; rê chuột lên thẻ để xem số liệu. Chấm tròn trên chart giá: SMA50 cắt SMA200. Khung X: hồng khi X tăng, xanh khi X giảm. "+(SG.exp?"Tam giác xanh lá dưới X và dưới RSI: X quay lên từ vùng gần 0 (đáy ≤ 10) và RSI(14) cắt lên 30 trong cùng 10 phiên, đúng lúc dưới 25% số mã HOSE nằm trên SMA50 (kiểm định 2020–2026: khoảng 47% lần đạt +10% trước khi chạm −7% trong 20 phiên, so với 37% nếu mua ngẫu nhiên cùng điều kiện độ rộng). ":"")+"Kéo thanh trượt để xem lùi về quá khứ (tới 31/03/2020).";
 }
 function multiPane(host, D, k0, k1){
   host.textContent="";
