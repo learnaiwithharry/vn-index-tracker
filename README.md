@@ -62,7 +62,7 @@ RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 × RS / SM
   DEMA(x) = 2·EMA(x) − EMA(EMA(x)). Vẽ đối xứng ±X; hồng khi X tăng, xanh khi X giảm.
 - **RSI(14)** kiểu Wilder; **MFI(14)**; **BBW** = (dải trên − dải dưới) / SMA20 × 100 của dải Bollinger(20, 2).
 - Tín hiệu (có nút bật/tắt): tam giác xanh lá ở khung X khi X quay đầu tăng từ đáy ≤ 10; ở khung RSI khi RSI(14) cắt
-  lên 30. Tam giác hồng lớn hơn ở cả hai khung khi có combo: hai tín hiệu trên cùng xảy ra trong 10 phiên gần nhất, đúng
+  lên 30. Tam giác tím lớn hơn ở cả hai khung khi có combo: hai tín hiệu trên cùng xảy ra trong 10 phiên gần nhất, đúng
   lúc dưới 25% số mã HOSE đóng cửa trên SMA50 (mỗi mã nghỉ 10 phiên sau một combo). Chọn theo kiểm định các kịch bản
   A–F (12/2026); cửa sổ 10 phiên cho kết quả tốt hơn 1, 3 hay 5 phiên.
 - **RS (1–99)** kiểu IBD/Minervini: điểm = 0,4·P(63) + 0,2·P(126) + 0,2·P(189) + 0,2·P(252), P(k) = hiệu suất k phiên của
@@ -71,6 +71,9 @@ RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 × RS / SM
 - **8 thẻ Trend Template** (Minervini) cạnh tên mã, theo phiên cuối khung đang xem: giá > MA150 & MA200; MA150 > MA200;
   MA200 cao hơn 22 phiên trước; MA50 > MA150 & MA200; giá > MA50; giá ≥ 1,3 × đáy 52 tuần; giá ≥ 0,75 × đỉnh 52 tuần;
   RS ≥ 70. Xanh lá là đạt, gạch ngang là chưa đạt.
+- **GMMA** (ẩn, bật bằng nút "GMMA"): 12 đường EMA của giá đóng cửa điều chỉnh, ngắn hạn 3, 5, 8, 10, 12, 15 (màu vàng)
+  và dài hạn 30, 35, 40, 45, 50, 60 (màu xanh), nhạt đến đậm theo chu kỳ; khi bật thì ẩn SMA50/150/200. Thẻ
+  "GMMA xếp thứ tự tăng" hiện khi EMA3 > EMA5 > … > EMA60 ở phiên đang xem.
 - Có thanh trượt để xem lùi về quá khứ tới 31/03/2020. Ngoài VN100 có thêm mã MSR.
 - Tất cả tính trên giá điều chỉnh đầy đủ của VNDirect (`adOpen/adHigh/adLow/adClose`), khác với quy ước chỉ số giá
   dùng ở các tab còn lại.
