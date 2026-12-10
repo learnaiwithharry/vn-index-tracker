@@ -3256,6 +3256,13 @@
    "note": "Trả cổ tức đợt 2/2025 (5000 đ/cp)",
    "ratio": 50.0,
    "type": "DIVIDEND"
+  },
+  {
+   "dividend": 6000.0,
+   "effectiveDate": "2026-12-24",
+   "note": "Trả cổ tức đợt 1/2026 (6000 đ/cp)",
+   "ratio": 60.0,
+   "type": "DIVIDEND"
   }
  ],
  "DHM": [
@@ -8199,6 +8206,13 @@
    "effectiveDate": "2026-06-12",
    "note": "Trả cổ tức năm 2025 (500 đ/cp)",
    "ratio": 5.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 250.0,
+   "effectiveDate": "2026-12-17",
+   "note": "Trả cổ tức đợt 1/2026 (250 đ/cp)",
+   "ratio": 2.5,
    "type": "DIVIDEND"
   }
  ],
