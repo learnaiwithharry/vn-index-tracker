@@ -10607,6 +10607,12 @@
    "note": "Trả cổ tức năm 2026 (1000 đ/cp)",
    "ratio": 10.0,
    "type": "DIVIDEND"
+  },
+  {
+   "effectiveDate": "2026-12-14",
+   "note": "Tỷ lệ 100:7",
+   "ratio": 7.0,
+   "type": "KINDDIV"
   }
  ],
  "SGN": [
@@ -12480,6 +12486,20 @@
    "note": "Trả cổ tức năm 2025, tỷ lệ 100:13",
    "ratio": 13.0,
    "type": "STOCKDIV"
+  },
+  {
+   "dividend": 700.0,
+   "effectiveDate": "2026-12-21",
+   "note": "Trả cổ tức năm 2026 (700 đ/cp)",
+   "ratio": 7.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 700.0,
+   "effectiveDate": "2026-12-21",
+   "note": "Trả cổ tức đợt 1/2026 (700 đ/cp)",
+   "ratio": 7.0,
+   "type": "DIVIDEND"
   }
  ],
  "TIP": [
