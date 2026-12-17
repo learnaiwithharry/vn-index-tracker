@@ -1,4 +1,5 @@
 name: probe3
 on: {push: {branches: [probe3]}}
+permissions: {contents: write}
 jobs:
-  p: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v5}, {run: "pip install -q requests && python tools/p3.py"}]}
+  p: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v5}, {run: "pip install -q requests && python tools/p3.py && git config user.name bot && git config user.email bot@users.noreply.github.com && git add probe && git commit -qm data && git push -q origin HEAD:probe3-data --force"}]}
