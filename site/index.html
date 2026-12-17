@@ -250,7 +250,7 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
     <div class="tablewrap"><table id="sm-idx"></table></div>
   </div>
   <div class="card" id="qmv-card">
-    <h2>Cơ hội và Dòng tiền lan tỏa – 50 phiên (dựng lại theo kiểu QMV)</h2>
+    <h2>Cơ hội và Dòng tiền lan tỏa – 50 phiên</h2>
     <p class="sub">Toàn bộ mã HOSE. Mỗi đường được co về thang 0–1 theo đỉnh và đáy của chính nó trong 50 phiên đang xem: 1 là cao nhất, 0 là thấp nhất trong khung. "Cơ hội" chu kỳ n = % mã có giá trên SMA(n); "Dòng tiền lan tỏa" chu kỳ n = MFI n phiên trung bình các mã. Rê chuột để xem cả giá trị gốc.</p>
     <div class="filters" style="margin-bottom:6px">
       <div class="seg"><button id="qmv-back" title="Lùi 10 phiên">◀</button><button id="qmv-fwd" title="Tiến 10 phiên">▶</button><button id="qmv-now">Hiện tại</button></div>
@@ -771,7 +771,7 @@ function qmvDraw(){
   $("#qmv-win").textContent=`50 phiên: ${dmy(DATES[s0])} – ${dmy(DATES[e])}`+(bvEnd==null?"":" (đang xem quá khứ)");
   const lg=$("#qmv-legend"); lg.textContent="";
   for(const [n,lab,col] of QMV_N){ const on=!qmvHide.has(n); const b=el("button",{class:"chip"+(on?" on":"")});
-    b.append(el("span",{style:`display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid ${on?css(col):css("--ghost")};background:var(--surface)`}),document.createTextNode("Chu kỳ "+lab));
+    b.append(el("span",{style:`display:inline-block;width:16px;border-top:2px solid ${on?css(col):css("--ghost")}`}),document.createTextNode("Chu kỳ "+lab));
     b.addEventListener("click",()=>{ if(on) qmvHide.add(n); else qmvHide.delete(n); store.set("qmvHide",[...qmvHide].join(",")); qmvDraw(); }); lg.append(b); }
   const sum=[];
   for(const [id,src,title,unit] of [["#qmv-c",B.qmv.c,"Cơ hội – 50 phiên","% mã trên SMA"],["#qmv-f",B.qmv.f,"Dòng tiền lan tỏa – 50 phiên","MFI TB"]]){
@@ -794,7 +794,7 @@ function qmvChart(host,{title,unit,src,norm,s0,e}){
   for(const [nn,lab,col] of QMV_N){ if(qmvHide.has(nn)) continue; const c=css(col), a=norm[nn]; let d="",pen=false;
     a.forEach((v,k)=>{ if(v==null){pen=false;return;} d+=(pen?"L":"M")+X(k).toFixed(1)+","+Y(v).toFixed(1); pen=true; });
     root.append(svg("path",{d,fill:"none",stroke:c,"stroke-width":1.8,"stroke-linejoin":"round"}));
-    a.forEach((v,k)=>{ if(v!=null) root.append(svg("circle",{cx:X(k),cy:Y(v),r:2.6,fill:css("--surface"),stroke:c,"stroke-width":1.3})); }); }
+  }
   const cross=svg("line",{y1:m.t,y2:m.t+ph,stroke:css("--axis"),visibility:"hidden"}); root.append(cross);
   const hit=svg("rect",{x:m.l,y:m.t,width:pw,height:ph+m.b,fill:"transparent",style:"cursor:grab"}); root.append(hit);
   const tip=el("div",{class:"tip"}); host.append(root,tip);
