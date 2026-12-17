@@ -1246,6 +1246,13 @@
    "note": "Trả cổ tức năm 2025, tỷ lệ 100:10",
    "ratio": 10.0,
    "type": "STOCKDIV"
+  },
+  {
+   "dividend": 500.0,
+   "effectiveDate": "2026-12-22",
+   "note": "Trả cổ tức năm 2026 (500 đ/cp)",
+   "ratio": 5.0,
+   "type": "DIVIDEND"
   }
  ],
  "BMJ": [
@@ -1810,6 +1817,13 @@
    "effectiveDate": "2026-07-09",
    "note": "Trả cổ tức năm 2025 (1600 đ/cp)",
    "ratio": 16.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 600.0,
+   "effectiveDate": "2026-12-23",
+   "note": "Trả cổ tức đợt 1/2026 (600 đ/cp)",
+   "ratio": 6.0,
    "type": "DIVIDEND"
   }
  ],
@@ -5491,6 +5505,13 @@
    "note": "Phát hành 269,989,167 cp cho CĐHH, giá 10000 đ/cp",
    "ratio": 25.0,
    "type": "ISSUE"
+  },
+  {
+   "dividend": 400.0,
+   "effectiveDate": "2026-12-28",
+   "note": "Trả cổ tức năm 2026 (400 đ/cp)",
+   "ratio": 4.0,
+   "type": "DIVIDEND"
   }
  ],
  "HDB": [
@@ -11943,6 +11964,12 @@
    "note": "Trả cổ tức năm 2021, tỷ lệ 100:29",
    "ratio": 29.0,
    "type": "STOCKDIV"
+  },
+  {
+   "effectiveDate": "2026-12-21",
+   "note": "Phát hành 57,810,482 cp cho CĐHH, giá 10000 đ/cp",
+   "ratio": 50.0,
+   "type": "ISSUE"
   }
  ],
  "TCL": [
