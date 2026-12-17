@@ -220,6 +220,21 @@ def breadth_extra(df, dates, sec_of, order, vni, exvin):
         if n == 5:
             out["p5"] = rnd(pct(a, ok), 1)
         out[f"lp{n}"] = rnd(pct(a & liq, ok & liq), 1)
+    # kiểu QMV: chuỗi gốc cho "Cơ hội" (% mã trên SMA n) và "Dòng tiền lan tỏa" (MFI n phiên trung bình các mã),
+    # tính trên mọi mã HOSE; trang web tự co về 0–1 theo khung 50 phiên
+    qmv_c, qmv_f = {}, {}
+    upv = val.where(r > 0, 0.0).fillna(0.0)
+    dnv = val.where(r < 0, 0.0).fillna(0.0)
+    for n in (3, 5, 10, 20, 50, 200):
+        sma = lv.rolling(n, min_periods=n).mean()
+        ok = sma.notna() & live
+        qmv_c[str(n)] = rnd(pct((lv > sma) & ok, ok), 2)
+        u = upv.rolling(n, min_periods=n).sum()
+        d_ = dnv.rolling(n, min_periods=n).sum()
+        m = (u / (u + d_)).where(live & ((u + d_) > 0))
+        cnt = m.notna().sum(axis=1)
+        qmv_f[str(n)] = rnd((m.mean(axis=1) * 100).where(cnt >= 20), 2)
+    out["qmv"] = {"c": qmv_c, "f": qmv_f}
     # độ rộng có xác nhận thanh khoản: % mã tăng có GTGD > TB20 trừ % mã giảm có GTGD > TB20
     hv = val > val.rolling(20, min_periods=10).mean()
     for key, base in (("nb", live), ("lnb", liq)):
