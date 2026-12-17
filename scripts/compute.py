@@ -118,6 +118,99 @@ def wavg_ret(x):
     return (num / den.replace(0, np.nan)), den
 
 
+# ---------- Nến (OHLC) cho VN-Index không gồm Vingroup
+EX_HL_BLEND = 0.7   # khi thiếu dữ liệu trong phiên: giả định lúc VN-Index ở đỉnh/đáy, nhóm Vin đi được 70% quãng từ giá đóng cửa
+                    # tới đỉnh/đáy của chính nó (kiểm định trên 63 phiên có nến 5 phút: sai số TB ~0,11% ở High, ~0,18% ở Low)
+
+
+def ex_ohlc(dates, off, w, Hv, exvin):
+    """Trả về (o, h, l) cho VN-Index không gồm Vingroup và (o, h, l) cho VN-Index, cùng số phiên tính chính xác từ nến 5 phút."""
+    n = len(dates)
+    none = [None] * n
+    p = os.path.join(STORE, "index", "VNINDEX_ohlc.csv")
+    if not os.path.exists(p):
+        return none, none, none, none, none, none, []
+    V = pd.read_csv(p, dtype={"date": str}).drop_duplicates("date", keep="last").set_index("date").reindex(dates)
+    offv = off.values
+    sc = offv / V["c"].values                     # quy về đúng giá đóng cửa đang dùng
+    vo, vh, vl = V["o"].values * sc, V["h"].values * sc, V["l"].values * sc
+    vh = np.fmax(vh, np.fmax(vo, offv)); vl = np.fmin(vl, np.fmin(vo, offv))
+    prev = np.r_[np.nan, offv[:-1]]
+    ro, rh, rl = vo / prev - 1, vh / prev - 1, vl / prev - 1
+    # tỷ lệ o/c, h/c, l/c của từng mã Vin trong ngày (giá điều chỉnh đầy đủ), nhân với biến động đóng cửa của mã
+    parts = []
+    for c in VIN:
+        q = os.path.join(STORE, "ohlc", f"{c}.csv")
+        if not os.path.exists(q):
+            continue
+        o = pd.read_csv(q, dtype={"date": str}).drop_duplicates("date", keep="last")
+        o = o.assign(code=c, ko=o["o"] / o["c"], kh=o["h"] / o["c"], kl=o["l"] / o["c"])[["date", "code", "ko", "kh", "kl"]]
+        parts.append(o)
+    X = Hv[["date", "code", "r_px", "B", "ref_eff"]].merge(pd.concat(parts), on=["date", "code"], how="left") if parts else None
+    agg = {}
+    if X is not None:
+        for k in ("ko", "kh", "kl"):
+            X[k] = X[k].fillna(1.0)
+        g = X.assign(Bo=X["B"] * ((1 + X["r_px"]) * X["ko"] - 1), Bh=X["B"] * ((1 + X["r_px"]) * X["kh"] - 1),
+                     Bl=X["B"] * ((1 + X["r_px"]) * X["kl"] - 1), Bc=X["B"] * X["r_px"]).groupby("date")[["Bo", "Bh", "Bl", "Bc", "B"]].sum()
+        g = g.reindex(dates)
+        for k in ("o", "h", "l", "c"):
+            agg[k] = (g["B" + k] / g["B"].replace(0, np.nan)).fillna(0.0).values
+    else:
+        for k in ("o", "h", "l", "c"):
+            agg[k] = np.zeros(n)
+    wv = w.values
+    a = EX_HL_BLEND
+    eo = (ro - wv * agg["o"]) / (1 - wv)
+    eh = (rh - wv * (a * agg["h"] + (1 - a) * agg["c"])) / (1 - wv)
+    el = (rl - wv * (a * agg["l"] + (1 - a) * agg["c"])) / (1 - wv)
+    # phiên có nến 5 phút: tính đường đi trong phiên của chỉ số không gồm Vin
+    exact = []
+    files = sorted(glob.glob(os.path.join(STORE, "intraday", "*.csv")))
+    if files:
+        M = pd.concat((pd.read_csv(f, dtype={"date": str, "sym": str, "hm": str}) for f in files), ignore_index=True)
+        M = M[M["hm"] != "14:30"]   # nến 14:30 của nguồn chứa giá dự kiến đợt ATC, tạo đỉnh/đáy giả
+        pos = {d: i for i, d in enumerate(dates)}
+        Hd = Hv.set_index(["date", "code"])
+        for d, gq in M.groupby("date", sort=True):
+            i = pos.get(d)
+            if i is None or i == 0 or not np.isfinite(prev[i]):
+                continue
+            vi = gq[gq["sym"] == "VNINDEX"].set_index("hm").sort_index()
+            if len(vi) < 20:
+                continue
+            num = pd.Series(0.0, index=vi.index); num_o = 0.0; den = 0.0
+            for c in VIN:
+                if (d, c) not in Hd.index:
+                    continue
+                r = Hd.loc[(d, c)]
+                s = gq[gq["sym"] == c].set_index("hm").sort_index()
+                if not len(s) or not (r["B"] > 0):
+                    continue
+                cc = s["c"].reindex(vi.index).ffill().bfill()
+                num = num + r["B"] * (cc / r["ref_eff"] - 1)
+                num_o += r["B"] * (float(s["o"].iloc[0]) / r["ref_eff"] - 1)
+                den += r["B"]
+            if den <= 0:
+                continue
+            k = offv[i] / float(vi["c"].iloc[-1])   # quy về giá đóng cửa chính thức
+            rv = num / den
+            hx = ((vi["h"] * k / prev[i] - 1) - wv[i] * rv) / (1 - wv[i])
+            lx = ((vi["l"] * k / prev[i] - 1) - wv[i] * rv) / (1 - wv[i])
+            eo[i] = ((float(vi["o"].iloc[0]) * k / prev[i] - 1) - wv[i] * num_o / den) / (1 - wv[i])
+            eh[i], el[i] = float(hx.max()), float(lx.min())
+            exact.append(d)
+    ev = exvin.values
+    ep = np.r_[np.nan, ev[:-1]]
+    O, Hh, L = ep * (1 + eo), ep * (1 + eh), ep * (1 + el)
+    Hh = np.fmax(Hh, np.fmax(O, ev)); L = np.fmin(L, np.fmin(O, ev))
+    Hh[~np.isfinite(O)] = np.nan; L[~np.isfinite(O)] = np.nan
+    vh[~np.isfinite(vo)] = np.nan; vl[~np.isfinite(vo)] = np.nan
+    def lst(x):
+        return [round(float(v), 2) if np.isfinite(v) else None for v in x]
+    return lst(O), lst(Hh), lst(L), lst(vo), lst(vh), lst(vl), exact
+
+
 def level(r, dates, start=100.0):
     r = r.reindex(dates).fillna(0.0)
     r.iloc[0] = 0.0
@@ -220,6 +313,21 @@ def breadth_extra(df, dates, sec_of, order, vni, exvin):
         if n == 5:
             out["p5"] = rnd(pct(a, ok), 1)
         out[f"lp{n}"] = rnd(pct(a & liq, ok & liq), 1)
+    # kiểu QMV: chuỗi gốc cho "Cơ hội" (% mã trên SMA n) và "Dòng tiền lan tỏa" (MFI n phiên trung bình các mã),
+    # tính trên mọi mã HOSE; trang web tự co về 0–1 theo khung 50 phiên
+    qmv_c, qmv_f = {}, {}
+    upv = val.where(r > 0, 0.0).fillna(0.0)
+    dnv = val.where(r < 0, 0.0).fillna(0.0)
+    for n in (3, 5, 10, 20, 50, 200):
+        sma = lv.rolling(n, min_periods=n).mean()
+        ok = sma.notna() & live
+        qmv_c[str(n)] = rnd(pct((lv > sma) & ok, ok), 2)
+        u = upv.rolling(n, min_periods=n).sum()
+        d_ = dnv.rolling(n, min_periods=n).sum()
+        m = (u / (u + d_)).where(live & ((u + d_) > 0))
+        cnt = m.notna().sum(axis=1)
+        qmv_f[str(n)] = rnd((m.mean(axis=1) * 100).where(cnt >= 20), 2)
+    out["qmv"] = {"c": qmv_c, "f": qmv_f}
     # độ rộng có xác nhận thanh khoản: % mã tăng có GTGD > TB20 trừ % mã giảm có GTGD > TB20
     hv = val > val.rolling(20, min_periods=10).mean()
     for key, base in (("nb", live), ("lnb", liq)):
@@ -367,6 +475,7 @@ def main():
     exvin = level(r_ex, dates, start=float(off.iloc[0]))
     vin_lv = level(r_vin, dates)
     rep = level(r_all, dates, start=float(off.iloc[0]))
+    ex_o, ex_h, ex_l, vn_o, vn_h, vn_l, ex_exact = ex_ohlc(dates, off, w, H[H["code"].isin(VIN)], exvin)
     lastH = df[(df["date"] == last) & (df["fl"] == "H")]
     capH = float((lastH["sh"] * lastH["close"]).sum())
     vin_now = []
@@ -469,12 +578,13 @@ def main():
             "bases": [b for b in BASES if b in dset], "n_stocks": len(codes_live),
             "pending": [{"c": c, "sec": sec_of[c], "n": names.get(c, c)} for c in pending],
             "unknown": unknown, "no_data": sorted(c for c in sectors if c not in set(live)),
-            "glitch_dates": glitch, "anomalies": int(df["anom"].sum()), "track": track, "vin": vin_now, "vin_codes": VIN,
+            "glitch_dates": glitch, "anomalies": int(df["anom"].sum()), "track": track, "ohlc_exact": {"n": len(ex_exact), "from": ex_exact[0] if ex_exact else None, "to": ex_exact[-1] if ex_exact else None, "blend": EX_HL_BLEND}, "vin": vin_now, "vin_codes": VIN,
             "order_date": ORDER_DATE,
         },
         "dates": dates,
         "idx": {"VNINDEX": rnd(off), "VN30": rnd(idx["VN30"].reindex(dates).ffill()), "VN100": rnd(idx["VN100"].reindex(dates).ffill()),
-                "EXVIN": rnd(exvin), "VIN": rnd(vin_lv, 3), "VINW": rnd(w * 100, 2), "REP": rnd(rep), "VIX": rnd(vix_al)},
+                "EXVIN": rnd(exvin), "VIN": rnd(vin_lv, 3), "VINW": rnd(w * 100, 2), "REP": rnd(rep), "VIX": rnd(vix_al),
+                "EXO": ex_o, "EXH": ex_h, "EXL": ex_l, "VNO": vn_o, "VNH": vn_h, "VNL": vn_l},
         "vix_last": vix_last,
         "sectors": sec_series,
         "order": order,

@@ -132,9 +132,10 @@ def slim_event(r):
 
 
 def fetch_index(code, start):
+    """{ngày: (close, open, high, low)}; open/high/low có thể None."""
     try:
         rows = vnd_all("vnmarket_prices", f"code:{code}~date:gte:{start}", "date:asc")
-        out = {r["date"]: r["close"] for r in rows if r.get("close")}
+        out = {r["date"]: (r["close"], r.get("open"), r.get("high"), r.get("low")) for r in rows if r.get("close")}
         if out:
             return out
     except Exception as e:  # noqa
@@ -142,7 +143,60 @@ def fetch_index(code, start):
     # dự phòng: DNSE
     t0 = int(dt.datetime.fromisoformat(start).replace(tzinfo=ICT).timestamp())
     d = get_json(f"{DNSE}/index?from={t0}&to={int(time.time())}&symbol={code}&resolution=1D")
-    return {dt.datetime.fromtimestamp(t, ICT).date().isoformat(): c for t, c in zip(d["t"], d["c"])}
+    return {dt.datetime.fromtimestamp(t, ICT).date().isoformat(): (c, o, h, l)
+            for t, o, h, l, c in zip(d["t"], d["o"], d["h"], d["l"], d["c"])}
+
+
+# ---- Nến 5 phút của VN-Index và 4 mã Vingroup (DNSE chỉ giữ khoảng 3 tháng dữ liệu phút của cổ phiếu),
+# dùng để tính chính xác giá cao/thấp nhất trong phiên của VN-Index không gồm Vingroup
+INTRA_SYMS = [("VNINDEX", "index"), ("VIC", "stock"), ("VHM", "stock"), ("VRE", "stock"), ("VPL", "stock")]
+INTRA_DIR = os.path.join(STORE, "intraday")
+
+
+def intra_path(ym):
+    return os.path.join(INTRA_DIR, f"{ym}.csv")
+
+
+def intra_dates():
+    out = set()
+    if os.path.isdir(INTRA_DIR):
+        for f in os.listdir(INTRA_DIR):
+            with open(os.path.join(INTRA_DIR, f)) as fh:
+                out |= {r[0] for r in csv.reader(fh) if r and r[0] != "date"}
+    return out
+
+
+def fetch_intraday(days):
+    """Tải nến 5 phút cho các ngày cần; ghi theo tháng: date,sym,hm,o,h,l,c."""
+    if not days:
+        return 0
+    a, b = min(days), max(days)
+    t0 = int(dt.datetime.fromisoformat(a).replace(hour=8, tzinfo=ICT).timestamp())
+    t1 = int(dt.datetime.fromisoformat(b).replace(hour=16, tzinfo=ICT).timestamp())
+    rows = {}
+    for sym, kind in INTRA_SYMS:
+        d = get_json(f"{DNSE}/{kind}?from={t0}&to={t1}&symbol={sym}&resolution=5")
+        for t, o, h, l, c in zip(d.get("t") or [], d.get("o") or [], d.get("h") or [], d.get("l") or [], d.get("c") or []):
+            x = dt.datetime.fromtimestamp(t, ICT)
+            day = x.date().isoformat()
+            if day in days:
+                rows.setdefault(day, []).append([day, sym, x.strftime("%H:%M"), fmt(o), fmt(h), fmt(l), fmt(c)])
+    # chỉ giữ ngày có đủ cả VN-Index và VIC
+    good = {d: r for d, r in rows.items() if {"VNINDEX", "VIC"} <= {x[1] for x in r} and len(r) > 80}
+    by_m = {}
+    for d, r in good.items():
+        by_m.setdefault(d[:7], []).extend(r)
+    os.makedirs(INTRA_DIR, exist_ok=True)
+    for ym, r in by_m.items():
+        p = intra_path(ym)
+        old = []
+        if os.path.exists(p):
+            with open(p) as fh:
+                old = [x for x in csv.reader(fh) if x and x[0] != "date" and x[0] not in good]
+        allr = sorted(old + r, key=lambda x: (x[0], x[1], x[2]))
+        with open(p, "w") as fh:
+            fh.write("date,sym,hm,o,h,l,c\n" + "".join(",".join(x) + "\n" for x in allr))
+    return len(good)
 
 
 def fetch_vix():
@@ -232,7 +286,7 @@ def save_month(ym, d):
 # Mỗi mã một file vì mỗi lần có sự kiện quyền, toàn bộ lịch sử giá điều chỉnh của mã đó thay đổi.
 OHLC_HEADER = ["date", "o", "h", "l", "c", "v", "craw"]   # o,h,l,c: giá điều chỉnh; v: KL khớp lệnh; craw: giá đóng cửa gốc
 # Mã ngoài VN100 vẫn cần cho tab Tín hiệu (không thuộc kho px, không vào các tab khác)
-OHLC_EXTRA = ["MSR"]
+OHLC_EXTRA = ["MSR", "VIC", "VHM", "VRE", "VPL"]   # MSR (UPCoM) và nhóm Vingroup (cho nến VN-Index không gồm Vingroup)
 OHLC_TOL = 3e-4   # lệch tương đối của giá điều chỉnh ở các phiên cũ => nguồn vừa điều chỉnh lại => tải lại toàn bộ
 
 
@@ -457,18 +511,40 @@ def main():
             with open(p) as f:
                 cur = {r[0]: r[1] for r in csv.reader(f) if r and r[0] != "date"}
         try:
-            new = fetch_index(ix, a.start if full else start)
+            po = os.path.join(STORE, "index", f"{ix}_ohlc.csv")
+            curo = {}
+            if ix == "VNINDEX" and os.path.exists(po):
+                with open(po) as f:
+                    curo = {r[0]: r[1:] for r in csv.reader(f) if r and r[0] != "date"}
+            new = fetch_index(ix, a.start if (full or (ix == "VNINDEX" and not curo)) else start)
         except Exception as e:  # noqa
             print(f"  ! index {ix}: {e}")
             new = {}
         for d, v in new.items():
             if d == today and not session_closed:
                 continue
-            cur[d] = fmt(v)
+            cur[d] = fmt(v[0])
+            if ix == "VNINDEX" and all(x for x in v):
+                curo[d] = [fmt(v[1]), fmt(v[2]), fmt(v[3]), fmt(v[0])]
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w") as f:
             f.write("date,close\n" + "".join(f"{d},{cur[d]}\n" for d in sorted(cur)))
-        print(f"index {ix}: {len(cur)} phiên, mới nhất {max(cur) if cur else None}")
+        if ix == "VNINDEX" and curo:
+            with open(po, "w") as f:
+                f.write("date,o,h,l,c\n" + "".join(f"{d},{','.join(curo[d])}\n" for d in sorted(curo)))
+        print(f"index {ix}: {len(cur)} phiên, mới nhất {max(cur) if cur else None}" + (f"; OHLC {len(curo)} phiên" if ix == "VNINDEX" else ""))
+
+    # ---- nến 5 phút VN-Index + Vingroup cho các phiên đã đóng cửa trong ~85 ngày gần nhất chưa có trong kho
+    try:
+        with open(os.path.join(STORE, "index", "VNINDEX.csv")) as f:
+            sess_days = [r[0] for r in csv.reader(f) if r and r[0] != "date"]
+        lim = (now.date() - dt.timedelta(days=85)).isoformat()
+        have = intra_dates()
+        need = {d for d in sess_days if d >= lim and d not in have and (d != today or session_closed)}
+        n_in = fetch_intraday(need)
+        print(f"intraday: cần {len(need)} phiên, ghi được {n_in}")
+    except Exception as e:  # noqa
+        print("  ! intraday:", e)
 
     # ---- VIX (Mỹ)
     p = os.path.join(STORE, "index", "VIX.csv")

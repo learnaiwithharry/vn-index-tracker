@@ -2,9 +2,9 @@
 
 Trang theo dõi cá nhân, tự cập nhật sau mỗi phiên giao dịch:
 
-- **Index** – VN-Index không gồm nhóm Vingroup (VIC, VHM, VRE, VPL) so với VN-Index, VN30, VN100.
+- **Index** – VN-Index không gồm nhóm Vingroup (VIC, VHM, VRE, VPL) so với VN-Index, VN30, VN100; biểu đồ nến của VN-Index không gồm Vingroup (hoặc VN-Index) kèm SMA50/SMA200, kéo ngang để xem quá khứ.
 - **Sector Rotation** – hiệu suất 18 nhóm ngành (ICB cấp 2 theo FiinPro) so với các chỉ số.
-- **SMA & Độ rộng** – chỉ số và từng mã so với SMA20/50/200; độ rộng thị trường nhiều tầng (kéo ngang để xem quá khứ): VN-Index và VN-Index không gồm Vingroup, % mã trên SMA5/20/50/200 (lọc mã thanh khoản ≥5 tỷ/phiên), độ rộng có xác nhận thanh khoản, đỉnh − đáy 52 tuần, bản đồ nhiệt theo ngành, tín hiệu "tăng hẹp" và "cú bật độ rộng" kèm thống kê lịch sử.
+- **SMA & Độ rộng** – chỉ số và từng mã so với SMA20/50/200; hai biểu đồ "Cơ hội" và "Dòng tiền lan tỏa" 50 phiên dựng lại theo kiểu QMV; độ rộng thị trường nhiều tầng (kéo ngang để xem quá khứ): VN-Index và VN-Index không gồm Vingroup, % mã trên SMA5/20/50/200 (lọc mã thanh khoản ≥5 tỷ/phiên), độ rộng có xác nhận thanh khoản, đỉnh − đáy 52 tuần, bản đồ nhiệt theo ngành, tín hiệu "tăng hẹp" và "cú bật độ rộng" kèm thống kê lịch sử.
 - **Money Flow** – bảng biến động giá phiên gần nhất, 5 phiên gần nhất và 22 phiên gần nhất của VN30 và từng ngành.
 - **Tín hiệu** – gõ một mã thuộc rổ VN100 (hoặc bấm "Mã tiếp theo" để đi lần lượt A–Z) để xem khung X, nến kèm SMA50/SMA150/SMA200, khối lượng, RSI(14), MFI(14), độ rộng dải Bollinger; kèm bảng các mã có tín hiệu ở phiên gần nhất.
 
@@ -43,9 +43,19 @@ chạy một lần rồi sửa lại.
 - Chỉ số ngành: bình quân gia quyền theo vốn hóa. Mã mới niêm yết hoặc chuyển sàn được tính từ phiên thứ hai trên HOSE.
 - VN-Index không gồm Vingroup: `r_ex = (r_VNIndex − w × r_Vin) / (1 − w)`, với `r_VNIndex` là biến động của chỉ số
   chính thức và `w` là tỷ trọng vốn hóa của nhóm ở phiên trước.
+- Nến VN-Index không gồm Vingroup: Đóng cửa như trên; Mở cửa dùng cùng công thức với giá mở cửa của VN-Index và 4 mã Vin.
+  Cao/Thấp tính từ đường đi trong phiên theo nến 5 phút của VN-Index và 4 mã Vin (`data/store/intraday/`, tải mỗi lần chạy;
+  nguồn DNSE chỉ giữ khoảng 3 tháng nên kho này có từ 18/09/2026). Các phiên trước đó là ước lượng: giả định lúc VN-Index ở
+  đỉnh/đáy, nhóm Vin đi được 70% quãng từ giá đóng cửa tới đỉnh/đáy của chính nó (`EX_HL_BLEND`; kiểm định trên 63 phiên:
+  sai lệch TB ~0,11% giá). Nến 14:30 của nguồn (giá dự kiến đợt ATC) bị loại. OHLC ngày của VN-Index: `data/store/index/VNINDEX_ohlc.csv`.
 - Thứ tự cột ngành ở tab Money Flow được chốt theo vốn hóa ngày 13/11/2026 (`data/sector_order.json`).
 
 ## Độ rộng thị trường (tab SMA & Độ rộng)
+
+**Cơ hội / Dòng tiền lan tỏa – 50 phiên (kiểu QMV):** trên mọi mã HOSE, "Cơ hội" chu kỳ n = % mã có giá trên SMA(n),
+"Dòng tiền lan tỏa" chu kỳ n = MFI n phiên trung bình các mã (giá trị GD phiên tăng / tổng phiên tăng + giảm), n = 3, 5, 10,
+20, 50, 200. Mỗi đường được co về 0–1 theo min–max trong 50 phiên đang xem nên chỉ cho biết vị trí tương đối; dùng chung
+khung thời gian với biểu đồ độ rộng bên dưới. Màu SMA theo tab Tín hiệu: SMA20 xanh ngọc, SMA50 vàng, SMA200 xanh dương.
 
 Biểu đồ nhiều tầng chung trục thời gian; kéo ngang (chuột hoặc ngón tay) hoặc bấm ◀ ▶ để xem quá khứ.
 
