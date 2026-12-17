@@ -1,0 +1,4 @@
+name: probe3
+on: {push: {branches: [probe3]}}
+jobs:
+  p: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v5}, {run: "pip install -q requests && python tools/p3.py"}]}
