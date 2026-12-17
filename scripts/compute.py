@@ -173,6 +173,108 @@ def rs_ratings(df, dates, bench):
     return np.floor(pct * 98.999 + 1).where(sc.notna())
 
 
+LIQ_BN = 5.0          # mã "thanh khoản tốt": giá trị giao dịch TB 20 phiên >= 5 tỷ đồng
+HEAT_BUCKETS = [15, 30, 45, 55, 70, 85]
+
+
+def _fwd_stats(px, mask, start="2020-06-01"):
+    """Kết quả lịch sử sau các phiên có tín hiệu (mỗi tín hiệu tính 1 lần trong 5 phiên)."""
+    v = px.values
+    n = len(v)
+    idx = list(px.index)
+    keep, last = [], -99
+    for i, d in enumerate(idx):
+        if d >= start and bool(mask.iloc[i]) and i - last >= 5:
+            keep.append(i)
+            last = i
+    f20 = [v[i + 20] / v[i] - 1 for i in keep if i + 20 < n]
+    up = [v[i + 1:i + 11].max() / v[i] - 1 for i in keep if i + 10 < n]
+    dn = [v[i + 1:i + 11].min() / v[i] - 1 for i in keep if i + 10 < n]
+    if not f20:
+        return {"n": len(keep)}
+    return {"n": len(keep), "up20": round(float(np.mean(np.array(f20) > 0)) * 100),
+            "avg20": round(float(np.mean(f20)) * 100, 2),
+            "b3": round(float(np.mean(np.array(up) >= 0.03)) * 100) if up else None,
+            "d3": round(float(np.mean(np.array(dn) <= -0.03)) * 100) if dn else None}
+
+
+def breadth_extra(df, dates, sec_of, order, vni, exvin):
+    H = df[df["fl"] == "H"]
+    r = H.pivot(index="date", columns="code", values="r_adj").reindex(dates)
+    val = H.pivot(index="date", columns="code", values="value_bn").reindex(dates)
+    live = r.notna()
+    lv = (1 + r.fillna(0.0)).cumprod().where(live)
+    liq = (val.rolling(20, min_periods=10).mean() >= LIQ_BN) & live
+    out = {}
+
+    def pct(mask, base):
+        den = base.sum(axis=1)
+        return (mask.sum(axis=1) / den.where(den >= 20) * 100)
+
+    above = {}
+    for n in (5, 20, 50, 200):
+        sma = lv.rolling(n, min_periods=n).mean()
+        ok = sma.notna() & live
+        a = (lv > sma) & ok
+        above[n] = a
+        if n == 5:
+            out["p5"] = rnd(pct(a, ok), 1)
+        out[f"lp{n}"] = rnd(pct(a & liq, ok & liq), 1)
+    # độ rộng có xác nhận thanh khoản: % mã tăng có GTGD > TB20 trừ % mã giảm có GTGD > TB20
+    hv = val > val.rolling(20, min_periods=10).mean()
+    for key, base in (("nb", live), ("lnb", liq)):
+        net = ((r > 0) & hv & base).sum(axis=1) - ((r < 0) & hv & base).sum(axis=1)
+        out[key] = rnd(net / base.sum(axis=1).where(base.sum(axis=1) >= 20) * 100, 1)
+    # đỉnh/đáy mới 250 phiên (52 tuần), % số mã đủ lịch sử
+    hi = lv.rolling(250, min_periods=250).max()
+    lo = lv.rolling(250, min_periods=250).min()
+    okh = hi.notna() & live
+    for key, base in (("nhl", okh), ("lnhl", okh & liq)):
+        nh = ((lv >= hi) & base).sum(axis=1)
+        nl = ((lv <= lo) & base).sum(axis=1)
+        den = base.sum(axis=1).where(base.sum(axis=1) >= 20)
+        out[key] = rnd((nh - nl) / den * 100, 1)
+    # bản đồ nhiệt theo ngành: % mã trên SMA20
+    a20, ok20 = above[20], lv.rolling(20, min_periods=20).mean().notna() & live
+    heat = {}
+    for s_ in order:
+        cols = [c for c in lv.columns if sec_of.get(c) == s_]
+        if not cols:
+            continue
+        den = ok20[cols].sum(axis=1)
+        v = (a20[cols].sum(axis=1) / den.where(den >= 3) * 100)
+        heat[s_] = [None if not np.isfinite(x) else int(round(x)) for x in v]
+    out["heat"] = heat
+    out["heatn"] = {s_: int(sum(1 for c in lv.columns if sec_of.get(c) == s_ and live[c].iloc[-1])) for s_ in heat}
+    # tín hiệu
+    p50 = pd.Series([np.nan if x is None else x for x in pct(above[50], lv.rolling(50, min_periods=50).mean().notna() & live)], index=dates)
+    p5 = pct(above[5], lv.rolling(5, min_periods=5).mean().notna() & live)
+    ex = pd.Series(exvin.values, index=dates)
+    narrow_v = (vni >= vni.rolling(50).max() * 0.98) & (p50 < 50)
+    narrow_x = (ex >= ex.rolling(50).max() * 0.98) & (p50 < 50)
+    thrust = (p5 > 75) & (p5.rolling(6).min() < 25)
+    out["sig"] = {"nv": "".join("1" if x else "0" for x in narrow_v),
+                  "nx": "".join("1" if x else "0" for x in narrow_x),
+                  "th": "".join("1" if x else "0" for x in thrust)}
+    # thống kê lịch sử theo vùng độ rộng (mã thanh khoản, % trên SMA20) và theo tín hiệu
+    lp20 = pd.Series([np.nan if x is None else x for x in out["lp20"]], index=dates)
+    zones = [[0, 15], [15, 25], [25, 40], [40, 60], [60, 80], [80, 101]]
+    st = {"zones": [], "signals": {}}
+    for lo_, hi_ in zones:
+        m = (lp20 >= lo_) & (lp20 < hi_)
+        st["zones"].append({"lo": lo_, "hi": hi_, "vni": _fwd_stats(vni, m), "ex": _fwd_stats(ex, m)})
+    st["base"] = {"vni": _fwd_stats(vni, pd.Series(True, index=dates)), "ex": _fwd_stats(ex, pd.Series(True, index=dates))}
+    st["signals"]["nv"] = {"vni": _fwd_stats(vni, narrow_v), "ex": _fwd_stats(ex, narrow_v)}
+    st["signals"]["nx"] = {"vni": _fwd_stats(vni, narrow_x), "ex": _fwd_stats(ex, narrow_x)}
+    st["signals"]["th"] = {"vni": _fwd_stats(vni, thrust), "ex": _fwd_stats(ex, thrust)}
+    st["since"] = "2020-06-01"
+    out["stats"] = st
+    out["liq_bn"] = LIQ_BN
+    out["nliq"] = int(liq.iloc[-1].sum())
+    out["nlive"] = int(live.iloc[-1].sum())
+    return out
+
+
 def main():
     df, idx, meta, events, sectors, vix = load()
     # Phân ngành FiinPro của các mã HNX (toàn bộ cổ phiếu HNX chuyển sang HOSE từ 28/12/2026)
@@ -322,47 +424,9 @@ def main():
         if last in gg.index:
             breadth["n"][str(nn)] = [int(gg.loc[last, "a"]), int(gg.loc[last, "ok"])]
 
-    # ---------- Ngành nào đang mạnh hơn thị trường: sức mạnh tương đối kiểu RRG + độ rộng trong ngành
-    # RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 * RS / SMA50(RS); RS-Momentum = 100 * RS-Ratio / RS-Ratio 10 phiên trước.
-    vni = idx["VNINDEX"].reindex(dates).ffill()
-    Dg = D[["code", "date", "adj"]].copy()
-    Dg["sec"] = Dg["code"].map(sec_of)
-    for k in (20, 50):
-        smk = Dg.groupby("code", sort=False)["adj"].transform(lambda x, k=k: x.rolling(k, min_periods=k).mean())
-        Dg[f"a{k}"] = (Dg["adj"] > smk).where(smk.notna())
-    sb = Dg.groupby(["date", "sec"])[["a20", "a50"]].mean() * 100
-    tail_off = [20, 15, 10, 5, 0]
-    L = len(dates)
-    p20m = pd.Series(breadth["p20"], index=dates)
-    sec_rs = []
-    for s_ in order:
-        lv = pd.Series(sec_levels[s_].values, index=dates)
-        rs = (lv / vni).ewm(span=5, adjust=False).mean()
-        rsr = 100 * rs / rs.rolling(50, min_periods=50).mean()
-        rsm = 100 * rsr / rsr.shift(10)
-        def ex(k):
-            v = (lv.iloc[-1] / lv.iloc[-1 - k]) / (vni.iloc[-1] / vni.iloc[-1 - k]) - 1
-            return round(float(v) * 100, 2) if np.isfinite(v) else None
-        try:
-            b_now = sb.loc[(last, s_)]
-            b_5 = sb.loc[(dates[-6], s_)]
-        except KeyError:
-            b_now = b_5 = pd.Series({"a20": np.nan, "a50": np.nan})
-        rr, mm = float(rsr.iloc[-1]), float(rsm.iloc[-1])
-        quad = None if not (np.isfinite(rr) and np.isfinite(mm)) else (
-            "lead" if rr >= 100 and mm >= 100 else "weak" if rr >= 100 else "lag" if mm < 100 else "impr")
-        crossed = bool(((rsr.iloc[-11:-1] < 100).any()) and rr >= 100) if np.isfinite(rr) else False
-        d20 = float(b_now["a20"] - b_5["a20"]) if np.isfinite(b_now["a20"]) and np.isfinite(b_5["a20"]) else None
-        early = bool(quad in ("impr", "lead") and (quad == "impr" or crossed) and d20 is not None and d20 > 0
-                     and np.isfinite(b_now["a20"]) and b_now["a20"] > (p20m.iloc[-1] or 0))
-        sec_rs.append({"name": s_, "quad": quad, "early": early, "rr": round(rr, 2) if np.isfinite(rr) else None,
-                       "rm": round(mm, 2) if np.isfinite(mm) else None, "ex5": ex(5), "ex20": ex(20),
-                       "b20": None if not np.isfinite(b_now["a20"]) else round(float(b_now["a20"]), 1),
-                       "d20": None if d20 is None else round(d20, 1),
-                       "b50": None if not np.isfinite(b_now["a50"]) else round(float(b_now["a50"]), 1),
-                       "n": int(cntnow.get(s_, 0)),
-                       "tail": [[None if not np.isfinite(rsr.iloc[-1 - o]) else round(float(rsr.iloc[-1 - o]), 2),
-                                 None if not np.isfinite(rsm.iloc[-1 - o]) else round(float(rsm.iloc[-1 - o]), 2)] for o in tail_off]})
+    # ---------- Độ rộng mở rộng: lọc thanh khoản, độ rộng có xác nhận thanh khoản, đỉnh/đáy 52 tuần,
+    # bản đồ nhiệt theo ngành, tín hiệu "tăng hẹp" và "cú bật độ rộng", thống kê lịch sử
+    breadth.update(breadth_extra(df, dates, sec_of, order, idx["VNINDEX"].reindex(dates).ffill(), exvin))
 
     # ---------- Money flow
     def dmy(d):
@@ -416,7 +480,6 @@ def main():
         "order": order,
         "sma": {"idx": idx_sma, "sec": sec_sma},
         "breadth": breadth,
-        "secrs": sec_rs,
         "stocks": stocks,
         "vn30": [c for c in meta.get("VN30", []) if c in set(codes_live)],
         "vn100": [c for c in meta.get("VN100", []) if c in set(codes_live)],

@@ -4,7 +4,7 @@ Trang theo dõi cá nhân, tự cập nhật sau mỗi phiên giao dịch:
 
 - **Index** – VN-Index không gồm nhóm Vingroup (VIC, VHM, VRE, VPL) so với VN-Index, VN30, VN100.
 - **Sector Rotation** – hiệu suất 18 nhóm ngành (ICB cấp 2 theo FiinPro) so với các chỉ số.
-- **Tracking SMA** – vị trí của chỉ số, từng ngành và từng mã so với SMA20, SMA50, SMA200.
+- **SMA & Độ rộng** – chỉ số và từng mã so với SMA20/50/200; độ rộng thị trường nhiều tầng (kéo ngang để xem quá khứ): VN-Index và VN-Index không gồm Vingroup, % mã trên SMA5/20/50/200 (lọc mã thanh khoản ≥5 tỷ/phiên), độ rộng có xác nhận thanh khoản, đỉnh − đáy 52 tuần, bản đồ nhiệt theo ngành, tín hiệu "tăng hẹp" và "cú bật độ rộng" kèm thống kê lịch sử.
 - **Money Flow** – bảng biến động giá phiên gần nhất, 5 phiên gần nhất và 22 phiên gần nhất của VN30 và từng ngành.
 - **Tín hiệu** – gõ một mã thuộc rổ VN100 (hoặc bấm "Mã tiếp theo" để đi lần lượt A–Z) để xem khung X, nến kèm SMA50/SMA150/SMA200, khối lượng, RSI(14), MFI(14), độ rộng dải Bollinger; kèm bảng các mã có tín hiệu ở phiên gần nhất.
 
