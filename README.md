@@ -45,16 +45,23 @@ chạy một lần rồi sửa lại.
   chính thức và `w` là tỷ trọng vốn hóa của nhóm ở phiên trước.
 - Thứ tự cột ngành ở tab Money Flow được chốt theo vốn hóa ngày 13/11/2026 (`data/sector_order.json`).
 
-## Độ rộng thị trường (tab Tracking SMA)
+## Độ rộng thị trường (tab SMA & Độ rộng)
 
-Tỷ lệ % số mã cổ phiếu HOSE có giá đóng cửa (điều chỉnh đầy đủ) nằm trên SMA20/50/200 của chính nó, theo từng phiên;
-chỉ tính các mã đã đủ số phiên và đang niêm yết trên HOSE ở phiên đó. Lịch sử chỉ gồm các mã có trong kho dữ liệu.
+Biểu đồ nhiều tầng chung trục thời gian; kéo ngang (chuột hoặc ngón tay) hoặc bấm ◀ ▶ để xem quá khứ.
 
-## Ngành mạnh hơn thị trường (tab Tracking SMA)
+- **% mã trên SMA5/20/50/200:** tỷ lệ mã có giá đóng cửa (điều chỉnh đầy đủ) trên SMA của chính nó. Mặc định chỉ tính mã
+  có giá trị giao dịch TB 20 phiên ≥ 5 tỷ đồng (`LIQ_BN` trong `scripts/compute.py`); có nút chuyển sang tất cả mã.
+  Thang tuyệt đối 0–100%, không co giãn theo khung, nên quá khứ không bị vẽ lại.
+- **Độ rộng có xác nhận thanh khoản:** % mã tăng có giá trị GD > TB20 trừ % mã giảm có giá trị GD > TB20; đường đen là TB 10 phiên.
+- **Đỉnh − đáy 52 tuần:** (số mã lập đỉnh 250 phiên − số mã lập đáy 250 phiên) / số mã đủ 250 phiên.
+- **Bản đồ nhiệt ngành:** % mã mỗi ngành trên SMA20.
+- **Tăng hẹp:** chỉ số trong phạm vi 2% dưới đỉnh 50 phiên nhưng < 50% mã HOSE trên SMA50; tính riêng cho VN-Index và
+  VN-Index không gồm Vingroup.
+- **Cú bật độ rộng (▲):** % mã trên SMA5 từ < 25% lên > 75% trong 5 phiên.
+- **Thống kê lịch sử** (từ 01/06/2020, mỗi tình huống tính một lần trong 5 phiên): % lần tăng và TB sau 20 phiên, xác suất
+  chạm +3% / −3% trong 10 phiên, cho cả VN-Index và VN-Index không gồm Vingroup.
 
-RS = chỉ số ngành / VN-Index (làm mượt EMA5); RS-Ratio = 100 × RS / SMA50(RS); RS-Momentum = 100 × RS-Ratio / RS-Ratio
-10 phiên trước. Bốn ô: Dẫn dắt, Suy yếu, Tụt hậu, Cải thiện. "Mạnh lên sớm": ở ô Cải thiện (hoặc vừa vào Dẫn dắt trong
-10 phiên), tỷ lệ mã trên SMA20 tăng so với 5 phiên trước và cao hơn toàn thị trường.
+Lịch sử chỉ gồm các mã có trong kho dữ liệu, nên những năm xa thiếu các mã đã hủy niêm yết.
 
 ## Tab Tín hiệu
 
