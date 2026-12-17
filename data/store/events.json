@@ -13274,6 +13274,20 @@
    "note": "Tỷ lệ 100:100",
    "ratio": 100.0,
    "type": "KINDDIV"
+  },
+  {
+   "dividend": 500.0,
+   "effectiveDate": "2026-12-18",
+   "note": "Trả cổ tức đợt 1/2026 (500 đ/cp)",
+   "ratio": 5.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "dividend": 680.0,
+   "effectiveDate": "2026-12-18",
+   "note": "Trả cổ tức năm 2025 (680 đ/cp)",
+   "ratio": 6.8,
+   "type": "DIVIDEND"
   }
  ],
  "TRC": [
