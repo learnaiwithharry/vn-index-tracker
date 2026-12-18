@@ -484,6 +484,13 @@
    "note": "Trả cổ tức đợt 2/2026 (700 đ/cp)",
    "ratio": 7.0,
    "type": "DIVIDEND"
+  },
+  {
+   "dividend": 800.0,
+   "effectiveDate": "2026-12-25",
+   "note": "Trả cổ tức đợt 3/2026 (800 đ/cp)",
+   "ratio": 8.0,
+   "type": "DIVIDEND"
   }
  ],
  "ADS": [
