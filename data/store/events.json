@@ -3219,6 +3219,19 @@
    "note": "Trả cổ tức đợt 2/2026 (1000 đ/cp)",
    "ratio": 10.0,
    "type": "DIVIDEND"
+  },
+  {
+   "dividend": 1000.0,
+   "effectiveDate": "2026-12-24",
+   "note": "Trả cổ tức đợt 3/2026 (1000 đ/cp)",
+   "ratio": 10.0,
+   "type": "DIVIDEND"
+  },
+  {
+   "effectiveDate": "2026-12-24",
+   "note": "Tỷ lệ 100:10",
+   "ratio": 10.0,
+   "type": "KINDDIV"
   }
  ],
  "DHG": [
