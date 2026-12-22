@@ -2238,6 +2238,12 @@
    "note": "Trả cổ tức năm 2024, tỷ lệ 100:10",
    "ratio": 10.0,
    "type": "STOCKDIV"
+  },
+  {
+   "effectiveDate": "2026-12-23",
+   "note": "Trả cổ tức năm 2025, tỷ lệ 100:10",
+   "ratio": 10.0,
+   "type": "STOCKDIV"
   }
  ],
  "CMV": [
