@@ -930,6 +930,12 @@
    "note": "Trả cổ tức năm 2024 (1100 đ/cp)",
    "ratio": 11.0,
    "type": "DIVIDEND"
+  },
+  {
+   "effectiveDate": "2026-12-30",
+   "note": "Trả cổ tức năm 2025, tỷ lệ 100:14",
+   "ratio": 14.0,
+   "type": "STOCKDIV"
   }
  ],
  "BFC": [
