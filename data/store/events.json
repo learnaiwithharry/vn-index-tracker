@@ -4908,6 +4908,13 @@
    "note": "Trả cổ tức đợt 2/2026 (500 đ/cp)",
    "ratio": 5.0,
    "type": "DIVIDEND"
+  },
+  {
+   "dividend": 500.0,
+   "effectiveDate": "2026-12-29",
+   "note": "Trả cổ tức đợt 3/2026 (500 đ/cp)",
+   "ratio": 5.0,
+   "type": "DIVIDEND"
   }
  ],
  "GEG": [
@@ -10807,6 +10814,13 @@
    "note": "Phát hành 459,370,384 cp cho CĐHH, giá 12500 đ/cp",
    "ratio": 10.0,
    "type": "ISSUE"
+  },
+  {
+   "dividend": 600.0,
+   "effectiveDate": "2026-12-29",
+   "note": "Trả cổ tức năm 2025 (600 đ/cp)",
+   "ratio": 6.0,
+   "type": "DIVIDEND"
   }
  ],
  "SHI": [
