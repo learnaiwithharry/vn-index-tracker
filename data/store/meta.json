@@ -145,78 +145,127 @@
   "ACC",
   "ACG",
   "ACL",
+  "ADC",
   "ADG",
   "ADP",
   "ADS",
   "AFX",
   "AGG",
   "AGR",
+  "ALT",
+  "AMC",
+  "AME",
+  "AMV",
   "AMY",
   "ANT",
   "ANV",
   "APG",
   "APH",
+  "API",
+  "APS",
+  "ARM",
   "ASG",
   "ASM",
   "ASP",
   "AST",
   "ATP",
+  "ATS",
+  "BAB",
   "BAF",
+  "BAX",
+  "BBS",
+  "BCC",
   "BCE",
+  "BCF",
   "BCM",
+  "BED",
   "BFC",
   "BHN",
   "BIC",
   "BID",
+  "BKC",
   "BKG",
   "BMC",
   "BMI",
   "BMJ",
   "BMP",
+  "BNA",
+  "BPC",
   "BRC",
   "BSI",
   "BSR",
   "BTP",
+  "BTS",
   "BTT",
+  "BTW",
   "BVB",
   "BVH",
+  "BVS",
   "BWE",
+  "BXH",
   "C32",
   "C47",
+  "C69",
+  "CAG",
+  "CAN",
+  "CAP",
+  "CAR",
   "CCC",
   "CCI",
   "CCL",
+  "CCR",
   "CDC",
+  "CDN",
+  "CEO",
+  "CET",
   "CHP",
+  "CIA",
   "CIG",
   "CII",
+  "CJC",
   "CKG",
+  "CKV",
   "CLC",
+  "CLH",
   "CLL",
+  "CLM",
   "CLW",
+  "CMC",
   "CMG",
+  "CMS",
   "CMV",
   "CMX",
   "CNG",
   "COM",
+  "CPC",
   "CRC",
   "CRE",
   "CRV",
+  "CSC",
   "CSM",
+  "CST",
   "CSV",
+  "CTB",
   "CTD",
   "CTF",
   "CTG",
   "CTI",
+  "CTP",
   "CTR",
   "CTS",
+  "CTT",
   "CVT",
+  "CX8",
+  "D11",
   "D2D",
+  "DAD",
+  "DAE",
   "DAH",
   "DAT",
   "DBC",
   "DBD",
   "DBT",
+  "DC2",
   "DC4",
   "DCL",
   "DCM",
@@ -226,10 +275,17 @@
   "DHC",
   "DHG",
   "DHM",
+  "DHP",
+  "DHT",
   "DIG",
+  "DIH",
+  "DL1",
   "DLG",
   "DMC",
   "DMX",
+  "DNC",
+  "DNP",
+  "DP3",
   "DPG",
   "DPM",
   "DPR",
@@ -237,27 +293,39 @@
   "DRC",
   "DRH",
   "DRL",
+  "DS3",
   "DSC",
   "DSE",
   "DSH",
   "DSN",
+  "DST",
   "DTA",
+  "DTD",
+  "DTG",
+  "DTK",
   "DTL",
   "DTT",
+  "DVM",
   "DVP",
   "DVV",
   "DXG",
+  "DXP",
   "DXS",
   "DXV",
+  "EBS",
+  "ECI",
   "ECO",
   "EIB",
+  "EID",
   "ELC",
   "EVE",
   "EVF",
   "EVG",
+  "EVS",
   "FCM",
   "FCN",
   "FDC",
+  "FID",
   "FIR",
   "FIT",
   "FMC",
@@ -267,36 +335,58 @@
   "GAS",
   "GDA",
   "GDT",
+  "GDW",
   "GEE",
   "GEG",
   "GEL",
   "GEX",
   "GHC",
+  "GIC",
   "GIL",
+  "GKM",
+  "GLT",
+  "GMA",
   "GMD",
   "GMH",
+  "GMX",
   "GSP",
   "GTA",
   "GVR",
+  "HAD",
   "HAG",
   "HAH",
   "HAP",
   "HAR",
   "HAS",
+  "HAT",
   "HAX",
+  "HBS",
+  "HCC",
   "HCD",
   "HCM",
+  "HCT",
+  "HDA",
   "HDB",
   "HDC",
   "HDG",
+  "HEV",
+  "HGM",
+  "HHC",
   "HHP",
   "HHS",
   "HHV",
   "HID",
   "HII",
   "HIO",
+  "HJS",
+  "HKT",
+  "HLC",
+  "HLD",
   "HMC",
+  "HMH",
+  "HMR",
   "HNA",
+  "HOM",
   "HPA",
   "HPG",
   "HPX",
@@ -305,6 +395,7 @@
   "HSG",
   "HSL",
   "HT1",
+  "HTC",
   "HTG",
   "HTI",
   "HTL",
@@ -312,107 +403,216 @@
   "HTV",
   "HU1",
   "HUB",
+  "HUT",
   "HVH",
   "HVN",
+  "HVT",
+  "ICG",
   "ICT",
+  "IDC",
   "IDI",
+  "IDJ",
+  "IDV",
   "IJC",
   "ILB",
   "IMP",
+  "INC",
+  "INN",
+  "IPA",
   "ITC",
   "ITD",
+  "ITQ",
+  "IVS",
   "JVC",
   "KBC",
   "KDC",
   "KDH",
+  "KDM",
   "KHG",
   "KHP",
+  "KHS",
+  "KKC",
   "KLB",
   "KMR",
+  "KMT",
   "KOS",
   "KSB",
+  "KSD",
+  "KSF",
+  "KST",
+  "KSV",
+  "KTS",
   "L10",
+  "L14",
+  "L18",
+  "L40",
   "LAF",
+  "LAS",
+  "LBE",
   "LBM",
+  "LCD",
   "LCG",
   "LDG",
+  "LDP",
   "LGC",
   "LGL",
+  "LHC",
   "LHG",
+  "LIG",
   "LIX",
   "LM8",
   "LPB",
   "LPS",
   "LSS",
+  "MAC",
+  "MAS",
   "MBB",
+  "MBG",
+  "MBS",
+  "MCC",
+  "MCF",
   "MCH",
   "MCM",
+  "MCO",
   "MCP",
+  "MDC",
   "MDG",
+  "MED",
+  "MEL",
   "MHC",
+  "MIC",
   "MIG",
+  "MKV",
   "MSB",
   "MSH",
   "MSN",
+  "MST",
+  "MVB",
   "MWG",
   "MZG",
   "NAB",
   "NAF",
+  "NAG",
+  "NAP",
   "NAV",
   "NBB",
+  "NBC",
+  "NBP",
+  "NBW",
   "NCT",
+  "NDN",
+  "NDX",
+  "NET",
+  "NFC",
   "NHA",
+  "NHC",
   "NHH",
   "NHT",
   "NKG",
   "NLG",
   "NNC",
   "NO1",
+  "NRC",
   "NSC",
+  "NSH",
+  "NST",
   "NT2",
   "NTC",
+  "NTH",
   "NTL",
+  "NTP",
+  "NVB",
   "NVL",
   "NVT",
   "OCB",
+  "OCH",
   "OGC",
+  "ONE",
   "OPC",
   "ORS",
   "PAC",
   "PAN",
+  "PBP",
   "PC1",
+  "PCE",
+  "PCH",
+  "PCT",
+  "PDB",
   "PDN",
   "PDR",
   "PDV",
+  "PEN",
   "PET",
   "PGC",
   "PGD",
   "PGI",
+  "PGN",
+  "PGS",
+  "PGT",
   "PGV",
   "PHC",
+  "PHN",
   "PHR",
+  "PIA",
+  "PIC",
   "PIT",
+  "PJC",
   "PJT",
+  "PLC",
   "PLP",
   "PLX",
+  "PMB",
+  "PMC",
   "PMG",
+  "PMP",
+  "PMS",
   "PNC",
   "PNJ",
+  "POT",
   "POW",
   "PPC",
+  "PPE",
+  "PPP",
+  "PPS",
+  "PPT",
+  "PPY",
+  "PRC",
+  "PRE",
+  "PSC",
+  "PSD",
+  "PSE",
+  "PSI",
+  "PSW",
   "PTB",
   "PTC",
+  "PTD",
+  "PTI",
   "PTL",
+  "PTS",
+  "PTX",
+  "PV2",
+  "PVB",
+  "PVC",
   "PVD",
+  "PVG",
+  "PVI",
   "PVP",
+  "PVS",
   "PVT",
   "QCG",
+  "QHD",
   "QNP",
+  "QST",
+  "QTC",
   "RAL",
+  "RCL",
   "REE",
   "RYG",
   "S4A",
+  "S55",
+  "S99",
   "SAB",
+  "SAF",
   "SAM",
   "SAV",
   "SBA",
@@ -420,40 +620,70 @@
   "SBT",
   "SBV",
   "SC5",
+  "SCG",
+  "SCI",
   "SCR",
   "SCS",
+  "SD5",
+  "SD9",
+  "SDC",
+  "SDG",
+  "SDN",
+  "SDU",
+  "SEB",
+  "SED",
   "SFC",
   "SFG",
   "SFI",
+  "SFN",
+  "SGC",
+  "SGD",
+  "SGH",
   "SGN",
   "SGR",
   "SGT",
   "SHA",
   "SHB",
+  "SHE",
   "SHI",
+  "SHN",
   "SHP",
+  "SHS",
   "SIP",
+  "SJ1",
   "SJD",
+  "SJE",
   "SJS",
   "SKG",
+  "SLS",
   "SMA",
   "SMB",
   "SMC",
+  "SMN",
+  "SMT",
+  "SPC",
   "SPM",
+  "SRA",
   "SRC",
   "SRF",
   "SSB",
   "SSC",
   "SSI",
+  "SSM",
   "ST8",
   "STB",
+  "STC",
   "STG",
   "STK",
+  "STP",
   "SVC",
   "SVD",
+  "SVN",
   "SVT",
+  "SZB",
   "SZC",
   "SZL",
+  "TA9",
   "TAL",
   "TBC",
   "TCB",
@@ -465,68 +695,127 @@
   "TCR",
   "TCT",
   "TCX",
+  "TD6",
   "TDC",
   "TDG",
   "TDH",
   "TDM",
   "TDP",
+  "TDT",
   "TDW",
   "TEG",
+  "TET",
+  "TFC",
+  "THB",
+  "THD",
   "THG",
+  "THS",
+  "THT",
+  "TIG",
   "TIP",
   "TIX",
+  "TJC",
+  "TKU",
   "TLD",
   "TLG",
   "TLH",
+  "TMB",
+  "TMC",
   "TMP",
   "TMS",
   "TMT",
+  "TMX",
   "TN1",
   "TNC",
+  "TNG",
   "TNH",
   "TNI",
   "TNT",
+  "TOT",
   "TPB",
   "TPC",
+  "TPP",
   "TRA",
   "TRC",
   "TSA",
+  "TSB",
   "TSC",
   "TTA",
+  "TTC",
   "TTE",
   "TTF",
+  "TTH",
+  "TTL",
+  "TTT",
   "TV2",
+  "TV3",
+  "TV4",
   "TVB",
+  "TVC",
+  "TVD",
   "TVS",
   "TVT",
+  "TXM",
   "TYA",
   "UIC",
+  "UNI",
+  "V12",
+  "V21",
   "VAB",
   "VBB",
+  "VBC",
+  "VC1",
+  "VC2",
+  "VC3",
+  "VC6",
+  "VC7",
+  "VC9",
   "VCA",
   "VCB",
+  "VCC",
   "VCF",
   "VCG",
   "VCI",
   "VCK",
+  "VCM",
+  "VCS",
+  "VDL",
   "VDP",
   "VDS",
+  "VE1",
+  "VE3",
+  "VE4",
   "VFG",
+  "VFS",
   "VGC",
+  "VGP",
+  "VGS",
   "VHC",
+  "VHE",
+  "VHL",
   "VHM",
   "VIB",
   "VIC",
   "VID",
+  "VIF",
+  "VIG",
   "VIP",
+  "VIT",
   "VIX",
   "VJC",
+  "VLA",
+  "VMC",
   "VMD",
+  "VMS",
+  "VNC",
   "VND",
+  "VNF",
   "VNG",
   "VNL",
   "VNM",
+  "VNR",
   "VNS",
+  "VNT",
   "VOS",
   "VPB",
   "VPD",
@@ -538,17 +827,27 @@
   "VPX",
   "VRC",
   "VRE",
+  "VSA",
   "VSC",
   "VSH",
   "VSI",
+  "VSM",
   "VTB",
+  "VTC",
+  "VTH",
+  "VTJ",
   "VTO",
   "VTP",
+  "VTV",
+  "VTZ",
   "VVS",
+  "WCS",
+  "WSS",
+  "X20",
   "YBM",
   "YEG"
  ],
- "fetched_at": "2026-12-26T09:06:33+07:00",
+ "fetched_at": "2026-12-29T02:58:39+07:00",
  "icb_l2": {
   "AAA": "2700",
   "AAM": "3500",
@@ -561,77 +860,126 @@
   "ACC": "2300",
   "ACG": "3700",
   "ACL": "3500",
+  "ADC": "5500",
   "ADG": "5500",
   "ADP": "2300",
   "ADS": "1300",
   "AFX": "3500",
   "AGG": "8600",
   "AGR": "8700",
+  "ALT": "5500",
+  "AMC": "1700",
+  "AME": "2700",
+  "AMV": "4500",
   "AMY": "2700",
   "ANT": "3500",
   "ANV": "3500",
   "APG": "8700",
   "APH": "1300",
+  "API": "8700",
+  "APS": "8700",
+  "ARM": "2700",
   "ASG": "2700",
   "ASM": "8600",
   "ASP": "7500",
   "AST": "5300",
+  "ATS": "5700",
+  "BAB": "8300",
   "BAF": "3500",
+  "BAX": "8600",
+  "BBS": "2700",
+  "BCC": "2300",
   "BCE": "2300",
+  "BCF": "3500",
   "BCM": "8600",
+  "BED": "5300",
   "BFC": "1300",
   "BHN": "3500",
   "BIC": "8500",
   "BID": "8300",
+  "BKC": "1700",
   "BKG": "1700",
   "BMC": "1700",
   "BMI": "8500",
   "BMJ": "1700",
   "BMP": "2300",
+  "BNA": "5300",
+  "BPC": "2700",
   "BRC": "1300",
   "BSI": "8700",
   "BSR": "0500",
   "BTP": "7500",
+  "BTS": "2300",
   "BTT": "5300",
+  "BTW": "7500",
   "BVB": "8300",
   "BVH": "8500",
+  "BVS": "8700",
   "BWE": "7500",
+  "BXH": "2700",
   "C32": "2300",
   "C47": "2300",
+  "C69": "2300",
+  "CAG": "2700",
+  "CAN": "3500",
+  "CAP": "1700",
+  "CAR": "2700",
   "CCC": "3700",
   "CCI": "5300",
   "CCL": "8600",
+  "CCR": "2700",
   "CDC": "2300",
+  "CDN": "2700",
+  "CEO": "8600",
+  "CET": "1300",
   "CHP": "7500",
+  "CIA": "2700",
   "CIG": "8600",
   "CII": "8600",
+  "CJC": "2700",
   "CKG": "8600",
+  "CKV": "9500",
   "CLC": "3700",
+  "CLH": "2300",
   "CLL": "2700",
+  "CLM": "2700",
   "CLW": "7500",
+  "CMC": "2300",
   "CMG": "9500",
+  "CMS": "2700",
   "CMV": "5300",
   "CMX": "3500",
   "CNG": "7500",
   "COM": "5300",
+  "CPC": "1300",
   "CRC": "5300",
   "CRE": "8600",
   "CRV": "8600",
+  "CSC": "8600",
   "CSM": "3300",
+  "CST": "1700",
   "CSV": "1300",
+  "CTB": "2700",
   "CTD": "2300",
   "CTF": "5300",
   "CTG": "8300",
   "CTI": "2300",
+  "CTP": "3500",
   "CTR": "6500",
   "CTS": "8700",
+  "CTT": "2700",
   "CVT": "2300",
+  "CX8": "2300",
+  "D11": "8600",
   "D2D": "8600",
+  "DAD": "5300",
+  "DAE": "5500",
   "DAH": "5700",
   "DAT": "2700",
   "DBC": "3500",
   "DBD": "4500",
   "DBT": "4500",
+  "DC2": "2300",
   "DC4": "2300",
   "DCL": "4500",
   "DCM": "1300",
@@ -641,10 +989,17 @@
   "DHC": "1700",
   "DHG": "4500",
   "DHM": "1700",
+  "DHP": "2700",
+  "DHT": "4500",
   "DIG": "8600",
+  "DIH": "8600",
+  "DL1": "2700",
   "DLG": "3700",
   "DMC": "4500",
   "DMX": "5300",
+  "DNC": "2300",
+  "DNP": "2300",
+  "DP3": "4500",
   "DPG": "2300",
   "DPM": "1300",
   "DPR": "1300",
@@ -652,27 +1007,39 @@
   "DRC": "3300",
   "DRH": "8600",
   "DRL": "7500",
+  "DS3": "2700",
   "DSC": "8700",
   "DSE": "8700",
   "DSH": "2300",
   "DSN": "5700",
+  "DST": "5300",
   "DTA": "8600",
+  "DTD": "2300",
+  "DTG": "4500",
+  "DTK": "7500",
   "DTL": "1700",
   "DTT": "1300",
+  "DVM": "4500",
   "DVP": "2700",
   "DVV": "3700",
   "DXG": "8600",
+  "DXP": "2700",
   "DXS": "8600",
   "DXV": "2300",
+  "EBS": "5300",
+  "ECI": "5500",
   "ECO": "2700",
   "EIB": "8300",
+  "EID": "5500",
   "ELC": "9500",
   "EVE": "3700",
   "EVF": "8700",
   "EVG": "2300",
+  "EVS": "8700",
   "FCM": "1700",
   "FCN": "2300",
   "FDC": "8600",
+  "FID": "5300",
   "FIR": "8600",
   "FIT": "8600",
   "FMC": "3500",
@@ -682,36 +1049,58 @@
   "GAS": "7500",
   "GDA": "2300",
   "GDT": "3700",
+  "GDW": "7500",
   "GEE": "2700",
   "GEG": "7500",
   "GEL": "2300",
   "GEX": "2700",
   "GHC": "2300",
+  "GIC": "2700",
   "GIL": "3700",
+  "GKM": "2300",
+  "GLT": "2700",
+  "GMA": "2300",
   "GMD": "2700",
   "GMH": "2300",
+  "GMX": "2300",
   "GSP": "7500",
   "GTA": "3700",
   "GVR": "1300",
+  "HAD": "3500",
   "HAG": "3500",
   "HAH": "2700",
   "HAP": "1700",
   "HAR": "8600",
   "HAS": "2300",
+  "HAT": "3500",
   "HAX": "5300",
+  "HBS": "8700",
+  "HCC": "2300",
   "HCD": "2300",
   "HCM": "8700",
+  "HCT": "2700",
+  "HDA": "2300",
   "HDB": "8300",
   "HDC": "8600",
   "HDG": "8600",
+  "HEV": "5500",
+  "HGM": "1700",
+  "HHC": "3500",
   "HHP": "1700",
   "HHS": "3300",
   "HHV": "2700",
   "HID": "2300",
   "HII": "1700",
   "HIO": "2700",
+  "HJS": "7500",
+  "HKT": "3500",
+  "HLC": "1700",
+  "HLD": "2300",
   "HMC": "1700",
+  "HMH": "2700",
+  "HMR": "2300",
   "HNA": "7500",
+  "HOM": "2300",
   "HPA": "3500",
   "HPG": "1700",
   "HPX": "8600",
@@ -720,6 +1109,7 @@
   "HSG": "1700",
   "HSL": "3500",
   "HT1": "2300",
+  "HTC": "5300",
   "HTG": "3700",
   "HTI": "2300",
   "HTL": "2700",
@@ -727,107 +1117,216 @@
   "HTV": "2700",
   "HU1": "2300",
   "HUB": "2300",
+  "HUT": "2300",
   "HVH": "3700",
   "HVN": "5700",
+  "HVT": "1300",
+  "ICG": "2300",
   "ICT": "9500",
+  "IDC": "8600",
   "IDI": "3500",
+  "IDJ": "8600",
+  "IDV": "8600",
   "IJC": "2300",
   "ILB": "2700",
   "IMP": "4500",
+  "INC": "2700",
+  "INN": "5500",
+  "IPA": "8700",
   "ITC": "8600",
   "ITD": "9500",
+  "ITQ": "1700",
+  "IVS": "8700",
   "JVC": "4500",
   "KBC": "8600",
   "KDC": "3500",
   "KDH": "8600",
+  "KDM": "2300",
   "KHG": "8600",
   "KHP": "7500",
+  "KHS": "3500",
+  "KKC": "1700",
   "KLB": "8300",
   "KMR": "3700",
+  "KMT": "1700",
   "KOS": "8600",
   "KSB": "1700",
+  "KSD": "3700",
+  "KSF": "2300",
+  "KST": "9500",
+  "KSV": "1700",
+  "KTS": "3500",
   "L10": "2300",
+  "L14": "2300",
+  "L18": "2300",
+  "L40": "2300",
   "LAF": "3500",
+  "LAS": "1300",
+  "LBE": "5500",
   "LBM": "2300",
+  "LCD": "2700",
   "LCG": "2300",
   "LDG": "8600",
+  "LDP": "4500",
   "LGC": "2300",
   "LGL": "8600",
+  "LHC": "2300",
   "LHG": "8600",
+  "LIG": "2300",
   "LIX": "3700",
   "LM8": "2700",
   "LPB": "8300",
   "LPS": "8700",
   "LSS": "3500",
+  "MAC": "2700",
+  "MAS": "2700",
   "MBB": "8300",
+  "MBG": "2300",
+  "MBS": "8700",
+  "MCC": "2300",
+  "MCF": "3500",
   "MCH": "3500",
   "MCM": "3500",
+  "MCO": "2300",
   "MCP": "2700",
+  "MDC": "1700",
   "MDG": "2300",
+  "MED": "4500",
+  "MEL": "1700",
   "MHC": "2700",
+  "MIC": "1700",
   "MIG": "8500",
+  "MKV": "4500",
   "MSB": "8300",
   "MSH": "3700",
   "MSN": "3500",
+  "MST": "2300",
+  "MVB": "1700",
   "MWG": "5300",
   "MZG": "1700",
   "NAB": "8300",
   "NAF": "3500",
+  "NAG": "3700",
+  "NAP": "2700",
   "NAV": "2300",
   "NBB": "8600",
+  "NBC": "1700",
+  "NBP": "7500",
+  "NBW": "7500",
   "NCT": "2700",
+  "NDN": "8600",
+  "NDX": "2300",
+  "NET": "3700",
+  "NFC": "1300",
   "NHA": "2300",
+  "NHC": "2300",
   "NHH": "1300",
   "NHT": "3700",
   "NKG": "1700",
   "NLG": "8600",
   "NNC": "2300",
   "NO1": "2300",
+  "NRC": "8600",
   "NSC": "3500",
+  "NSH": "1700",
+  "NST": "3700",
   "NT2": "7500",
   "NTC": "8600",
+  "NTH": "7500",
   "NTL": "8600",
+  "NTP": "2300",
+  "NVB": "8300",
   "NVL": "8600",
   "NVT": "8600",
   "OCB": "8300",
+  "OCH": "8600",
   "OGC": "8600",
+  "ONE": "9500",
   "OPC": "4500",
   "ORS": "8700",
   "PAC": "2700",
   "PAN": "3500",
+  "PBP": "2700",
   "PC1": "2300",
+  "PCE": "1300",
+  "PCH": "2300",
+  "PCT": "2700",
+  "PDB": "2300",
   "PDN": "2700",
   "PDR": "8600",
   "PDV": "2700",
+  "PEN": "2300",
   "PET": "5300",
   "PGC": "7500",
   "PGD": "7500",
   "PGI": "8500",
+  "PGN": "1300",
+  "PGS": "7500",
+  "PGT": "2700",
   "PGV": "7500",
   "PHC": "2300",
+  "PHN": "2700",
   "PHR": "1300",
+  "PIA": "9500",
+  "PIC": "7500",
   "PIT": "3500",
+  "PJC": "2700",
   "PJT": "2700",
+  "PLC": "1300",
   "PLP": "1700",
   "PLX": "0500",
+  "PMB": "1300",
+  "PMC": "4500",
   "PMG": "7500",
+  "PMP": "2700",
+  "PMS": "2700",
   "PNC": "5300",
   "PNJ": "5300",
+  "POT": "9500",
   "POW": "7500",
   "PPC": "7500",
+  "PPE": "2700",
+  "PPP": "4500",
+  "PPS": "2700",
+  "PPT": "7500",
+  "PPY": "0500",
+  "PRC": "2700",
+  "PRE": "8500",
+  "PSC": "2700",
+  "PSD": "9500",
+  "PSE": "1300",
+  "PSI": "8700",
+  "PSW": "1300",
   "PTB": "2300",
   "PTC": "2300",
+  "PTD": "2300",
+  "PTI": "8500",
   "PTL": "2300",
+  "PTS": "2700",
+  "PTX": "0500",
+  "PV2": "8700",
+  "PVB": "0500",
+  "PVC": "0500",
   "PVD": "0500",
+  "PVG": "7500",
+  "PVI": "8500",
   "PVP": "2700",
+  "PVS": "0500",
   "PVT": "2700",
   "QCG": "8600",
+  "QHD": "2300",
   "QNP": "2700",
+  "QST": "5300",
+  "QTC": "2300",
   "RAL": "2700",
+  "RCL": "8600",
   "REE": "7500",
   "RYG": "2300",
   "S4A": "7500",
+  "S55": "2300",
+  "S99": "2300",
   "SAB": "3500",
+  "SAF": "3500",
   "SAM": "9500",
   "SAV": "3700",
   "SBA": "7500",
@@ -835,40 +1334,70 @@
   "SBT": "3500",
   "SBV": "2300",
   "SC5": "2300",
+  "SCG": "2300",
+  "SCI": "2300",
   "SCR": "8600",
   "SCS": "2700",
+  "SD5": "2300",
+  "SD9": "2300",
+  "SDC": "2300",
+  "SDG": "2700",
+  "SDN": "2300",
+  "SDU": "8600",
+  "SEB": "7500",
+  "SED": "5300",
   "SFC": "5300",
   "SFG": "1300",
   "SFI": "2700",
+  "SFN": "2700",
+  "SGC": "3500",
+  "SGD": "5500",
+  "SGH": "5700",
   "SGN": "2700",
   "SGR": "8600",
   "SGT": "9500",
   "SHA": "3700",
   "SHB": "8300",
+  "SHE": "2700",
   "SHI": "3700",
+  "SHN": "2300",
   "SHP": "7500",
+  "SHS": "8700",
   "SIP": "8600",
+  "SJ1": "3500",
   "SJD": "7500",
+  "SJE": "2300",
   "SJS": "8600",
   "SKG": "2700",
+  "SLS": "3500",
   "SMA": "2700",
   "SMB": "3500",
   "SMC": "1700",
+  "SMN": "5300",
+  "SMT": "9500",
+  "SPC": "1300",
   "SPM": "4500",
+  "SRA": "9500",
   "SRC": "3300",
   "SRF": "2700",
   "SSB": "8300",
   "SSC": "3500",
   "SSI": "8700",
+  "SSM": "2300",
   "ST8": "9500",
   "STB": "8300",
+  "STC": "5500",
   "STG": "2700",
   "STK": "3700",
+  "STP": "2700",
   "SVC": "5300",
   "SVD": "3700",
+  "SVN": "2300",
   "SVT": "5500",
+  "SZB": "8600",
   "SZC": "8600",
   "SZL": "8600",
+  "TA9": "2300",
   "TAL": "8600",
   "TBC": "7500",
   "TCB": "8300",
@@ -880,68 +1409,127 @@
   "TCR": "2300",
   "TCT": "5700",
   "TCX": "8700",
+  "TD6": "1700",
   "TDC": "2300",
   "TDG": "0500",
   "TDH": "8600",
   "TDM": "7500",
   "TDP": "1300",
+  "TDT": "3700",
   "TDW": "7500",
   "TEG": "1700",
+  "TET": "3700",
+  "TFC": "3500",
+  "THB": "3500",
+  "THD": "2300",
   "THG": "2300",
+  "THS": "7500",
+  "THT": "1700",
+  "TIG": "8600",
   "TIP": "8600",
   "TIX": "8600",
+  "TJC": "2700",
+  "TKU": "1700",
   "TLD": "2300",
   "TLG": "3700",
   "TLH": "1700",
+  "TMB": "1700",
+  "TMC": "5300",
   "TMP": "7500",
   "TMS": "2700",
   "TMT": "3300",
+  "TMX": "2300",
   "TN1": "8600",
   "TNC": "1300",
+  "TNG": "3700",
   "TNH": "4500",
   "TNI": "1700",
   "TNT": "8600",
+  "TOT": "2700",
   "TPB": "8300",
   "TPC": "2700",
+  "TPP": "2700",
   "TRA": "4500",
   "TRC": "1300",
   "TSA": "2300",
+  "TSB": "2700",
   "TSC": "3500",
   "TTA": "7500",
+  "TTC": "2300",
   "TTE": "7500",
   "TTF": "3700",
+  "TTH": "5300",
+  "TTL": "2300",
+  "TTT": "5700",
   "TV2": "2700",
+  "TV3": "2300",
+  "TV4": "2300",
   "TVB": "8700",
+  "TVC": "8700",
+  "TVD": "1700",
   "TVS": "8700",
   "TVT": "3700",
+  "TXM": "2300",
   "TYA": "9500",
   "UIC": "2300",
+  "UNI": "8600",
+  "V12": "2300",
+  "V21": "2300",
   "VAB": "8300",
   "VBB": "8300",
+  "VBC": "2700",
+  "VC1": "2300",
+  "VC2": "2300",
+  "VC3": "2300",
+  "VC6": "2300",
+  "VC7": "2300",
+  "VC9": "2300",
   "VCA": "1700",
   "VCB": "8300",
+  "VCC": "2300",
   "VCF": "3500",
   "VCG": "8600",
   "VCI": "8700",
   "VCK": "8700",
+  "VCM": "2700",
+  "VCS": "2300",
+  "VDL": "3500",
   "VDP": "4500",
   "VDS": "8700",
+  "VE1": "2300",
+  "VE3": "2300",
+  "VE4": "2300",
   "VFG": "1300",
+  "VFS": "8700",
   "VGC": "8600",
+  "VGP": "2700",
+  "VGS": "1700",
   "VHC": "3500",
+  "VHE": "5300",
+  "VHL": "2300",
   "VHM": "8600",
   "VIB": "8300",
   "VIC": "8600",
   "VID": "1700",
+  "VIF": "1700",
+  "VIG": "8700",
   "VIP": "2700",
+  "VIT": "2300",
   "VIX": "8700",
   "VJC": "5700",
+  "VLA": "9500",
+  "VMC": "2300",
   "VMD": "5300",
+  "VMS": "2700",
+  "VNC": "2700",
   "VND": "8700",
+  "VNF": "2700",
   "VNG": "5700",
   "VNL": "2700",
   "VNM": "3500",
+  "VNR": "8500",
   "VNS": "5700",
+  "VNT": "2700",
   "VOS": "2700",
   "VPB": "8300",
   "VPD": "7500",
@@ -953,17 +1541,27 @@
   "VPX": "8700",
   "VRC": "8600",
   "VRE": "8600",
+  "VSA": "2700",
   "VSC": "2700",
   "VSH": "7500",
   "VSI": "2300",
+  "VSM": "2700",
   "VTB": "3700",
+  "VTC": "6500",
+  "VTH": "9500",
+  "VTJ": "3700",
   "VTO": "2700",
   "VTP": "2700",
+  "VTV": "2300",
+  "VTZ": "3700",
   "VVS": "3300",
+  "WCS": "5700",
+  "WSS": "8700",
+  "X20": "3700",
   "YBM": "1300",
   "YEG": "5500"
  },
- "last_date": "2026-12-25",
+ "last_date": "2026-12-28",
  "listed": {
   "AAA": {
    "listedDate": "2016-11-25",
@@ -1009,6 +1607,10 @@
    "listedDate": "2007-09-05",
    "name": "XNK Thủy sản Cửu Long An Giang"
   },
+  "ADC": {
+   "listedDate": "2026-12-28",
+   "name": "Mĩ thuật & Tr.thông"
+  },
   "ADG": {
    "listedDate": "2021-02-22",
    "name": "CTCP Clever Group"
@@ -1033,6 +1635,22 @@
    "listedDate": "2009-12-10",
    "name": "Chứng khoán Agribank"
   },
+  "ALT": {
+   "listedDate": "2026-12-28",
+   "name": "Văn hoá Tân Bình"
+  },
+  "AMC": {
+   "listedDate": "2026-12-28",
+   "name": "K.sản Á Châu"
+  },
+  "AME": {
+   "listedDate": "2026-12-28",
+   "name": "Alphanam E&C"
+  },
+  "AMV": {
+   "listedDate": "2026-12-28",
+   "name": "T.bị y tế Việt Mỹ"
+  },
   "AMY": {
    "listedDate": "2026-11-20",
    "name": "AISA-US., JSC"
@@ -1053,6 +1671,18 @@
    "listedDate": "2020-07-28",
    "name": "An Phát Holdings"
   },
+  "API": {
+   "listedDate": "2026-12-28",
+   "name": "ĐT Châu Á - TBD"
+  },
+  "APS": {
+   "listedDate": "2026-12-28",
+   "name": "Chứng khoán APEC"
+  },
+  "ARM": {
+   "listedDate": "2026-12-28",
+   "name": "XNK Hàng không"
+  },
   "ASG": {
    "listedDate": "2021-09-27",
    "name": "Tập đoàn ASG"
@@ -1069,17 +1699,45 @@
    "listedDate": "2018-01-04",
    "name": "DV Hg không Taseco"
   },
+  "ATS": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư ATS"
+  },
+  "BAB": {
+   "listedDate": "2026-12-28",
+   "name": "Ngân hàng Bắc Á"
+  },
   "BAF": {
    "listedDate": "2021-12-03",
    "name": "Nông nghiệp BAF"
+  },
+  "BAX": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Thống Nhất"
+  },
+  "BBS": {
+   "listedDate": "2026-12-28",
+   "name": "Bao bì Bút Sơn"
+  },
+  "BCC": {
+   "listedDate": "2026-12-28",
+   "name": "Xi măng Bỉm Sơn"
   },
   "BCE": {
    "listedDate": "2010-06-28",
    "name": "XD & GT Bình Dg"
   },
+  "BCF": {
+   "listedDate": "2026-12-28",
+   "name": "Thực phẩm Bích Chi"
+  },
   "BCM": {
    "listedDate": "2020-08-31",
    "name": "Tập đoàn Đầu tư và Phát triển Công nghiệp Becamex"
+  },
+  "BED": {
+   "listedDate": "2026-12-28",
+   "name": "Sách T.bị Đà Nẵng"
   },
   "BFC": {
    "listedDate": "2015-10-07",
@@ -1096,6 +1754,10 @@
   "BID": {
    "listedDate": "2014-01-24",
    "name": "Ngân hàng BIDV"
+  },
+  "BKC": {
+   "listedDate": "2026-12-28",
+   "name": "K.sản Bắc Kạn"
   },
   "BKG": {
    "listedDate": "2020-12-31",
@@ -1117,6 +1779,14 @@
    "listedDate": "2006-07-11",
    "name": "Nhựa Bình Minh"
   },
+  "BNA": {
+   "listedDate": "2026-12-28",
+   "name": "Tập đoàn Đầu tư Bảo Ngọc"
+  },
+  "BPC": {
+   "listedDate": "2026-12-28",
+   "name": "Bao bì Bỉm sơn"
+  },
   "BRC": {
    "listedDate": "2011-12-13",
    "name": "Cao su Bến Thành"
@@ -1133,9 +1803,17 @@
    "listedDate": "2009-11-25",
    "name": "Nh.điện Bà Rịa"
   },
+  "BTS": {
+   "listedDate": "2026-12-28",
+   "name": "Xi măng Bút Sơn"
+  },
   "BTT": {
    "listedDate": "2010-04-14",
    "name": "Thương mại DV Bến Thành"
+  },
+  "BTW": {
+   "listedDate": "2026-12-28",
+   "name": "Cấp nước Bến Thành"
   },
   "BVB": {
    "listedDate": "2026-07-21",
@@ -1145,9 +1823,17 @@
    "listedDate": "2009-06-25",
    "name": "Tập đoàn Bảo Việt"
   },
+  "BVS": {
+   "listedDate": "2026-12-28",
+   "name": "CK Bảo Việt"
+  },
   "BWE": {
    "listedDate": "2017-07-20",
    "name": "M.trường Bình Dg"
+  },
+  "BXH": {
+   "listedDate": "2026-12-28",
+   "name": "Bao bì Hải Phòng"
   },
   "C32": {
    "listedDate": "2012-11-30",
@@ -1156,6 +1842,26 @@
   "C47": {
    "listedDate": "2011-03-30",
    "name": "CTCP Xây dựng 47"
+  },
+  "C69": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Xây dựng 1369"
+  },
+  "CAG": {
+   "listedDate": "2026-12-28",
+   "name": "Cảng An Giang"
+  },
+  "CAN": {
+   "listedDate": "2026-12-28",
+   "name": "Đồ hộp Hạ Long"
+  },
+  "CAP": {
+   "listedDate": "2026-12-28",
+   "name": "Lâm Nông Sản Y.Bái"
+  },
+  "CAR": {
+   "listedDate": "2026-12-28",
+   "name": "Giáo dục Trí Việt"
   },
   "CCC": {
    "listedDate": "2025-04-21",
@@ -1169,13 +1875,33 @@
    "listedDate": "2011-03-03",
    "name": "Đô thị DK Cửu Lg"
   },
+  "CCR": {
+   "listedDate": "2026-12-28",
+   "name": "Cảng Cam Ranh"
+  },
   "CDC": {
    "listedDate": "2010-09-13",
    "name": "CTCP Chương Dương"
   },
+  "CDN": {
+   "listedDate": "2026-12-28",
+   "name": "Cảng Đà Nẵng"
+  },
+  "CEO": {
+   "listedDate": "2026-12-28",
+   "name": "Tập đoàn C.E.O"
+  },
+  "CET": {
+   "listedDate": "2026-12-28",
+   "name": "HTC HOLDING"
+  },
   "CHP": {
    "listedDate": "2016-09-29",
    "name": "Th.điện M.Trung"
+  },
+  "CIA": {
+   "listedDate": "2026-12-28",
+   "name": "DV S.bay Cam Ranh"
   },
   "CIG": {
    "listedDate": "2011-07-19",
@@ -1185,25 +1911,49 @@
    "listedDate": "2006-05-18",
    "name": "H.tầng KT HCM"
   },
+  "CJC": {
+   "listedDate": "2026-12-28",
+   "name": "Cơ điện M.Trung"
+  },
   "CKG": {
    "listedDate": "2020-03-25",
    "name": "TẬP ĐOÀN CIC"
+  },
+  "CKV": {
+   "listedDate": "2026-12-28",
+   "name": "COKYVINA"
   },
   "CLC": {
    "listedDate": "2006-11-16",
    "name": "CTCP Cát Lợi"
   },
+  "CLH": {
+   "listedDate": "2026-12-28",
+   "name": "Xi măng La Hiên"
+  },
   "CLL": {
    "listedDate": "2014-07-08",
    "name": "Cảng Cát Lái"
+  },
+  "CLM": {
+   "listedDate": "2026-12-28",
+   "name": "XNK Than Vinacomin"
   },
   "CLW": {
    "listedDate": "2011-01-11",
    "name": "Cấp nc Chợ Lớn"
   },
+  "CMC": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Đầu tư CMC"
+  },
   "CMG": {
    "listedDate": "2010-01-22",
    "name": "T.đoàn C.nghệ CMC"
+  },
+  "CMS": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP CMVIETNAM"
   },
   "CMV": {
    "listedDate": "2010-06-21",
@@ -1221,6 +1971,10 @@
    "listedDate": "2006-08-07",
    "name": "Vật Tư - Xăng Dầu"
   },
+  "CPC": {
+   "listedDate": "2026-12-28",
+   "name": "Sát trùng Cần Thơ"
+  },
   "CRC": {
    "listedDate": "2018-08-20",
    "name": "Create Capital VN"
@@ -1233,13 +1987,25 @@
    "listedDate": "2025-10-10",
    "name": "CTCP Tập đoàn Bất động sản CRV"
   },
+  "CSC": {
+   "listedDate": "2026-12-28",
+   "name": "COTANA"
+  },
   "CSM": {
    "listedDate": "2009-08-11",
    "name": "Cao su Miền Nam"
   },
+  "CST": {
+   "listedDate": "2026-12-28",
+   "name": "Công ty cổ phần Than Cao Sơn - TKV"
+  },
   "CSV": {
    "listedDate": "2015-03-18",
    "name": "Hóa chất Miền Nam"
+  },
+  "CTB": {
+   "listedDate": "2026-12-28",
+   "name": "Bơm Hải Dương"
   },
   "CTD": {
    "listedDate": "2010-01-20",
@@ -1257,6 +2023,10 @@
    "listedDate": "2010-03-19",
    "name": "Cường Thuận IDICO"
   },
+  "CTP": {
+   "listedDate": "2026-12-28",
+   "name": "Tập Đoàn CTP Group"
+  },
   "CTR": {
    "listedDate": "2022-02-23",
    "name": "Công trình Viettel"
@@ -1265,13 +2035,33 @@
    "listedDate": "2017-06-20",
    "name": "Chứng Khoán VietinBank"
   },
+  "CTT": {
+   "listedDate": "2026-12-28",
+   "name": "C.tạo máy VINACOMIN"
+  },
   "CVT": {
    "listedDate": "2017-10-05",
    "name": "CTCP CMC"
   },
+  "CX8": {
+   "listedDate": "2026-12-28",
+   "name": "X.lắp Contrexim 8"
+  },
+  "D11": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Địa ốc 11"
+  },
   "D2D": {
    "listedDate": "2009-08-14",
    "name": "Đô thị C.nghiệp 2"
+  },
+  "DAD": {
+   "listedDate": "2026-12-28",
+   "name": "ĐTPT Giáo dục ĐN"
+  },
+  "DAE": {
+   "listedDate": "2026-12-28",
+   "name": "Sách Giaó dục ĐN"
   },
   "DAH": {
    "listedDate": "2016-10-10",
@@ -1292,6 +2082,10 @@
   "DBT": {
    "listedDate": "2020-10-28",
    "name": "Dược phẩm Bến Tre"
+  },
+  "DC2": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng (DIC) 2"
   },
   "DC4": {
    "listedDate": "2020-10-20",
@@ -1329,9 +2123,25 @@
    "listedDate": "2012-07-24",
    "name": "CTCP Đầu tư và Thương mại DHM"
   },
+  "DHP": {
+   "listedDate": "2026-12-28",
+   "name": "Điện Cơ Hải Phòng"
+  },
+  "DHT": {
+   "listedDate": "2026-12-28",
+   "name": "Dược phẩm Hà Tây"
+  },
   "DIG": {
    "listedDate": "2009-08-19",
    "name": "TCT ĐTPT Xây dựng"
+  },
+  "DIH": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng Hội An"
+  },
+  "DL1": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Alpha Seven"
   },
   "DLG": {
    "listedDate": "2010-06-22",
@@ -1344,6 +2154,18 @@
   "DMX": {
    "listedDate": "2026-08-06",
    "name": "DMX JSC"
+  },
+  "DNC": {
+   "listedDate": "2026-12-28",
+   "name": "Điện nước lắp máy Hải Phòng"
+  },
+  "DNP": {
+   "listedDate": "2026-12-28",
+   "name": "Công ty DNP Holding"
+  },
+  "DP3": {
+   "listedDate": "2026-12-28",
+   "name": "Dược phẩm TW 3"
   },
   "DPG": {
    "listedDate": "2018-05-22",
@@ -1373,6 +2195,10 @@
    "listedDate": "2012-04-11",
    "name": "Th.Điện - Đ.lực 3"
   },
+  "DS3": {
+   "listedDate": "2026-12-28",
+   "name": "Đường sông số 3"
+  },
   "DSC": {
    "listedDate": "2024-10-24",
    "name": "Chứng khoán DSC"
@@ -1389,9 +2215,25 @@
    "listedDate": "2010-10-26",
    "name": "CVN Đầm Sen"
   },
+  "DST": {
+   "listedDate": "2026-12-28",
+   "name": "ĐT Sao Thăng Long"
+  },
   "DTA": {
    "listedDate": "2010-07-16",
    "name": "CTCP Đệ Tam"
+  },
+  "DTD": {
+   "listedDate": "2026-12-28",
+   "name": "ĐTPT Thành Đạt"
+  },
+  "DTG": {
+   "listedDate": "2026-12-28",
+   "name": "Dược phẩm Tipharco"
+  },
+  "DTK": {
+   "listedDate": "2026-12-28",
+   "name": "TCT Điện lực TKV"
   },
   "DTL": {
    "listedDate": "2010-06-04",
@@ -1400,6 +2242,10 @@
   "DTT": {
    "listedDate": "2006-12-22",
    "name": "Kỹ nghệ Đô Thành"
+  },
+  "DVM": {
+   "listedDate": "2026-12-28",
+   "name": "Dược liệu Việt Nam"
   },
   "DVP": {
    "listedDate": "2009-12-01",
@@ -1413,6 +2259,10 @@
    "listedDate": "2009-12-22",
    "name": "CTCP Bluemarq Group"
   },
+  "DXP": {
+   "listedDate": "2026-12-28",
+   "name": "Cảng Đoạn Xá"
+  },
   "DXS": {
    "listedDate": "2021-09-06",
    "name": "CTCP Dịch vụ Bất động sản Đất Xanh"
@@ -1421,6 +2271,14 @@
    "listedDate": "2008-02-26",
    "name": "VLXD Đà Nẵng"
   },
+  "EBS": {
+   "listedDate": "2026-12-28",
+   "name": "Sách Giáo Dục HN"
+  },
+  "ECI": {
+   "listedDate": "2026-12-28",
+   "name": "Tranh ảnh Giáo dục"
+  },
   "ECO": {
    "listedDate": "2026-10-02",
    "name": "Nhựa sinh thái VN"
@@ -1428,6 +2286,10 @@
   "EIB": {
    "listedDate": "2009-10-27",
    "name": "Eximbank"
+  },
+  "EID": {
+   "listedDate": "2026-12-28",
+   "name": "ĐTPT giáo dục HN"
   },
   "ELC": {
    "listedDate": "2010-10-13",
@@ -1445,6 +2307,10 @@
    "listedDate": "2017-06-08",
    "name": "Tập đoàn Everland"
   },
+  "EVS": {
+   "listedDate": "2026-12-28",
+   "name": "Chứng Khoán EVS – Chi Nhánh Nguyễn Trãi"
+  },
   "FCM": {
    "listedDate": "2013-05-15",
    "name": "Bê tông Phan Vũ Hà Nam"
@@ -1456,6 +2322,10 @@
   "FDC": {
    "listedDate": "2010-01-18",
    "name": "P.triển Đ.tư HCM"
+  },
+  "FID": {
+   "listedDate": "2026-12-28",
+   "name": "ĐTPT D.nghiệp VN"
   },
   "FIR": {
    "listedDate": "2018-10-18",
@@ -1493,6 +2363,10 @@
    "listedDate": "2009-11-17",
    "name": "Gỗ Đức Thành"
   },
+  "GDW": {
+   "listedDate": "2026-12-28",
+   "name": "Cấp nc Gia Định"
+  },
   "GEE": {
    "listedDate": "2024-08-14",
    "name": "Gelex Electric"
@@ -1513,9 +2387,25 @@
    "listedDate": "2026-01-30",
    "name": "Th.điện Gia Lai"
   },
+  "GIC": {
+   "listedDate": "2026-12-28",
+   "name": "VSC GREEN LOGISTICS"
+  },
   "GIL": {
    "listedDate": "2002-01-02",
    "name": "XNK Bình Thạnh"
+  },
+  "GKM": {
+   "listedDate": "2026-12-28",
+   "name": "GKM Holdings"
+  },
+  "GLT": {
+   "listedDate": "2026-12-28",
+   "name": "KT điện Toàn cầu"
+  },
+  "GMA": {
+   "listedDate": "2026-12-28",
+   "name": "G-AUTOMOBILE Việt Nam"
   },
   "GMD": {
    "listedDate": "2002-04-22",
@@ -1524,6 +2414,10 @@
   "GMH": {
    "listedDate": "2022-01-12",
    "name": "CTCP Minh Hưng Quảng Trị"
+  },
+  "GMX": {
+   "listedDate": "2026-12-28",
+   "name": "Gạch XD Mỹ Xuân"
   },
   "GSP": {
    "listedDate": "2012-03-09",
@@ -1536,6 +2430,10 @@
   "GVR": {
    "listedDate": "2020-03-17",
    "name": "Cao su Việt Nam"
+  },
+  "HAD": {
+   "listedDate": "2026-12-28",
+   "name": "Bia HN Hải Dương"
   },
   "HAG": {
    "listedDate": "2008-12-22",
@@ -1557,9 +2455,21 @@
    "listedDate": "2002-12-19",
    "name": "CTCP Hacisco"
   },
+  "HAT": {
+   "listedDate": "2026-12-28",
+   "name": "Thương mại Bia HN"
+  },
   "HAX": {
    "listedDate": "2006-12-26",
    "name": "DV Ô tô Hàng Xanh"
+  },
+  "HBS": {
+   "listedDate": "2026-12-28",
+   "name": "CK Hòa Bình"
+  },
+  "HCC": {
+   "listedDate": "2026-12-28",
+   "name": "Bê tông Hòa Cẩm"
   },
   "HCD": {
    "listedDate": "2016-07-04",
@@ -1568,6 +2478,14 @@
   "HCM": {
    "listedDate": "2009-05-19",
    "name": "Chứng khoán HSC"
+  },
+  "HCT": {
+   "listedDate": "2026-12-28",
+   "name": "Thương mai - Dịch vụ - Vận tải xi măng Hải Phòng"
+  },
+  "HDA": {
+   "listedDate": "2026-12-28",
+   "name": "Hãng sơn Đông Á"
   },
   "HDB": {
    "listedDate": "2018-01-05",
@@ -1580,6 +2498,18 @@
   "HDG": {
    "listedDate": "2010-02-02",
    "name": "Tập đoàn Hà Đô"
+  },
+  "HEV": {
+   "listedDate": "2026-12-28",
+   "name": "Sách ĐH - Dạy nghề"
+  },
+  "HGM": {
+   "listedDate": "2026-12-28",
+   "name": "K.sản Hà Giang"
+  },
+  "HHC": {
+   "listedDate": "2026-12-28",
+   "name": "Bánh kẹo Hải Hà"
   },
   "HHP": {
    "listedDate": "2021-03-03",
@@ -1605,13 +2535,41 @@
    "listedDate": "2026-11-16",
    "name": "Helio Energy"
   },
+  "HJS": {
+   "listedDate": "2026-12-28",
+   "name": "Thủy điện Nậm Mu"
+  },
+  "HKT": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP QP Holdings"
+  },
+  "HLC": {
+   "listedDate": "2026-12-28",
+   "name": "Than Hà Lầm"
+  },
+  "HLD": {
+   "listedDate": "2026-12-28",
+   "name": "BĐS HUDLAND"
+  },
   "HMC": {
    "listedDate": "2006-12-21",
    "name": "Kim khí HCM"
   },
+  "HMH": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Hải Minh"
+  },
+  "HMR": {
+   "listedDate": "2026-12-28",
+   "name": "Công ty đá Hoàng Mai"
+  },
   "HNA": {
    "listedDate": "2024-01-12",
    "name": "Th.điện Hủa Na"
+  },
+  "HOM": {
+   "listedDate": "2026-12-28",
+   "name": "Xi măng Hoàng Mai"
   },
   "HPA": {
    "listedDate": "2026-02-06",
@@ -1645,6 +2603,10 @@
    "listedDate": "2007-11-13",
    "name": "Xi măng VICEM Hà Tiên"
   },
+  "HTC": {
+   "listedDate": "2026-12-28",
+   "name": "Thương mại Hóc Môn"
+  },
   "HTG": {
    "listedDate": "2023-11-09",
    "name": "Dệt May Hòa Thọ"
@@ -1673,6 +2635,10 @@
    "listedDate": "2019-02-26",
    "name": "X.lắp Thừa Thiên Huế"
   },
+  "HUT": {
+   "listedDate": "2026-12-28",
+   "name": "TASCO-CTCP"
+  },
   "HVH": {
    "listedDate": "2018-11-30",
    "name": "Đ.tư và C.nghệ HVC"
@@ -1681,13 +2647,33 @@
    "listedDate": "2019-05-07",
    "name": "Vietnam Airlines"
   },
+  "HVT": {
+   "listedDate": "2026-12-28",
+   "name": "Hóa chất Việt Trì"
+  },
+  "ICG": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng sông Hồng"
+  },
   "ICT": {
    "listedDate": "2020-01-15",
    "name": "Tin học Bưu điện"
   },
+  "IDC": {
+   "listedDate": "2026-12-28",
+   "name": "TCT IDICO"
+  },
   "IDI": {
    "listedDate": "2011-06-30",
    "name": "ĐTPT Đa Q.gia IDI"
+  },
+  "IDJ": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư IDJ Việt Nam"
+  },
+  "IDV": {
+   "listedDate": "2026-12-28",
+   "name": "Hạ tầng Vĩnh Phúc"
   },
   "IJC": {
    "listedDate": "2010-04-19",
@@ -1701,6 +2687,18 @@
    "listedDate": "2006-12-04",
    "name": "Dược Imexpharm"
   },
+  "INC": {
+   "listedDate": "2026-12-28",
+   "name": "Tư vấn Đ.tư IDICO"
+  },
+  "INN": {
+   "listedDate": "2026-12-28",
+   "name": "Bao bì In N.nghiệp"
+  },
+  "IPA": {
+   "listedDate": "2026-12-28",
+   "name": "Tập đoàn I.P.A"
+  },
   "ITC": {
    "listedDate": "2009-10-19",
    "name": "Đ.tư K.doanh nhà"
@@ -1708,6 +2706,14 @@
   "ITD": {
    "listedDate": "2011-12-20",
    "name": "CTCP Công nghệ ITD"
+  },
+  "ITQ": {
+   "listedDate": "2026-12-28",
+   "name": "TĐ Thiên Quang"
+  },
+  "IVS": {
+   "listedDate": "2026-12-28",
+   "name": "Chứng Khoán Guotai Haitong – Chi Nhánh Hồ Chí Minh"
   },
   "JVC": {
    "listedDate": "2011-06-21",
@@ -1725,6 +2731,10 @@
    "listedDate": "2010-02-01",
    "name": "Nhà Khang Điền"
   },
+  "KDM": {
+   "listedDate": "2026-12-28",
+   "name": "Tập đoàn GCL"
+  },
   "KHG": {
    "listedDate": "2021-09-06",
    "name": "Tập đoàn Khải Hoàn Land"
@@ -1732,6 +2742,14 @@
   "KHP": {
    "listedDate": "2006-12-27",
    "name": "Điện lực Khánh Hòa"
+  },
+  "KHS": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Kiên Hùng"
+  },
+  "KKC": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Kim khí KKC"
   },
   "KLB": {
    "listedDate": "2026-01-15",
@@ -1741,6 +2759,10 @@
    "listedDate": "2008-06-30",
    "name": "CTCP Mirae"
   },
+  "KMT": {
+   "listedDate": "2026-12-28",
+   "name": "Kim khí Miền Trung"
+  },
   "KOS": {
    "listedDate": "2019-07-22",
    "name": "CTCP Kosy"
@@ -1749,17 +2771,61 @@
    "listedDate": "2010-01-20",
    "name": "K.sản Bình Dương"
   },
+  "KSD": {
+   "listedDate": "2026-12-28",
+   "name": "Xuất khẩu Hamico"
+  },
+  "KSF": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Tập đoàn Sunshine"
+  },
+  "KST": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP KASATI"
+  },
+  "KSV": {
+   "listedDate": "2026-12-28",
+   "name": "Khoáng sản TKV"
+  },
+  "KTS": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Đường Kon Tum"
+  },
   "L10": {
    "listedDate": "2007-12-25",
    "name": "CTCP LILAMA 10"
+  },
+  "L14": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Licogi 14"
+  },
+  "L18": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng số 18"
+  },
+  "L40": {
+   "listedDate": "2026-12-28",
+   "name": "ICCO40"
   },
   "LAF": {
    "listedDate": "2021-09-06",
    "name": "C.biến XK Long An"
   },
+  "LAS": {
+   "listedDate": "2026-12-28",
+   "name": "Supe Phốt phát LT"
+  },
+  "LBE": {
+   "listedDate": "2026-12-28",
+   "name": "Thương mại và Dịch vụ LVA"
+  },
   "LBM": {
    "listedDate": "2006-12-20",
    "name": "VLXD Lâm Đồng"
+  },
+  "LCD": {
+   "listedDate": "2026-12-28",
+   "name": "Thí nghiệm cơ điện"
   },
   "LCG": {
    "listedDate": "2008-11-18",
@@ -1769,6 +2835,10 @@
    "listedDate": "2015-08-12",
    "name": "CTCP Đầu tư LDG"
   },
+  "LDP": {
+   "listedDate": "2026-12-28",
+   "name": "Dược Lâm Đồng"
+  },
   "LGC": {
    "listedDate": "2006-12-27",
    "name": "Cầu đường CII"
@@ -1777,9 +2847,17 @@
    "listedDate": "2009-10-08",
    "name": "Đô thị Long Giang"
   },
+  "LHC": {
+   "listedDate": "2026-12-28",
+   "name": "Th.lợi Lâm Đồng"
+  },
   "LHG": {
    "listedDate": "2010-03-23",
    "name": "CTCP Long Hậu"
+  },
+  "LIG": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Licogi 13"
   },
   "LIX": {
    "listedDate": "2009-12-10",
@@ -1801,9 +2879,33 @@
    "listedDate": "2008-01-09",
    "name": "Mía đường Lam Sơn"
   },
+  "MAC": {
+   "listedDate": "2026-12-28",
+   "name": "Macstar Group"
+  },
+  "MAS": {
+   "listedDate": "2026-12-28",
+   "name": "DV sân bay Đà Nẵng"
+  },
   "MBB": {
    "listedDate": "2011-11-01",
    "name": "Ngân hàng Quân đội"
+  },
+  "MBG": {
+   "listedDate": "2026-12-28",
+   "name": "ĐTPT XD T.mại VN"
+  },
+  "MBS": {
+   "listedDate": "2026-12-28",
+   "name": "Chứng khoán MB"
+  },
+  "MCC": {
+   "listedDate": "2026-12-28",
+   "name": "Gạch ngói cao cấp"
+  },
+  "MCF": {
+   "listedDate": "2026-12-28",
+   "name": "Th.phẩm Mecofood"
   },
   "MCH": {
    "listedDate": "2025-12-25",
@@ -1813,21 +2915,45 @@
    "listedDate": "2024-06-25",
    "name": "Giống Bò sữa Mộc Châu"
   },
+  "MCO": {
+   "listedDate": "2026-12-28",
+   "name": "BDC Việt Nam"
+  },
   "MCP": {
    "listedDate": "2006-12-28",
    "name": "Bao bì Mỹ Châu"
+  },
+  "MDC": {
+   "listedDate": "2026-12-28",
+   "name": "Than Mông Dương"
   },
   "MDG": {
    "listedDate": "2011-01-12",
    "name": "CTCP Miền Đông"
   },
+  "MED": {
+   "listedDate": "2026-12-28",
+   "name": "Dược TW MEDIPLANTEX"
+  },
+  "MEL": {
+   "listedDate": "2026-12-28",
+   "name": "Thép Mê Lin"
+  },
   "MHC": {
    "listedDate": "2005-03-21",
    "name": "CTCP MHC"
   },
+  "MIC": {
+   "listedDate": "2026-12-28",
+   "name": "Kỹ nghệ Quảng Nam"
+  },
   "MIG": {
    "listedDate": "2021-01-21",
    "name": "Bảo Hiểm Quân Đội"
+  },
+  "MKV": {
+   "listedDate": "2026-12-28",
+   "name": "Dược thú y Cai Lậy"
   },
   "MSB": {
    "listedDate": "2020-12-23",
@@ -1840,6 +2966,14 @@
   "MSN": {
    "listedDate": "2009-11-05",
    "name": "MASAN Group"
+  },
+  "MST": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư MST"
+  },
+  "MVB": {
+   "listedDate": "2026-12-28",
+   "name": "Mỏ Việt Bắc TKV"
   },
   "MWG": {
    "listedDate": "2014-07-14",
@@ -1857,6 +2991,14 @@
    "listedDate": "2015-10-07",
    "name": "CTCP Nafoods Group"
   },
+  "NAG": {
+   "listedDate": "2026-12-28",
+   "name": "Nagakawa Group"
+  },
+  "NAP": {
+   "listedDate": "2026-12-28",
+   "name": "Cảng Nghệ Tĩnh"
+  },
   "NAV": {
    "listedDate": "2006-12-22",
    "name": "CTCP Nam Việt"
@@ -1865,13 +3007,45 @@
    "listedDate": "2009-02-18",
    "name": "Đầu tư Năm Bảy Bảy"
   },
+  "NBC": {
+   "listedDate": "2026-12-28",
+   "name": "Than Núi Béo"
+  },
+  "NBP": {
+   "listedDate": "2026-12-28",
+   "name": "Nh.điện Ninh Bình"
+  },
+  "NBW": {
+   "listedDate": "2026-12-28",
+   "name": "Cấp nc Nhà Bè"
+  },
   "NCT": {
    "listedDate": "2015-01-08",
    "name": "Hàng hóa Nội Bài"
   },
+  "NDN": {
+   "listedDate": "2026-12-28",
+   "name": "ĐTPT Nhà Đà Nẵng"
+  },
+  "NDX": {
+   "listedDate": "2026-12-28",
+   "name": "X.lắp Nhà Đà Nẵng"
+  },
+  "NET": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Bột giặt Net"
+  },
+  "NFC": {
+   "listedDate": "2026-12-28",
+   "name": "Phân lân Ninh Bình"
+  },
   "NHA": {
    "listedDate": "2021-01-21",
    "name": "Đô thị Nam Hà Nội"
+  },
+  "NHC": {
+   "listedDate": "2026-12-28",
+   "name": "Gạch ngói Nhị Hiệp"
   },
   "NHH": {
    "listedDate": "2019-12-12",
@@ -1897,9 +3071,21 @@
    "listedDate": "2022-11-28",
    "name": "CTCP Tập đoàn 911"
   },
+  "NRC": {
+   "listedDate": "2026-12-28",
+   "name": "Tập Đoàn Bất Động Sản Quốc Gia"
+  },
   "NSC": {
    "listedDate": "2021-09-06",
    "name": "Giống cây trồng TW"
+  },
+  "NSH": {
+   "listedDate": "2026-12-28",
+   "name": "Nhôm Sông Hồng"
+  },
+  "NST": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Ngân Sơn"
   },
   "NT2": {
    "listedDate": "2015-06-12",
@@ -1909,9 +3095,21 @@
    "listedDate": "2025-10-28",
    "name": "KCN Nam Tân Uyên"
   },
+  "NTH": {
+   "listedDate": "2026-12-28",
+   "name": "Thủy điện Nước trong"
+  },
   "NTL": {
    "listedDate": "2007-12-21",
    "name": "PT đô thị Từ Liêm"
+  },
+  "NTP": {
+   "listedDate": "2026-12-28",
+   "name": "Nhựa Tiền Phong"
+  },
+  "NVB": {
+   "listedDate": "2026-12-28",
+   "name": "Ngân hàng Quốc Dân"
   },
   "NVL": {
    "listedDate": "2016-12-28",
@@ -1925,9 +3123,17 @@
    "listedDate": "2021-01-28",
    "name": "Ngân hàng Phương Đông"
   },
+  "OCH": {
+   "listedDate": "2026-12-28",
+   "name": "Khách sạn và dịch vụ OCH"
+  },
   "OGC": {
    "listedDate": "2010-05-04",
    "name": "Tập đoàn Đại Dương"
+  },
+  "ONE": {
+   "listedDate": "2026-12-28",
+   "name": "Công nghệ ONE"
   },
   "OPC": {
    "listedDate": "2008-10-30",
@@ -1945,9 +3151,29 @@
    "listedDate": "2021-09-07",
    "name": "CTCP Tập đoàn PAN"
   },
+  "PBP": {
+   "listedDate": "2026-12-28",
+   "name": "Bao bì Dầu khí VN"
+  },
   "PC1": {
    "listedDate": "2016-11-16",
    "name": "Tập đoàn PC1"
+  },
+  "PCE": {
+   "listedDate": "2026-12-28",
+   "name": "H.chất DK M.Trung"
+  },
+  "PCH": {
+   "listedDate": "2026-12-28",
+   "name": "Picomat Holding"
+  },
+  "PCT": {
+   "listedDate": "2026-12-28",
+   "name": "VTB GLOBAL"
+  },
+  "PDB": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư Din Capital"
   },
   "PDN": {
    "listedDate": "2011-10-26",
@@ -1960,6 +3186,10 @@
   "PDV": {
    "listedDate": "2025-11-19",
    "name": "CTCP Phương Đông Việt"
+  },
+  "PEN": {
+   "listedDate": "2026-12-28",
+   "name": "X.lắp 3 Petrolimex"
   },
   "PET": {
    "listedDate": "2007-09-12",
@@ -1977,6 +3207,18 @@
    "listedDate": "2011-07-29",
    "name": "Bảo hiểm Petro"
   },
+  "PGN": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Phụ Gia Nhựa"
+  },
+  "PGS": {
+   "listedDate": "2026-12-28",
+   "name": "Kinh doanh khí Miền Nam"
+  },
+  "PGT": {
+   "listedDate": "2026-12-28",
+   "name": "PGT Holdings"
+  },
   "PGV": {
    "listedDate": "2022-02-10",
    "name": "Phát điện 3"
@@ -1985,17 +3227,37 @@
    "listedDate": "2018-10-03",
    "name": "Phục Hưng Holdings"
   },
+  "PHN": {
+   "listedDate": "2026-12-28",
+   "name": "Pin Hà Nội"
+  },
   "PHR": {
    "listedDate": "2009-08-18",
    "name": "Cao su Phước Hòa"
+  },
+  "PIA": {
+   "listedDate": "2026-12-28",
+   "name": "V.thông Petrolimex"
+  },
+  "PIC": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư Điện lực 3"
   },
   "PIT": {
    "listedDate": "2008-01-24",
    "name": "XNK Petrolimex"
   },
+  "PJC": {
+   "listedDate": "2026-12-28",
+   "name": "V.tải Petro HN"
+  },
   "PJT": {
    "listedDate": "2006-12-28",
    "name": "V.tải Đg Thủy Petro"
+  },
+  "PLC": {
+   "listedDate": "2026-12-28",
+   "name": "Hóa dầu Petrolimex"
   },
   "PLP": {
    "listedDate": "2017-08-21",
@@ -2005,9 +3267,25 @@
    "listedDate": "2017-04-21",
    "name": "Xăng dầu Việt Nam"
   },
+  "PMB": {
+   "listedDate": "2026-12-28",
+   "name": "H.chất DK M.Bắc"
+  },
+  "PMC": {
+   "listedDate": "2026-12-28",
+   "name": "Dược Pharmedic"
+  },
   "PMG": {
    "listedDate": "2018-01-25",
    "name": "Petro Miền Trung"
+  },
+  "PMP": {
+   "listedDate": "2026-12-28",
+   "name": "Bao bì Đạm Phú Mỹ"
+  },
+  "PMS": {
+   "listedDate": "2026-12-28",
+   "name": "Cơ khí Xăng dầu"
   },
   "PNC": {
    "listedDate": "2005-07-11",
@@ -2017,6 +3295,10 @@
    "listedDate": "2009-03-23",
    "name": "Vàng Phú Nhuận"
   },
+  "POT": {
+   "listedDate": "2026-12-28",
+   "name": "Thiết bị Bưu Điện"
+  },
   "POW": {
    "listedDate": "2019-01-14",
    "name": "PVPOWER"
@@ -2024,6 +3306,54 @@
   "PPC": {
    "listedDate": "2007-01-26",
    "name": "Nh.điện Phả Lại"
+  },
+  "PPE": {
+   "listedDate": "2026-12-28",
+   "name": "PP Enterprise"
+  },
+  "PPP": {
+   "listedDate": "2026-12-28",
+   "name": "Dược Phong Phú"
+  },
+  "PPS": {
+   "listedDate": "2026-12-28",
+   "name": "KT Đ.lực DK VN"
+  },
+  "PPT": {
+   "listedDate": "2026-12-28",
+   "name": "Petro Times"
+  },
+  "PPY": {
+   "listedDate": "2026-12-28",
+   "name": "Dầu khí Phú Yên"
+  },
+  "PRC": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Portserco"
+  },
+  "PRE": {
+   "listedDate": "2026-12-28",
+   "name": "TÁI BẢO HIỂM PVI"
+  },
+  "PSC": {
+   "listedDate": "2026-12-28",
+   "name": "V.tải Petro SG"
+  },
+  "PSD": {
+   "listedDate": "2026-12-28",
+   "name": "P.phối T.hợp D.khí"
+  },
+  "PSE": {
+   "listedDate": "2026-12-28",
+   "name": "H.chất DK Đ.N.Bộ"
+  },
+  "PSI": {
+   "listedDate": "2026-12-28",
+   "name": "CK Dầu khí"
+  },
+  "PSW": {
+   "listedDate": "2026-12-28",
+   "name": "Phân bón H.chất D.khí Tây Nam Bộ"
   },
   "PTB": {
    "listedDate": "2011-07-22",
@@ -2033,17 +3363,57 @@
    "listedDate": "2008-12-15",
    "name": "Công ty Cổ phần ICAPITAL"
   },
+  "PTD": {
+   "listedDate": "2026-12-28",
+   "name": "T.mại Phúc Thịnh"
+  },
+  "PTI": {
+   "listedDate": "2026-12-28",
+   "name": "Bảo hiểm bưu điện"
+  },
   "PTL": {
    "listedDate": "2010-09-22",
    "name": "CTCP Victory Group"
+  },
+  "PTS": {
+   "listedDate": "2026-12-28",
+   "name": "V.tải Petro H.Phòng"
+  },
+  "PTX": {
+   "listedDate": "2026-12-28",
+   "name": "V.tải Petro N.Tĩnh"
+  },
+  "PV2": {
+   "listedDate": "2026-12-28",
+   "name": "Genea Capital"
+  },
+  "PVB": {
+   "listedDate": "2026-12-28",
+   "name": "Bọc Ống D.khí VN"
+  },
+  "PVC": {
+   "listedDate": "2026-12-28",
+   "name": "Hóa chất & DV dầu khí"
   },
   "PVD": {
    "listedDate": "2006-12-05",
    "name": "DV khoan D.khí"
   },
+  "PVG": {
+   "listedDate": "2026-12-28",
+   "name": "Kinh doanh LPG"
+  },
+  "PVI": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP PVI"
+  },
   "PVP": {
    "listedDate": "2023-01-17",
    "name": "V.tải D.khí TBD"
+  },
+  "PVS": {
+   "listedDate": "2026-12-28",
+   "name": "Dịch Vụ Kỹ Thuật Dầu Khí Việt Nam"
   },
   "PVT": {
    "listedDate": "2007-12-10",
@@ -2053,13 +3423,29 @@
    "listedDate": "2010-08-09",
    "name": "Quốc Cường Gia Lai"
   },
+  "QHD": {
+   "listedDate": "2026-12-28",
+   "name": "Que hàn Việt Đức"
+  },
   "QNP": {
    "listedDate": "2024-01-18",
    "name": "Cảng Quy Nhơn"
   },
+  "QST": {
+   "listedDate": "2026-12-28",
+   "name": "Sách Quảng Ninh"
+  },
+  "QTC": {
+   "listedDate": "2026-12-28",
+   "name": "C.trình GTVT Q.Nam"
+  },
   "RAL": {
    "listedDate": "2006-12-06",
    "name": "Phích Rạng Đông"
+  },
+  "RCL": {
+   "listedDate": "2026-12-28",
+   "name": "Địa ốc Chợ Lớn"
   },
   "REE": {
    "listedDate": "2000-07-28",
@@ -2073,9 +3459,21 @@
    "listedDate": "2016-05-27",
    "name": "Thủy điện Sê San 4A"
   },
+  "S55": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Sông Đà 505"
+  },
+  "S99": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP SCI"
+  },
   "SAB": {
    "listedDate": "2016-12-06",
    "name": "SABECO"
+  },
+  "SAF": {
+   "listedDate": "2026-12-28",
+   "name": "Th.phẩm SAFOCO"
   },
   "SAM": {
    "listedDate": "2000-07-28",
@@ -2105,6 +3503,14 @@
    "listedDate": "2007-10-18",
    "name": "CTCP Xây dựng số 5"
   },
+  "SCG": {
+   "listedDate": "2026-12-28",
+   "name": "SCG CONSTRUCTION GROUP., JSC"
+  },
+  "SCI": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP SCI E&C"
+  },
   "SCR": {
    "listedDate": "2016-11-18",
    "name": "Địa ốc Sacomreal"
@@ -2112,6 +3518,38 @@
   "SCS": {
    "listedDate": "2018-08-03",
    "name": "DV Hàng hóa SG"
+  },
+  "SD5": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Sông Đà 5"
+  },
+  "SD9": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Sông Đà 9"
+  },
+  "SDC": {
+   "listedDate": "2026-12-28",
+   "name": "Tư vấn sông Đà"
+  },
+  "SDG": {
+   "listedDate": "2026-12-28",
+   "name": "SADICO Cần Thơ"
+  },
+  "SDN": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Sơn Đồng Nai"
+  },
+  "SDU": {
+   "listedDate": "2026-12-28",
+   "name": "Đô thị Sông Đà"
+  },
+  "SEB": {
+   "listedDate": "2026-12-28",
+   "name": "Đ.tư điện M.Trung"
+  },
+  "SED": {
+   "listedDate": "2026-12-28",
+   "name": "Giáo dục Phg Nam"
   },
   "SFC": {
    "listedDate": "2004-09-21",
@@ -2124,6 +3562,22 @@
   "SFI": {
    "listedDate": "2006-12-29",
    "name": "Đại lý V.tải SAFI"
+  },
+  "SFN": {
+   "listedDate": "2026-12-28",
+   "name": "Dệt lưới Sài Gòn"
+  },
+  "SGC": {
+   "listedDate": "2026-12-28",
+   "name": "XNK Sa Giang"
+  },
+  "SGD": {
+   "listedDate": "2026-12-28",
+   "name": "Sách Giáo dục HCM"
+  },
+  "SGH": {
+   "listedDate": "2026-12-28",
+   "name": "Khách sạn Sài Gòn"
   },
   "SGN": {
    "listedDate": "2018-08-01",
@@ -2145,21 +3599,41 @@
    "listedDate": "2021-10-11",
    "name": "Ngân hàng SG HN"
   },
+  "SHE": {
+   "listedDate": "2026-12-28",
+   "name": "P.triển n.lượng Sơn Hà"
+  },
   "SHI": {
    "listedDate": "2009-12-30",
    "name": "Quốc tế Sơn Hà"
+  },
+  "SHN": {
+   "listedDate": "2026-12-28",
+   "name": "ĐT Tổng hợp Hà Nội"
   },
   "SHP": {
    "listedDate": "2014-07-21",
    "name": "Th.điện Miền Nam"
   },
+  "SHS": {
+   "listedDate": "2026-12-28",
+   "name": "Chứng khoán SG HN"
+  },
   "SIP": {
    "listedDate": "2023-08-08",
    "name": "Đầu tư Sài Gòn VRG"
   },
+  "SJ1": {
+   "listedDate": "2026-12-28",
+   "name": "N.nghiệp Hùng Hậu"
+  },
   "SJD": {
    "listedDate": "2006-12-25",
    "name": "Th.Điện Cần Đơn"
+  },
+  "SJE": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Sông Đà 11"
   },
   "SJS": {
    "listedDate": "2006-07-06",
@@ -2168,6 +3642,10 @@
   "SKG": {
    "listedDate": "2014-07-08",
    "name": "Superdong Kiên Giang"
+  },
+  "SLS": {
+   "listedDate": "2026-12-28",
+   "name": "Mía đường Sơn La"
   },
   "SMA": {
    "listedDate": "2010-10-19",
@@ -2181,9 +3659,25 @@
    "listedDate": "2006-10-30",
    "name": "Đ.tư T.mại SMC"
   },
+  "SMN": {
+   "listedDate": "2026-12-28",
+   "name": "Sách T.bị M.Nam"
+  },
+  "SMT": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Sametel"
+  },
+  "SPC": {
+   "listedDate": "2026-12-28",
+   "name": "Bảo vệ thực vật SG"
+  },
   "SPM": {
    "listedDate": "2010-05-21",
    "name": "CTCP S.P.M"
+  },
+  "SRA": {
+   "listedDate": "2026-12-28",
+   "name": "Sara Việt Nam"
   },
   "SRC": {
    "listedDate": "2009-10-07",
@@ -2205,6 +3699,10 @@
    "listedDate": "2007-10-29",
    "name": "Chứng khoán SSI"
   },
+  "SSM": {
+   "listedDate": "2026-12-28",
+   "name": "C.tạo kết cấu thép"
+  },
   "ST8": {
    "listedDate": "2007-12-18",
    "name": "CTCP Tập Đoàn ST8"
@@ -2212,6 +3710,10 @@
   "STB": {
    "listedDate": "2006-07-12",
    "name": "Ngân hàng Sài Gòn Tài Lộc"
+  },
+  "STC": {
+   "listedDate": "2026-12-28",
+   "name": "Sách T.bị HCM"
   },
   "STG": {
    "listedDate": "2010-03-02",
@@ -2221,6 +3723,10 @@
    "listedDate": "2015-09-30",
    "name": "CTCP Sợi thế kỷ"
   },
+  "STP": {
+   "listedDate": "2026-12-28",
+   "name": "CN T.mại Sông Đà"
+  },
   "SVC": {
    "listedDate": "2009-06-01",
    "name": "DV tổng hợp SG"
@@ -2229,9 +3735,17 @@
    "listedDate": "2021-02-02",
    "name": "Đầu tư và Thương mại Vũ Đăng"
   },
+  "SVN": {
+   "listedDate": "2026-12-28",
+   "name": "Tập đoàn Vexilla VN"
+  },
   "SVT": {
    "listedDate": "2011-10-05",
    "name": "SG Viễn Đông"
+  },
+  "SZB": {
+   "listedDate": "2026-12-28",
+   "name": "Sonadezi Long Bình"
   },
   "SZC": {
    "listedDate": "2019-01-15",
@@ -2240,6 +3754,10 @@
   "SZL": {
    "listedDate": "2008-09-09",
    "name": "Sonadezi Long Thành"
+  },
+  "TA9": {
+   "listedDate": "2026-12-28",
+   "name": "X.lắp Thành An 96"
   },
   "TAL": {
    "listedDate": "2025-08-01",
@@ -2285,6 +3803,10 @@
    "listedDate": "2025-10-21",
    "name": "Chứng khoán Kỹ Thương"
   },
+  "TD6": {
+   "listedDate": "2026-12-28",
+   "name": "Than Đèo Nai-Cọc Sáu- TKV"
+  },
   "TDC": {
    "listedDate": "2010-05-04",
    "name": "KD P.triển Bình Dg"
@@ -2305,6 +3827,10 @@
    "listedDate": "2020-10-12",
    "name": "CTCP Thuận Đức"
   },
+  "TDT": {
+   "listedDate": "2026-12-28",
+   "name": "Đ.tư P.triển TDT"
+  },
   "TDW": {
    "listedDate": "2010-11-11",
    "name": "Cấp nc Thủ Đức"
@@ -2313,9 +3839,37 @@
    "listedDate": "2018-03-09",
    "name": "CTCP Trường Thành Energy Group"
   },
+  "TET": {
+   "listedDate": "2026-12-28",
+   "name": "Bất Động Sản Pristie"
+  },
+  "TFC": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Trang"
+  },
+  "THB": {
+   "listedDate": "2026-12-28",
+   "name": "Bia Thanh Hóa"
+  },
+  "THD": {
+   "listedDate": "2026-12-28",
+   "name": "THAIHOLDINGS"
+  },
   "THG": {
    "listedDate": "2011-07-28",
    "name": "ĐT XD Tiền Giang"
+  },
+  "THS": {
+   "listedDate": "2026-12-28",
+   "name": "Thanh Hoa Sông Đà"
+  },
+  "THT": {
+   "listedDate": "2026-12-28",
+   "name": "Than Hà Tu"
+  },
+  "TIG": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư Thăng Long"
   },
   "TIP": {
    "listedDate": "2016-06-06",
@@ -2324,6 +3878,14 @@
   "TIX": {
    "listedDate": "2009-11-25",
    "name": "Đầu tư Tân Bình"
+  },
+  "TJC": {
+   "listedDate": "2026-12-28",
+   "name": "DV V.tải & T.mại"
+  },
+  "TKU": {
+   "listedDate": "2026-12-28",
+   "name": "C.Nghiệp Tung Kuang"
   },
   "TLD": {
    "listedDate": "2017-12-07",
@@ -2337,6 +3899,14 @@
    "listedDate": "2010-03-16",
    "name": "Thép Tiến Lên"
   },
+  "TMB": {
+   "listedDate": "2026-12-28",
+   "name": "Than miền Bắc"
+  },
+  "TMC": {
+   "listedDate": "2026-12-28",
+   "name": "T.mại XNK Thủ Đức"
+  },
   "TMP": {
    "listedDate": "2009-06-18",
    "name": "Th.điện Thác Mơ"
@@ -2349,6 +3919,10 @@
    "listedDate": "2010-01-22",
    "name": "CTCP Ô tô TMT"
   },
+  "TMX": {
+   "listedDate": "2026-12-28",
+   "name": "Vicem T.mại X.măng"
+  },
   "TN1": {
    "listedDate": "2019-05-30",
    "name": "ROX Key"
@@ -2356,6 +3930,10 @@
   "TNC": {
    "listedDate": "2007-08-22",
    "name": "Cao su Thống Nhất"
+  },
+  "TNG": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư và Thương mại TNG"
   },
   "TNH": {
    "listedDate": "2021-01-06",
@@ -2369,6 +3947,10 @@
    "listedDate": "2010-05-21",
    "name": "Công ty cổ phần tập đoàn TNT"
   },
+  "TOT": {
+   "listedDate": "2026-12-28",
+   "name": "TMS Logistics"
+  },
   "TPB": {
    "listedDate": "2018-04-19",
    "name": "Ng.hàng Tiên Phong"
@@ -2376,6 +3958,10 @@
   "TPC": {
    "listedDate": "2007-11-28",
    "name": "Nhựa Tân Đại Hưng"
+  },
+  "TPP": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Tân Phú Việt Nam"
   },
   "TRA": {
    "listedDate": "2008-11-26",
@@ -2389,6 +3975,10 @@
    "listedDate": "2026-01-07",
    "name": "Đầu tư và Xây lắp Trường Sơn"
   },
+  "TSB": {
+   "listedDate": "2026-12-28",
+   "name": "Ắc quy Tia sáng"
+  },
   "TSC": {
    "listedDate": "2007-10-04",
    "name": "N.nghiệp Cần Thơ"
@@ -2396,6 +3986,10 @@
   "TTA": {
    "listedDate": "2020-09-18",
    "name": "Đầu tư Xây dựng và Phát triển Trường Thành"
+  },
+  "TTC": {
+   "listedDate": "2026-12-28",
+   "name": "Gạch Thanh Thanh"
   },
   "TTE": {
    "listedDate": "2018-12-10",
@@ -2405,13 +3999,41 @@
    "listedDate": "2008-02-18",
    "name": "Gỗ Trường Thành"
   },
+  "TTH": {
+   "listedDate": "2026-12-28",
+   "name": "DV Tiến Thành"
+  },
+  "TTL": {
+   "listedDate": "2026-12-28",
+   "name": "TCT Thăng Long"
+  },
+  "TTT": {
+   "listedDate": "2026-12-28",
+   "name": "T.mại Tây Ninh"
+  },
   "TV2": {
    "listedDate": "2019-06-06",
    "name": "Tư vấn XD điện 2"
   },
+  "TV3": {
+   "listedDate": "2026-12-28",
+   "name": "Tư vấn XD điện 3"
+  },
+  "TV4": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng điện 4"
+  },
   "TVB": {
    "listedDate": "2021-09-06",
    "name": "Chứng Khoán T-Cap"
+  },
+  "TVC": {
+   "listedDate": "2026-12-28",
+   "name": "Tập Đoàn Quản Lý Tài Sản T-Corp"
+  },
+  "TVD": {
+   "listedDate": "2026-12-28",
+   "name": "Than Vàng Danh"
   },
   "TVS": {
    "listedDate": "2015-01-15",
@@ -2421,6 +4043,10 @@
    "listedDate": "2017-07-17",
    "name": "TCT Việt Thắng"
   },
+  "TXM": {
+   "listedDate": "2026-12-28",
+   "name": "Thạch cao Xi măng"
+  },
   "TYA": {
    "listedDate": "2006-02-15",
    "name": "Dây Cáp Taya VN"
@@ -2428,6 +4054,18 @@
   "UIC": {
    "listedDate": "2007-11-12",
    "name": "Nhà & Đ.thị IDICO"
+  },
+  "UNI": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Viễn Liên"
+  },
+  "V12": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng số 12"
+  },
+  "V21": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Vinaconex 21"
   },
   "VAB": {
    "listedDate": "2025-07-22",
@@ -2437,6 +4075,34 @@
    "listedDate": "2026-07-14",
    "name": "Vietbank"
   },
+  "VBC": {
+   "listedDate": "2026-12-28",
+   "name": "Nhựa - Bao bì Vinh"
+  },
+  "VC1": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP xây dựng số 1"
+  },
+  "VC2": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng VINA2"
+  },
+  "VC3": {
+   "listedDate": "2026-12-28",
+   "name": "TẬP ĐOÀN NAM MÊ KÔNG"
+  },
+  "VC6": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng Visicons"
+  },
+  "VC7": {
+   "listedDate": "2026-12-28",
+   "name": "Công ty Cổ phần BGI"
+  },
+  "VC9": {
+   "listedDate": "2026-12-28",
+   "name": "Xây dựng số 9"
+  },
   "VCA": {
    "listedDate": "2021-03-10",
    "name": "CTCP Thép VICASA"
@@ -2444,6 +4110,10 @@
   "VCB": {
    "listedDate": "2009-06-30",
    "name": "Vietcombank"
+  },
+  "VCC": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP Vinaconex 25"
   },
   "VCF": {
    "listedDate": "2011-01-28",
@@ -2461,6 +4131,18 @@
    "listedDate": "2025-12-16",
    "name": "Chứng khoán VPS"
   },
+  "VCM": {
+   "listedDate": "2026-12-28",
+   "name": "BV Life"
+  },
+  "VCS": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP VICOSTONE"
+  },
+  "VDL": {
+   "listedDate": "2026-12-28",
+   "name": "Th.phẩm Lâm Đồng"
+  },
   "VDP": {
    "listedDate": "2017-08-15",
    "name": "Dược phẩm Vidipha"
@@ -2469,17 +4151,49 @@
    "listedDate": "2017-07-19",
    "name": "CK Rồng Việt"
   },
+  "VE1": {
+   "listedDate": "2026-12-28",
+   "name": "XD Điện VNECO 1"
+  },
+  "VE3": {
+   "listedDate": "2026-12-28",
+   "name": "XD Điện VNECO 3"
+  },
+  "VE4": {
+   "listedDate": "2026-12-28",
+   "name": "XD Điện VNECO 4"
+  },
   "VFG": {
    "listedDate": "2021-09-06",
    "name": "Khử trùng Việt Nam"
+  },
+  "VFS": {
+   "listedDate": "2026-12-28",
+   "name": "CK Nhất Việt"
   },
   "VGC": {
    "listedDate": "2019-05-29",
    "name": "TCT Viglacera"
   },
+  "VGP": {
+   "listedDate": "2026-12-28",
+   "name": "Cảng rau quả"
+  },
+  "VGS": {
+   "listedDate": "2026-12-28",
+   "name": "Ống thép Việt Đức"
+  },
   "VHC": {
    "listedDate": "2007-12-24",
    "name": "CTCP Vĩnh Hoàn"
+  },
+  "VHE": {
+   "listedDate": "2026-12-28",
+   "name": "D.liệu và th.phẩm VN"
+  },
+  "VHL": {
+   "listedDate": "2026-12-28",
+   "name": "Viglacera Hạ Long"
   },
   "VHM": {
    "listedDate": "2018-05-17",
@@ -2497,9 +4211,21 @@
    "listedDate": "2006-12-25",
    "name": "T.mại Viễn Đông"
   },
+  "VIF": {
+   "listedDate": "2026-12-28",
+   "name": "TCT L.nghiệp VN"
+  },
+  "VIG": {
+   "listedDate": "2026-12-28",
+   "name": "Chứng khoán VICS"
+  },
   "VIP": {
    "listedDate": "2006-12-21",
    "name": "V.tải X.dầu VIPCO"
+  },
+  "VIT": {
+   "listedDate": "2026-12-28",
+   "name": "Viglacera Tiên Sơn"
   },
   "VIX": {
    "listedDate": "2021-01-08",
@@ -2509,13 +4235,33 @@
    "listedDate": "2017-02-28",
    "name": "VIETJETAIR"
   },
+  "VLA": {
+   "listedDate": "2026-12-28",
+   "name": "C.nghệ Văn Lang"
+  },
+  "VMC": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP VIMECO"
+  },
   "VMD": {
    "listedDate": "2010-09-30",
    "name": "Y Dược Vimedimex"
   },
+  "VMS": {
+   "listedDate": "2026-12-28",
+   "name": "P.triển Hàng hải"
+  },
+  "VNC": {
+   "listedDate": "2026-12-28",
+   "name": "TĐ Vinacontrol"
+  },
   "VND": {
    "listedDate": "2021-09-06",
    "name": "VNDIRECT"
+  },
+  "VNF": {
+   "listedDate": "2026-12-28",
+   "name": "VINAFREIGHT"
   },
   "VNG": {
    "listedDate": "2009-12-17",
@@ -2529,9 +4275,17 @@
    "listedDate": "2006-01-19",
    "name": "VINAMILK"
   },
+  "VNR": {
+   "listedDate": "2026-12-28",
+   "name": "Tái bảo hiểm VN"
+  },
   "VNS": {
    "listedDate": "2008-07-29",
    "name": "Ánh Dương Việt Nam"
+  },
+  "VNT": {
+   "listedDate": "2026-12-28",
+   "name": "Vận Tải Ngoại Thương"
   },
   "VOS": {
    "listedDate": "2010-09-08",
@@ -2577,6 +4331,10 @@
    "listedDate": "2017-11-06",
    "name": "Vincom Retail"
   },
+  "VSA": {
+   "listedDate": "2026-12-28",
+   "name": "Đại lý Hàng hải VN"
+  },
   "VSC": {
    "listedDate": "2008-01-09",
    "name": "Container Việt Nam"
@@ -2589,9 +4347,25 @@
    "listedDate": "2010-12-24",
    "name": "Đ.tư XD C.thoát nc"
   },
+  "VSM": {
+   "listedDate": "2026-12-28",
+   "name": "Container M.Trung"
+  },
   "VTB": {
    "listedDate": "2006-12-27",
    "name": "Viettronics Tân Bình"
+  },
+  "VTC": {
+   "listedDate": "2026-12-28",
+   "name": "Viễn thông VTC"
+  },
+  "VTH": {
+   "listedDate": "2026-12-28",
+   "name": "Cáp Điện Việt Thái"
+  },
+  "VTJ": {
+   "listedDate": "2026-12-28",
+   "name": "Đầu tư Vinataba"
   },
   "VTO": {
    "listedDate": "2007-10-09",
@@ -2601,9 +4375,29 @@
    "listedDate": "2024-03-12",
    "name": "Bưu chính Viettel"
   },
+  "VTV": {
+   "listedDate": "2026-12-28",
+   "name": "N.lượng & M.trg VICEM"
+  },
+  "VTZ": {
+   "listedDate": "2026-12-28",
+   "name": "Nhựa Việt Thành"
+  },
   "VVS": {
    "listedDate": "2025-12-10",
    "name": "Đầu tư phát triển máy Việt Nam"
+  },
+  "WCS": {
+   "listedDate": "2026-12-28",
+   "name": "Bến xe miền Tây"
+  },
+  "WSS": {
+   "listedDate": "2026-12-28",
+   "name": "CK Phố Wall"
+  },
+  "X20": {
+   "listedDate": "2026-12-28",
+   "name": "CTCP X20"
   },
   "YBM": {
    "listedDate": "2018-08-21",
