@@ -5676,6 +5676,12 @@
    "note": "Trả cổ tức năm 2025, tỷ lệ 100:12",
    "ratio": 12.0,
    "type": "STOCKDIV"
+  },
+  {
+   "effectiveDate": "2026-12-30",
+   "note": "Phát hành 35,000,000 cp cho CĐHH, giá 10000 đ/cp",
+   "ratio": 89.29,
+   "type": "ISSUE"
   }
  ],
  "DSN": [
