@@ -369,6 +369,7 @@
   "HDB",
   "HDC",
   "HDG",
+  "HDX",
   "HEV",
   "HGM",
   "HHC",
@@ -847,7 +848,7 @@
   "YBM",
   "YEG"
  ],
- "fetched_at": "2026-12-30T23:58:05+07:00",
+ "fetched_at": "2026-12-31T02:05:05+07:00",
  "icb_l2": {
   "AAA": "2700",
   "AAM": "3500",
@@ -2498,6 +2499,10 @@
   "HDG": {
    "listedDate": "2010-02-02",
    "name": "Tập đoàn Hà Đô"
+  },
+  "HDX": {
+   "listedDate": "2026-12-31",
+   "name": "HDX"
   },
   "HEV": {
    "listedDate": "2026-12-28",
