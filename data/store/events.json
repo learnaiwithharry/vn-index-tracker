@@ -11971,6 +11971,13 @@
    "note": "Trả cổ tức năm 2025 (1050 đ/cp)",
    "ratio": 10.5,
    "type": "DIVIDEND"
+  },
+  {
+   "dividend": 340.09,
+   "effectiveDate": "2026-12-31",
+   "note": "Trả cổ tức đợt 2/2025 (340 đ/cp)",
+   "ratio": 3.4,
+   "type": "DIVIDEND"
   }
  ],
  "MWG": [
