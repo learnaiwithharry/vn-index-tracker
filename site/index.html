@@ -151,7 +151,6 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
   <a href="#sector" data-tab="sector">Sector Rotation</a>
   <a href="#sma" data-tab="sma">SMA &amp; Độ rộng</a>
   <a href="#flow" data-tab="flow">Money Flow</a>
-  <a href="#vix" data-tab="vix">VIX</a>
   <a href="#signal" data-tab="signal">Tín hiệu</a>
 </nav>
 <div id="alerts"></div>
@@ -194,7 +193,7 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
     <details open>
       <summary>Cách tính VN-Index không gồm Vingroup</summary>
       <p>Mỗi phiên, lấy biến động của VN-Index chính thức trừ đi phần đóng góp của bốn mã VIC, VHM, VRE, VPL, rồi chia lại cho phần còn lại của thị trường: r<sub>ex</sub> = (r<sub>VN-Index</sub> − w × r<sub>Vin</sub>) / (1 − w), trong đó w là tỷ trọng vốn hóa của nhóm ở phiên trước. Chuỗi được nối liên tục qua các phiên; tại Mốc 0 chỉ số này được đặt bằng đúng VN-Index, nên số điểm hiển thị trả lời câu hỏi “VN-Index sẽ ở đâu nếu từ mốc đó nhóm Vingroup biến động giống phần còn lại của thị trường”.</p>
-      <p>Giá đã điều chỉnh cho chia tách, cổ phiếu thưởng và cổ tức cổ phiếu. Cổ tức tiền mặt không được cộng lại, giống quy ước của VN-Index. Mã mới niêm yết (ví dụ VPL ngày 13/05/2025) được tính từ phiên giao dịch thứ hai, cũng giống VN-Index.</p>
+      <p>Giá đã điều chỉnh cho chia tách, cổ phiếu thưởng và cổ tức cổ phiếu. Cổ tức tiền mặt không được cộng lại, giống quy ước của VN-Index. Mã mới niêm yết (ví dụ VPL ngày 13/05/2025) được tính từ phiên giao dịch thứ hai, cũng giống VN-Index. Riêng gần 300 mã chuyển từ HNX sang HOSE ngày 28/12/2026 được tính ngay từ phiên đầu, theo công bố của HOSE.</p>
     </details>
     <details>
       <summary>Kiểm chứng: VN-Index tự tính lại từ từng mã so với VN-Index chính thức</summary>
@@ -298,51 +297,6 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
   </div>
 </section>
 
-<!-- ============ VIX ============ -->
-<section id="tab-vix" class="hide">
-  <div class="filters">
-    <label>Mốc 0</label><div class="seg" data-base></div>
-    <label>Ngưỡng VIX</label><div class="seg" id="vx-th"></div>
-  </div>
-  <div class="tiles" id="vx-tiles"></div>
-  <div class="card">
-    <h2>VN-Index và VIX theo thời gian</h2>
-    <p class="sub" id="vx-sub"></p>
-    <div class="chips" id="vx-legend"></div>
-    <div class="chart" id="vx-chart1"></div>
-    <div class="chart" id="vx-chart2" style="margin-top:6px"></div>
-  </div>
-  <div class="card">
-    <h2>VN-Index biến động ra sao ở từng vùng VIX</h2>
-    <p class="sub" id="vx-tsub"></p>
-    <div class="tablewrap"><table id="vx-table"></table></div>
-    <p class="note" id="vx-tnote"></p>
-  </div>
-  <div class="card">
-    <h2>Mức VIX so với biến động VN-Index trong phiên</h2>
-    <p class="sub">Mỗi chấm là một phiên: trục ngang là VIX trước phiên, trục dọc là % thay đổi của VN-Index trong phiên đó. VIX càng cao, các chấm càng tỏa rộng lên và xuống.</p>
-    <div class="chart" id="vx-scatter"></div>
-  </div>
-  <div class="card">
-    <h2>Tương quan giữa biến động hằng ngày của VIX và VN-Index</h2>
-    <p class="sub" id="vx-csub"></p>
-    <div class="seg" id="vx-cwin" style="margin-bottom:10px"><button data-v="66" class="on">Cửa sổ 3 tháng</button><button data-v="132">6 tháng</button><button data-v="250">1 năm</button></div>
-    <div class="chart" id="vx-corr"></div>
-  </div>
-  <div class="card">
-    <h2>Cách đọc và phương pháp</h2>
-    <details open>
-      <summary>Đọc kết quả thế nào</summary>
-      <ul id="vx-find"></ul>
-    </details>
-    <details>
-      <summary>Phương pháp</summary>
-      <p>VIX là chỉ số biến động kỳ vọng 30 ngày của S&amp;P 500 do sàn Cboe tính, thường gọi là “chỉ số sợ hãi”. Thị trường Mỹ đóng cửa lúc 3–4 giờ sáng giờ Việt Nam, nên với mỗi phiên VN ngày t, trang dùng giá đóng cửa VIX của phiên Mỹ gần nhất <b>trước</b> ngày t, tức là con số đã biết khi phiên VN mở cửa. Ví dụ phiên VN thứ Hai dùng VIX đóng cửa thứ Sáu ở Mỹ.</p>
-      <p>Biến động năm hóa = độ lệch chuẩn của % thay đổi hằng ngày × √250. Lợi nhuận 22 phiên sau tính từ giá đóng cửa của phiên đó. Tương quan là hệ số Pearson giữa % thay đổi hằng ngày của VIX (phiên Mỹ trước đó) và % thay đổi của VN-Index cùng phiên VN.</p>
-    </details>
-  </div>
-</section>
-
 <!-- ============ FLOW ============ -->
 <section id="tab-flow" class="hide">
   <div class="filters">
@@ -388,7 +342,7 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--wash)}
       <summary>Cách đọc và phương pháp</summary>
       <p><b>Khung X</b> (khung trên cùng) là Stochastic %K(10) làm mượt hai lần bằng DEMA: X = DEMA(DEMA(%K, α=0,20), α=0,13), với %K = 100 × (C − LLV(L,10)) / (HHV(H,10) − LLV(L,10)) và DEMA(x) = 2·EMA(x) − EMA(EMA(x)). Hai đường là X và −X, màu hồng khi X tăng so với phiên trước, xanh khi X giảm. X gần 0 là giá đang ở đáy vùng giá 10 phiên; X gần 100 là ở đỉnh. Công thức được tái lập từ chart tham khảo và khớp giá trị của 7 mã đối chiếu tới ±0,06 điểm.</p>
       <p><b>RSI(14)</b> theo cách làm mượt Wilder, vạch 30/70. <b>MFI(14)</b> là chỉ số dòng tiền: như RSI nhưng tính trên giá điển hình (H+L+C)/3 nhân khối lượng, vạch 20/80. <b>BBW</b> là độ rộng dải Bollinger(20, 2) = (dải trên − dải dưới) / SMA20 × 100; BBW xuống thấp là giá đang tích lũy biên độ hẹp.</p>
-      <p><b>Tín hiệu:</b> "RSI cắt lên 30" (khớp 100% với chart tham khảo); "X quay lên vùng thấp" là X đổi chiều tăng khi đang dưới 30. Hai tín hiệu thử nghiệm, mặc định ẩn, luật chưa chốt và còn báo dư nhiều: "Break" (tăng ≥ 3,3%, khối lượng ≥ 1,15 lần trung bình 20 phiên, RSI > 50, đóng cửa ở nửa trên biên độ ngày) và "Bắt đáy T+" (tăng ≥ 2%, X còn giảm, giá thấp hơn đỉnh 20 phiên ≥ 3%, đóng cửa gần giá cao nhất ngày).</p>
+      <p><b>Tín hiệu:</b> "X quay lên" là X đổi chiều tăng từ một đáy ≤ 10; "RSI cắt lên 30" là RSI(14) vượt lên trên 30; "Combo" (tam giác tím) là hai tín hiệu trên cùng xảy ra trong 10 phiên, đúng lúc dưới 25% số mã HOSE nằm trên SMA50, mỗi mã nghỉ 10 phiên sau một combo.</p>
       <p><b>Dữ liệu:</b> giá điều chỉnh đầy đủ (chia tách, thưởng, cổ tức cổ phiếu và cổ tức tiền mặt) của VNDirect; khối lượng khớp lệnh, quy đổi theo cùng hệ số điều chỉnh. Mỗi lần một mã có sự kiện quyền, toàn bộ lịch sử giá điều chỉnh của mã đó được tải lại. Số liệu có thể lệch so với AmiBroker hay các phần mềm khác khi nguồn dữ liệu khác nhau ở một vài phiên.</p>
     </details>
   </div>
@@ -415,7 +369,7 @@ const fmtP = (v, d=1) => v==null||!isFinite(v) ? "–" : (v>0?"+":"") + v.toFixe
 const dmy = d => d ? `${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)}` : "";
 const store = { get(k,d){ try{ const v=localStorage.getItem("vnit."+k); return v==null?d:v; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem("vnit."+k,v); }catch(e){} } };
 
-let DATA, DATES, LAST, state = { vxTh:store.get("vxTh","20"), vxWin:"66", ixHide:new Set(store.get("ixHide","").split(",").filter(Boolean)), scView:"cum", scWin:66, scRel:"abs", scTbl:"cum", base:null, scMode:"abs", scSort:null, scStep:1, picked:null, smView:"lead", smSort:{k:"g50",dir:-1}, flow:"d" };
+let DATA, DATES, LAST, state = { ixHide:new Set(store.get("ixHide","").split(",").filter(Boolean)), scView:"cum", scWin:66, scRel:"abs", scTbl:"cum", base:null, scMode:"abs", scSort:null, scStep:1, picked:null, smView:"lead", smSort:{k:"g50",dir:-1}, flow:"d" };
 
 /* ---------- date helpers ---------- */
 function idxOnOrBefore(dateStr){ // last index with DATES[i] <= dateStr
@@ -1035,114 +989,6 @@ function renderFlow(){
   if(!isDay) lg.append(document.createTextNode("Màu càng đậm, biến động càng mạnh. Màu trần/sàn chỉ áp dụng cho bảng ngày."));
 }
 
-/* ---------- TAB: VIX ---------- */
-const VX_BUCKETS=[[0,15,"Dưới 15"],[15,20,"15–20"],[20,25,"20–25"],[25,30,"25–30"],[30,1e9,"Từ 30 trở lên"]];
-function vixRows(i0){ // per VN session from i0+1: {i, vix, r, rex, f22}
-  const I=DATA.idx, out=[]; const n=DATES.length;
-  for (let i=Math.max(1,i0+1);i<n;i++){ const v=I.VIX[i], a=I.VNINDEX[i-1], b=I.VNINDEX[i];
-    if (v==null||a==null||b==null) continue;
-    const ea=I.EXVIN[i-1], eb=I.EXVIN[i], f=i+22<n?(I.VNINDEX[i+22]/b-1)*100:null;
-    const vp=I.VIX[i-1];
-    out.push({i,vix:v,r:(b/a-1)*100,rex:(eb/ea-1)*100,f22:f,dv:vp?(v/vp-1)*100:null}); }
-  return out;
-}
-const std=a=>{ const x=a.filter(v=>v!=null&&isFinite(v)); if(x.length<2) return null; const m=x.reduce((s,v)=>s+v,0)/x.length; return Math.sqrt(x.reduce((s,v)=>s+(v-m)*(v-m),0)/(x.length-1)); };
-const mean=a=>{ const x=a.filter(v=>v!=null&&isFinite(v)); return x.length?x.reduce((s,v)=>s+v,0)/x.length:null; };
-const pct=(a,f)=>a.length?a.filter(f).length/a.length*100:null;
-function corr(x,y){ const n=x.length; if(n<10) return null; const mx=mean(x), my=mean(y); let sxy=0,sx=0,sy=0; for(let k=0;k<n;k++){ const a=x[k]-mx,b=y[k]-my; sxy+=a*b; sx+=a*a; sy+=b*b; } return sxy/Math.sqrt(sx*sy); }
-function renderVix(){
-  const I=DATA.idx, V=DATA.vix_last, th=+state.vxTh, i0=baseIdx(), n=DATES.length-1;
-  if (!V){ $("#vx-sub").textContent="Chưa có dữ liệu VIX."; return; }
-  const rows=vixRows(i0), hiR=rows.filter(r=>r.vix>=th), loR=rows.filter(r=>r.vix<th);
-  const volHi=std(hiR.map(r=>r.r))*Math.sqrt(250), volLo=std(loR.map(r=>r.r))*Math.sqrt(250);
-  // tiles
-  const tiles=$("#vx-tiles"); tiles.textContent="";
-  const tile=(lab,val,det,extra)=>{ const t=el("div",{class:"tile"},el("div",{class:"lab",text:lab}),el("div",{class:"val",text:val}),el("div",{class:"det",text:det})); if(extra) t.append(extra); tiles.append(t); };
-  const dchg=(V.close/V.prev-1)*100, above=V.close>=th;
-  tile(`VIX đóng cửa ${dmy(V.date)} (giờ Mỹ)`, fmtN(V.close), `${fmtP(dchg,1)} so với phiên trước · ${above?"▲ trên":"▼ dưới"} ngưỡng ${th}`);
-  let streak=0, lastAbove=V.close>=th; const rec=V.recent.map(x=>x[1]).reverse(); for (const v of rec){ if((v>=th)===lastAbove) streak++; else break; }
-  tile(lastAbove?`Số phiên Mỹ liên tiếp VIX ≥ ${th}`:`Số phiên Mỹ liên tiếp VIX < ${th}`, streak>=rec.length?`≥ ${streak}`:String(streak), `Tính trên ${rec.length} phiên gần nhất của VIX`);
-  const last22=[]; for(let i=n-21;i<=n;i++) last22.push((I.VNINDEX[i]/I.VNINDEX[i-1]-1)*100);
-  tile("Biến động VN-Index 22 phiên gần nhất", fmtN(std(last22)*Math.sqrt(250),1)+"%", `Năm hóa. Trung bình từ Mốc 0: ${fmtN(volLo,1)}% khi VIX < ${th}, ${fmtN(volHi,1)}% khi VIX ≥ ${th}`);
-  tile(`Khi VIX ≥ ${th}, VN-Index biến động gấp`, volHi&&volLo?fmtN(volHi/volLo,2)+" lần":"–", `so với khi VIX < ${th} (từ ${dmy(state.base)}, ${hiR.length}/${rows.length} phiên có VIX ≥ ${th})`);
-  // chart 1 + 2
-  const dates=DATES.slice(i0), vx=I.VIX.slice(i0), bands=[]; let st=null;
-  vx.forEach((v,k)=>{ const on=v!=null&&v>=th; if(on&&st==null) st=k; if(!on&&st!=null){ bands.push([st,k-1]); st=null; } }); if(st!=null) bands.push([st,vx.length-1]);
-  $("#vx-sub").textContent=`Phần tô nền đỏ nhạt là những phiên VN có VIX (đóng cửa phiên Mỹ trước đó) từ ${th} trở lên. Trên: % thay đổi lũy kế từ Mốc 0 (${dmy(state.base)}). Dưới: VIX.`;
-  const ser=[{name:"VN-Index",color:css("--s2"),values:rebase(I.VNINDEX,i0)},{name:"VN-Index không gồm Vingroup",color:css("--s1"),values:rebase(I.EXVIN,i0)}];
-  const lg=$("#vx-legend"); lg.textContent="";
-  for (const s2 of [...ser,{name:"VIX",color:css("--ink")}]) lg.append(el("span",{class:"chip on",style:"cursor:default"},el("span",{style:`display:inline-block;width:16px;border-top:2px solid ${s2.color}`}),document.createTextNode(s2.name)));
-  lg.append(el("span",{class:"chip on",style:"cursor:default"},el("span",{style:`display:inline-block;width:14px;height:10px;background:rgba(${css("--downRGB")},.18);border-radius:2px`}),document.createTextNode(`VIX ≥ ${th}`)));
-  const vtip=k=>vx[k]!=null?`VIX trước phiên: ${fmtN(vx[k],2)}`:null;
-  lineChart($("#vx-chart1"),{dates,series:ser,height:300,zero:0,yFmt:v=>(v>0?"+":"")+v.toFixed(0)+"%",tipFmt:v=>fmtP(v,1),bands,extraTip:vtip});
-  lineChart($("#vx-chart2"),{dates,series:[{name:"VIX",color:css("--ink"),values:vx,width:1.5}],height:170,yFmt:v=>v.toFixed(0),tipFmt:v=>fmtN(v,2),bands,hline:{v:th,label:`Ngưỡng ${th}`}});
-  // table
-  $("#vx-tsub").textContent=`Thống kê ${rows.length} phiên VN từ ${dmy(state.base)} đến ${dmy(LAST)}, chia theo mức VIX trước phiên. Phiên biến động mạnh = VN-Index tăng hoặc giảm quá 2% trong phiên.`;
-  const t=$("#vx-table"); t.textContent="";
-  const hd=["Vùng VIX","Số phiên","% thời gian","Biến động năm hóa VN-Index","Biến động năm hóa VN-Index không Vingroup","% phiên biến động > 2%","% phiên giảm > 2%","% thay đổi TB mỗi phiên","% thay đổi TB 22 phiên sau","% lần 22 phiên sau tăng"];
-  t.append(el("thead",{},el("tr",{},...hd.map(h=>el("th",{text:h,style:"white-space:normal;min-width:84px;vertical-align:bottom"})))));
-  const body=el("tbody"); t.append(body);
-  const line=(lab,rs,cls)=>{ const vol=std(rs.map(r=>r.r)), vex=std(rs.map(r=>r.rex)), f=rs.map(r=>r.f22).filter(v=>v!=null);
-    const tr=el("tr",{class:cls||""},el("td",{text:lab}),el("td",{text:rs.length}),el("td",{text:rows.length?fmtN(rs.length/rows.length*100,1)+"%":"–"}));
-    const vals=[vol==null?null:vol*Math.sqrt(250), vex==null?null:vex*Math.sqrt(250)];
-    vals.forEach(v=>{ const td=el("td",{text:v==null?"–":fmtN(v,1)+"%"}); if(v!=null){ const a=Math.min(1,Math.max(0,(v-12)/25))*0.55+0.04; td.style.background=`rgba(${css("--downRGB")},${a.toFixed(3)})`; } tr.append(td); });
-    const big=pct(rs,r=>Math.abs(r.r)>2), dn=pct(rs,r=>r.r<-2);
-    [big,dn].forEach(v=>{ const td=el("td",{text:v==null?"–":fmtN(v,1)+"%"}); if(v!=null){ const a=Math.min(1,v/25)*0.55+0.04; td.style.background=`rgba(${css("--downRGB")},${a.toFixed(3)})`; } tr.append(td); });
-    tr.append(el("td",{text:fmtP(mean(rs.map(r=>r.r)),2)}), el("td",{text:f.length?fmtP(mean(f),1):"–"}), el("td",{text:f.length?fmtN(pct(f,v=>v>0),0)+"%":"–"}));
-    if(!rs.length) [...tr.children].slice(1).forEach(c=>c.textContent="–");
-    body.append(tr); };
-  VX_BUCKETS.forEach(([a,b,lab])=>line(lab,rows.filter(r=>r.vix>=a&&r.vix<b)));
-  line(`VIX < ${th}`,loR,"bench"); line(`VIX ≥ ${th}`,hiR,"bench");
-  body.children[VX_BUCKETS.length-1].classList.add("sep");
-  const worst=[...rows].sort((a,b)=>a.r-b.r).slice(0,20), wHi=worst.filter(r=>r.vix>=th).length;
-  $("#vx-tnote").textContent=`Trong 20 phiên VN-Index giảm mạnh nhất kể từ Mốc 0, có ${wHi} phiên VIX đang ở mức ${th} trở lên. Cột “22 phiên sau” cho thấy VIX cao không đồng nghĩa với giảm tiếp: thị trường thường hồi phục sau các đợt hoảng loạn, nên VIX báo mức độ dao động chứ không báo hướng đi.`;
-  // scatter
-  scatterChart($("#vx-scatter"),{points:rows.map(r=>({x:r.vix,y:r.r,d:DATES[r.i]})),xline:th,ylines:[2,-2],xFmt:v=>v.toFixed(0),yFmt:v=>(v>0?"+":"")+(Number.isInteger(v)?v:v.toFixed(1))+"%",color:css("--s1")});
-  // rolling corr
-  const W=+state.vxWin, okR=rows.filter(r=>r.dv!=null), cs=new Array(dates.length).fill(null);
-  for (let k=W-1;k<okR.length;k++){ const sl=okR.slice(k-W+1,k+1); cs[okR[k].i-i0]=corr(sl.map(r=>r.dv),sl.map(r=>r.r)); }
-  const all=corr(okR.map(r=>r.dv),okR.map(r=>r.r)), allEx=corr(okR.map(r=>r.dv),okR.map(r=>r.rex));
-  $("#vx-csub").textContent=`Hệ số tương quan tính trên ${W} phiên gần nhất tại mỗi thời điểm, từ −1 (ngược chiều hoàn toàn) đến +1 (cùng chiều hoàn toàn). Cả giai đoạn từ Mốc 0: ${fmtN(all,2)} với VN-Index, ${fmtN(allEx,2)} với VN-Index không gồm Vingroup.`;
-  lineChart($("#vx-corr"),{dates,series:[{name:"Tương quan",color:css("--s1"),values:cs}],height:220,zero:0,yFmt:v=>v.toFixed(1),tipFmt:v=>fmtN(v,2)});
-  // findings
-  const fl=$("#vx-find"); fl.textContent="";
-  const li=t2=>fl.append(el("li",{text:t2}));
-  li(`VIX cho biết thị trường sẽ dao động mạnh đến đâu, khá đáng tin: từ ${dmy(state.base)}, khi VIX ≥ ${th}, VN-Index biến động ${fmtN(volHi,1)}%/năm so với ${fmtN(volLo,1)}%/năm khi VIX < ${th} (gấp ${fmtN(volHi/volLo,2)} lần), và tỷ lệ phiên tăng/giảm quá 2% là ${fmtN(pct(hiR,r=>Math.abs(r.r)>2),1)}% so với ${fmtN(pct(loR,r=>Math.abs(r.r)>2),1)}%.`);
-  li(`VIX không cho biết hướng đi một cách đáng tin: tương quan theo ngày giữa VIX và VN-Index chỉ khoảng ${fmtN(all,2)} — có chiều ngược (VIX tăng thì VN-Index hay giảm) nhưng yếu, và có lúc gần như không còn. Sau các phiên VIX cao, VN-Index 22 phiên sau trung bình không xấu hơn, do thường có nhịp hồi.`);
-  if (hiR.length<60) li(`Lưu ý: từ Mốc 0 này chỉ có ${hiR.length} phiên VIX ≥ ${th}, quá ít để kết luận chắc chắn. Chọn Mốc 0 xa hơn (31/03/2020) để có mẫu lớn hơn.`);
-  li("Trên toàn bộ dữ liệu từ 2020, ngưỡng 20 tách khá rõ hai trạng thái thị trường, đúng như quan sát của bạn. Ngưỡng 25 và 30 tách mạnh hơn nữa nhưng ít phiên hơn, nên con số kém ổn định hơn.");
-  const exHi=std(hiR.map(r=>r.rex))*Math.sqrt(250), exLo=std(loR.map(r=>r.rex))*Math.sqrt(250);
-  li(`VN-Index không gồm Vingroup: biến động ${fmtN(exHi,1)}%/năm khi VIX ≥ ${th} so với ${fmtN(exLo,1)}%/năm khi VIX < ${th} (gấp ${fmtN(exHi/exLo,2)} lần), tức là phản ứng với VIX tương tự VN-Index; nhóm Vingroup không phải nguyên nhân của mối liên hệ này.`);
-}
-function scatterChart(host,{points,xline=null,ylines=[],xFmt,yFmt,color,height=380}){
-  host.textContent="";
-  const W=Math.max(320,host.clientWidth), H=height, m={l:46,r:14,t:10,b:34}, pw=W-m.l-m.r, ph=H-m.t-m.b;
-  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity; for(const p of points){ if(p.x<x0)x0=p.x; if(p.x>x1)x1=p.x; if(p.y<y0)y0=p.y; if(p.y>y1)y1=p.y; }
-  x0=Math.max(0,Math.floor(x0/5)*5); x1=Math.ceil(x1/5)*5; const ya=Math.max(Math.abs(y0),Math.abs(y1))*1.05; y0=-ya; y1=ya;
-  const X=v=>m.l+(v-x0)/(x1-x0)*pw, Y=v=>m.t+(1-(v-y0)/(y1-y0))*ph;
-  const root=svg("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img"}), grid=css("--grid"), axis=css("--axis");
-  for(const t of niceTicks(y0,y1)){ root.append(svg("line",{x1:m.l,x2:m.l+pw,y1:Y(t),y2:Y(t),stroke:Math.abs(t)<1e-9?axis:grid}));
-    const tx=svg("text",{x:m.l-6,y:Y(t)+4,"text-anchor":"end"}); tx.textContent=yFmt(t); root.append(tx); }
-  for(const t of niceTicks(x0,x1,8)){ const tx=svg("text",{x:X(t),y:H-18,"text-anchor":"middle"}); tx.textContent=xFmt(t); root.append(tx); }
-  const xl=svg("text",{x:m.l+pw/2,y:H-3,"text-anchor":"middle"}); xl.textContent="VIX trước phiên"; root.append(xl);
-  for(const v of ylines){ root.append(svg("line",{x1:m.l,x2:m.l+pw,y1:Y(v),y2:Y(v),stroke:css("--ink2"),"stroke-width":1,opacity:.6}));
-    const tx=svg("text",{x:m.l+pw-4,y:Y(v)+(v>0?-4:12),"text-anchor":"end"}); tx.textContent=(v>0?"+":"")+v+"%"; root.append(tx); }
-  if(xline!=null){ root.append(svg("line",{x1:X(xline),x2:X(xline),y1:m.t,y2:m.t+ph,stroke:css("--ink2"),"stroke-width":1}));
-    const tx=svg("text",{x:X(xline)+4,y:m.t+12,class:"endlab"}); tx.textContent=`Ngưỡng ${xline}`; tx.style.fontWeight="500"; root.append(tx); }
-  const g=svg("g",{}); for(const p of points) g.append(svg("circle",{cx:X(p.x).toFixed(1),cy:Y(p.y).toFixed(1),r:2.6,fill:color,opacity:.35})); root.append(g);
-  const hl=svg("circle",{r:5,fill:color,stroke:css("--surface"),"stroke-width":2,visibility:"hidden"}); root.append(hl);
-  const hit=svg("rect",{x:m.l,y:m.t,width:pw,height:ph,fill:"transparent"}); root.append(hit);
-  const tip=el("div",{class:"tip"}); host.append(root,tip);
-  const show=ev=>{ const r=root.getBoundingClientRect(), sx=W/r.width, px=(ev.clientX-r.left)*sx, py=(ev.clientY-r.top)*sx;
-    let best=null,bd=1e9; for(const p of points){ const dx=X(p.x)-px, dy=Y(p.y)-py, dd=dx*dx+dy*dy; if(dd<bd){bd=dd;best=p;} }
-    if(!best||bd>900){ hl.setAttribute("visibility","hidden"); tip.style.display="none"; return; }
-    hl.setAttribute("cx",X(best.x)); hl.setAttribute("cy",Y(best.y)); hl.setAttribute("visibility","visible");
-    tip.textContent=""; tip.append(el("div",{class:"d",text:"Phiên "+dmy(best.d)}),el("div",{class:"r"},el("span",{text:"VN-Index"}),el("b",{text:fmtP(best.y,2)})),el("div",{class:"r"},el("span",{text:"VIX trước phiên"}),el("b",{text:fmtN(best.x,2)})));
-    tip.style.display="block"; const tw=tip.offsetWidth, hx=X(best.x)/sx; tip.style.left=(hx+14+tw>r.width?Math.max(0,hx-tw-14):hx+14)+"px"; tip.style.top=Math.max(0,Y(best.y)/sx-30)+"px"; };
-  hit.addEventListener("pointermove",show); hit.addEventListener("pointerdown",show);
-  hit.addEventListener("pointerleave",()=>{ hl.setAttribute("visibility","hidden"); tip.style.display="none"; });
-}
-
 /* ---------- tín hiệu (VN100) ---------- */
 const SG_RANGES=[["132","6T"],["190","9T"],["260","1N"]];
 const SG = { list:null, cache:{}, range:SG_RANGES.some(r=>r[0]===store.get("sgRange","190"))?+store.get("sgRange","190"):190, pastRange:260, end:null, sig:store.get("sgSig","1")==="1", gmma:store.get("sgGmma","0")==="1", view:"sig", sort:{k:"sig",dir:-1} };
@@ -1390,7 +1236,7 @@ function multiPane(host, D, k0, k1){
 }
 
 /* ---------- boot ---------- */
-const RENDER={index:renderIndex, sector:()=>{renderSectorNow();renderSectorHist();}, sma:renderSma, flow:renderFlow, vix:renderVix, signal:renderSignal};
+const RENDER={index:renderIndex, sector:()=>{renderSectorNow();renderSectorHist();}, sma:renderSma, flow:renderFlow, signal:renderSignal};
 function currentTab(){ const h=location.hash.replace("#","").split("/")[0]; return RENDER[h]?h:"index"; }
 function showTab(){ const t=currentTab(); $$("nav a").forEach(a=>a.classList.toggle("on",a.dataset.tab===t)); $$("section[id^=tab-]").forEach(s=>s.classList.toggle("hide",s.id!=="tab-"+t)); if(DATA) RENDER[t](); }
 function setBase(b){ state.base=b; store.set("base",b); $$("[data-base]").forEach(h=>$$("button",h).forEach(x=>x.classList.toggle("on",x.dataset.v===b))); RENDER[currentTab()](); }
@@ -1410,8 +1256,6 @@ async function boot(){
   $$("#sm-view button").forEach(b=>b.addEventListener("click",()=>{ $$("#sm-view button").forEach(x=>x.classList.toggle("on",x===b)); state.smView=b.dataset.v; renderSmaStocks(); }));
   ["#sm-secsel","#sm-grp"].forEach(s=>$(s).addEventListener("change",renderSmaStocks)); $("#sm-q").addEventListener("input",renderSmaStocks);
   segInit($("#fl-per"),FLOW_OPTS,state.flow,v=>{ state.flow=v; renderFlow(); });
-  segInit($("#vx-th"),[["20","20"],["25","25"],["30","30"]],state.vxTh,v=>{ state.vxTh=v; store.set("vxTh",v); renderVix(); });
-  $$("#vx-cwin button").forEach(b=>b.addEventListener("click",()=>{ $$("#vx-cwin button").forEach(x=>x.classList.toggle("on",x===b)); state.vxWin=b.dataset.v; renderVix(); }));
   // alerts
   const al=$("#alerts"), M=DATA.meta;
   if (M.pending&&M.pending.length) al.append(el("div",{class:"warn",text:`Mã mới chờ xác nhận ngành theo FiinPro (đang tạm xếp theo ICB công khai): ${M.pending.map(p=>`${p.c} → ${p.sec}`).join("; ")}. Thêm dòng tương ứng vào file data/sectors_fiinpro.csv để xác nhận.`}));

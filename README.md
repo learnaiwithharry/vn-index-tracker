@@ -12,7 +12,7 @@ Trang theo dõi cá nhân, tự cập nhật sau mỗi phiên giao dịch:
 
 | Thành phần | Vai trò |
 |---|---|
-| `scripts/fetch.py` | Tải giá, vốn hóa, sự kiện quyền từ API công khai của VNDirect; rổ VN30/VN100 từ KBS; VIX từ Cboe (dự phòng FRED, Yahoo). |
+| `scripts/fetch.py` | Tải giá, vốn hóa, sự kiện quyền từ API công khai của VNDirect; rổ VN30/VN100 từ KBS. |
 | `data/store/` | Kho dữ liệu lịch sử từ 02/01/2020, lưu ngay trong repo (mỗi tháng một file). |
 | `scripts/compute.py` | Tính các chỉ số và ghi ra `site/data.json`. |
 | `scripts/signals.py` | Tính chỉ báo tab Tín hiệu cho rổ VN100, ghi ra `site/signals.json` và `site/tickers/<MÃ>.json`. |
@@ -39,8 +39,10 @@ chạy một lần rồi sửa lại.
 ## Phương pháp
 
 - Tỷ suất sinh lời của từng mã theo quy ước chỉ số giá, giống VN-Index: có điều chỉnh chia tách, cổ phiếu thưởng,
-  cổ tức cổ phiếu; không cộng lại cổ tức tiền mặt.
+  cổ tức cổ phiếu; không cộng lại cổ tức tiền mặt. Vốn hóa cơ sở của phiên cũng theo quy ước này: ngày GDKHQ cổ tức tiền
+  mặt dùng giá đóng cửa phiên trước, không dùng giá tham chiếu đã trừ cổ tức.
 - Chỉ số ngành: bình quân gia quyền theo vốn hóa. Mã mới niêm yết hoặc chuyển sàn được tính từ phiên thứ hai trên HOSE.
+  Ngoại lệ: đợt chuyển toàn bộ HNX sang HOSE ngày 28/12/2026 tính ngay từ phiên đầu, theo công bố của HOSE (`MASS_TRANSFER`).
 - VN-Index không gồm Vingroup: `r_ex = (r_VNIndex − w × r_Vin) / (1 − w)`, với `r_VNIndex` là biến động của chỉ số
   chính thức và `w` là tỷ trọng vốn hóa của nhóm ở phiên trước.
 - Nến VN-Index không gồm Vingroup: Đóng cửa như trên; Mở cửa dùng cùng công thức với giá mở cửa của VN-Index và 4 mã Vin.

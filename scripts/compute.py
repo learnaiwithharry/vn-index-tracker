@@ -5,7 +5,8 @@ Phương pháp (tóm tắt):
 - Tỷ suất sinh lời ngày của từng mã theo quy ước CHỈ SỐ GIÁ (giống VN-Index): điều chỉnh cho
   chia tách/cổ phiếu thưởng/cổ tức cổ phiếu/quyền mua, KHÔNG cộng lại cổ tức tiền mặt.
 - Chỉ số ngành = bình quân gia quyền theo vốn hóa (vốn hóa phiên trước tính theo giá tham chiếu).
-  Mã mới niêm yết/chuyển sàn được đưa vào từ phiên giao dịch thứ hai trên HOSE (như VN-Index).
+  Mã mới niêm yết/chuyển sàn được đưa vào từ phiên giao dịch thứ hai trên HOSE (như VN-Index). Riêng đợt chuyển
+  toàn bộ cổ phiếu HNX sang HOSE ngày 28/12/2026: tính ngay từ phiên đầu, theo công bố của HOSE.
 - VN-Index không gồm Vingroup: r_ex = (r_VNIndex - w * r_Vin) / (1 - w), với r_VNIndex là chỉ số
   chính thức, w là tỷ trọng vốn hóa nhóm Vingroup trong HOSE ở phiên trước.
 """
@@ -18,6 +19,7 @@ STORE = os.path.join(ROOT, "data", "store")
 OUT = os.path.join(ROOT, "site", "data.json")
 VIN = ["VIC", "VHM", "VRE", "VPL"]
 BASES = ["2020-03-31", "2022-03-31", "2022-11-15", "2025-04-09", "2025-08-21"]
+MASS_TRANSFER = "2026-12-28"   # HNX -> HOSE hàng loạt: HOSE đưa vào VN-Index ngay phiên đầu
 ORDER_DATE = "2026-11-13"   # ngày chốt vốn hóa để xếp thứ tự cột ngành (15/11/2026 là Chủ nhật)
 ICT = dt.timezone(dt.timedelta(hours=7))
 
@@ -36,11 +38,7 @@ def load():
     except Exception:  # noqa
         events = {}
     sectors = read_sectors("sectors_fiinpro.csv")
-    try:
-        vix = pd.read_csv(os.path.join(STORE, "index", "VIX.csv"), dtype={"date": str}).set_index("date")["close"].sort_index()
-    except Exception:  # noqa
-        vix = None
-    return df, idx, meta, events, sectors, vix
+    return df, idx, meta, events, sectors
 
 
 def read_sectors(name):
@@ -72,7 +70,7 @@ def stock_returns(df, events):
     df["cash"] = [cash.get(k, 0.0) for k in keys]
     df["stk"] = [k in stk for k in keys]
     hose = df["fl"] == "H"
-    cont = hose & (df["pfl"] == "H")
+    cont = hose & ((df["pfl"] == "H") | ((df["date"] == MASS_TRANSFER) & (df["pfl"] == "N")))
     df["f"] = df["prev"] / df["ref"]
     # Ngày mà giá tham chiếu của nguồn lỗi hàng loạt (vd 04/06/2021): dùng giá đóng cửa phiên trước
     moved = (cont & ((df["f"] - 1).abs() > 0.0015)).groupby(df["date"]).sum()
@@ -107,7 +105,10 @@ def stock_returns(df, events):
     c = np.where(cont & ~bad, c, 0.0)
     df["r_px"] = (1 + df["r_adj"]) * (1 - np.nan_to_num(c / df["prev"])) - 1
     df["inidx"] = cont & df["r_px"].notna() & df["sh"].notna() & ref.notna()
-    df["B"] = np.where(df["inidx"], df["sh"] * ref, 0.0)
+    # Giá cơ sở theo quy ước chỉ số giá: đã điều chỉnh chia tách/thưởng/quyền mua nhưng KHÔNG trừ cổ tức tiền mặt
+    # (ngày GDKHQ cổ tức tiền, VN-Index vẫn so với giá đóng cửa phiên trước, không phải giá tham chiếu)
+    df["p0"] = df["close"] / (1 + df["r_px"])
+    df["B"] = np.where(df["inidx"], df["sh"] * df["p0"], 0.0)
     return df, sorted(glitch)
 
 
@@ -146,7 +147,7 @@ def ex_ohlc(dates, off, w, Hv, exvin):
         o = pd.read_csv(q, dtype={"date": str}).drop_duplicates("date", keep="last")
         o = o.assign(code=c, ko=o["o"] / o["c"], kh=o["h"] / o["c"], kl=o["l"] / o["c"])[["date", "code", "ko", "kh", "kl"]]
         parts.append(o)
-    X = Hv[["date", "code", "r_px", "B", "ref_eff"]].merge(pd.concat(parts), on=["date", "code"], how="left") if parts else None
+    X = Hv[["date", "code", "r_px", "B"]].merge(pd.concat(parts), on=["date", "code"], how="left") if parts else None
     agg = {}
     if X is not None:
         for k in ("ko", "kh", "kl"):
@@ -188,8 +189,8 @@ def ex_ohlc(dates, off, w, Hv, exvin):
                 if not len(s) or not (r["B"] > 0):
                     continue
                 cc = s["c"].reindex(vi.index).ffill().bfill()
-                num = num + r["B"] * (cc / r["ref_eff"] - 1)
-                num_o += r["B"] * (float(s["o"].iloc[0]) / r["ref_eff"] - 1)
+                num = num + r["B"] * (cc / r["p0"] - 1)
+                num_o += r["B"] * (float(s["o"].iloc[0]) / r["p0"] - 1)
                 den += r["B"]
             if den <= 0:
                 continue
@@ -384,7 +385,7 @@ def breadth_extra(df, dates, sec_of, order, vni, exvin):
 
 
 def main():
-    df, idx, meta, events, sectors, vix = load()
+    df, idx, meta, events, sectors = load()
     # Phân ngành FiinPro của các mã HNX (toàn bộ cổ phiếu HNX chuyển sang HOSE từ 28/12/2026)
     sectors_hnx = {c: v for c, v in read_sectors("sectors_fiinpro_hnx.csv").items() if c not in sectors}
     df, glitch = stock_returns(df, events)
@@ -561,16 +562,6 @@ def main():
     # Ngày gần nhất, 5 phiên gần nhất (1 tuần), 22 phiên gần nhất (1 tháng)
     flow = {"d": period([last], "d"), "w": period(dates[-5:], "w"), "m": period(dates[-22:], "m")}
 
-    # ---------- VIX: với mỗi phiên VN ngày t, dùng giá đóng cửa VIX của phiên Mỹ gần nhất TRƯỚC ngày t
-    # (thị trường Mỹ đóng cửa lúc 3-4 giờ sáng giờ Việt Nam, nên đó là con số đã biết khi phiên VN mở cửa)
-    vix_al, vix_last = [None] * len(dates), None
-    if vix is not None and len(vix):
-        vd = vix.index.values
-        pos = np.searchsorted(vd, np.array(dates), side="left") - 1
-        vix_al = [float(vix.iloc[p]) if p >= 0 else None for p in pos]
-        vix_last = {"date": vix.index[-1], "close": float(vix.iloc[-1]), "prev": float(vix.iloc[-2]),
-                    "recent": [[d, float(v)] for d, v in vix.tail(10).items()], "source": meta.get("vix_source")}
-
     out = {
         "meta": {
             "last_date": last, "generated_at": dt.datetime.now(ICT).isoformat(timespec="minutes"),
@@ -583,9 +574,8 @@ def main():
         },
         "dates": dates,
         "idx": {"VNINDEX": rnd(off), "VN30": rnd(idx["VN30"].reindex(dates).ffill()), "VN100": rnd(idx["VN100"].reindex(dates).ffill()),
-                "EXVIN": rnd(exvin), "VIN": rnd(vin_lv, 3), "VINW": rnd(w * 100, 2), "REP": rnd(rep), "VIX": rnd(vix_al),
+                "EXVIN": rnd(exvin), "VIN": rnd(vin_lv, 3), "VINW": rnd(w * 100, 2), "REP": rnd(rep),
                 "EXO": ex_o, "EXH": ex_h, "EXL": ex_l, "VNO": vn_o, "VNH": vn_h, "VNL": vn_l},
-        "vix_last": vix_last,
         "sectors": sec_series,
         "order": order,
         "sma": {"idx": idx_sma, "sec": sec_sma},
