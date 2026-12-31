@@ -2924,6 +2924,13 @@
    "note": "Trả cổ tức đợt 2/2025 (1800 đ/cp)",
    "ratio": 18.0,
    "type": "DIVIDEND"
+  },
+  {
+   "dividend": 1000.0,
+   "effectiveDate": "2027-01-04",
+   "note": "Trả cổ tức năm 2026 (1000 đ/cp)",
+   "ratio": 10.0,
+   "type": "DIVIDEND"
   }
  ],
  "CII": [
